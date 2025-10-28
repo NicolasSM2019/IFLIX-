@@ -2,6 +2,8 @@
   width: 90%;
   margin: 165px auto;
   display: flex;
+  
+  flex-direction: column; 
   justify-content: center;
   align-items: center;
 }
@@ -17,7 +19,6 @@
 .container-login .input-field {
   display: flex;
   align-items: center;
-  text-align: center;
   position: relative;
   width: 100%;
   height: 50px;
@@ -50,6 +51,7 @@
 }
 
 /* Lembrar senha / Esqueci */
+/* Mantido, mas você comentou o JSX, se não for usar, pode remover o bloco inteiro */
 .container-login .recall-forget {
   display: flex;
   justify-content: space-between;
@@ -71,31 +73,47 @@
   text-decoration: underline;
 }
 
-/* Botão de login */
-.container-login button {
-  position: relative;
-  width: 100%;
-  height: 50px;
-  background: #fff;
-  border: none;
-  outline: none;
-  border-radius: 40px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-  cursor: pointer;
-  font-size: 16px;
-  color: #2c3e50;
-  font-weight: 700;
-  text-shadow: none;
-  transition: transform 0.2s ease-in-out;
+/* --- ESTILIZAÇÃO DOS BOTÕES (SUBSTITUI O BLOCO .container-login button) --- */
+
+/* Contêiner de Botões (Para espaçamento) */
+.button-container {
+    display: flex;
+    flex-direction: column; 
+    gap: 15px; 
+    margin-top: 20px; 
 }
 
-.container-login button:active {
+/* Estilo Base para os Botões (btn-entrar e google-button) */
+/* Consolida a maioria das propriedades que eram do .container-login button */
+.btn-entrar, .google-button {
+    position: relative; /* Necessário para os :before e :after */
+    width: 100%;
+    height: 50px;
+    border: none;
+    outline: none;
+    border-radius: 40px; /* Alterado de 5px para 40px para manter o estilo original */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    font-size: 16px;
+    color: #2c3e50;
+    font-weight: 700;
+    text-shadow: none;
+    transition: transform 0.2s ease-in-out, background-color 0.3s ease;
+    
+    /* Para centralizar o conteúdo (texto + ícone) */
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+}
+
+.btn-entrar:active, .google-button:active {
   transform: scale(0.98);
 }
 
-/* Bordas animadas do botão */
-.container-login button::before,
-.container-login button::after {
+
+/* Bordas animadas do Botão Entrar */
+.btn-entrar::before,
+.btn-entrar::after {
   content: '';
   width: 100%;
   height: 100%;
@@ -108,25 +126,72 @@
   z-index: -1;
 }
 
-.container-login button::before {
+.btn-entrar::before {
   border-left: 2px solid rgba(255, 0, 0, 0.403);
   border-top: 2px solid rgba(255, 0, 0, 0.403);
 }
 
-.container-login button::after {
+.btn-entrar::after {
   border-right: 2px solid rgba(255, 0, 0, 0.403);
   border-bottom: 2px solid rgba(255, 0, 0, 0.403);
 }
 
-.container-login button:hover::before {
+.btn-entrar:hover::before {
   top: -5px;
   left: -5px;
 }
 
-.container-login button:hover::after {
+.btn-entrar:hover::after {
   top: 5px;
   left: 5px;
 }
+
+
+/* ESTILOS ESPECÍFICOS DE COR */
+
+.btn-entrar {
+    background: #fff; /* Cor original do botão Entrar */
+    color: #2c3e50;
+}
+
+.btn-entrar:hover {
+    background-color: #f0f0f0; /* Ajuste sutil no hover */
+}
+
+
+/* Botão Google - Mantido, mas ajustada a cor do texto para o original */
+.google-button {
+    background-color: white;
+    color: #444; /* Cinza escuro */
+    border: 1px solid #ccc; 
+}
+
+.google-button:hover {
+    background-color: #f0f0f0;
+    border-color: #aaa;
+}
+
+/* Estilo do Ícone do Google */
+.google-icon {
+    margin-right: 8px; 
+    font-size: 1.5em; 
+}
+
+/* --- ESTILIZAÇÃO DE ERRO --- */
+
+.error-message {
+    color: #ff3333; 
+    background-color: #ffeaea; 
+    border: 1px solid #ff3333;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px; 
+    text-align: center;
+    font-size: 0.9em;
+    font-weight: 500;
+    width: 100%; /* Garante que ocupe a largura da form */
+}
+
 
 /* Link para cadastro */
 .container-login .signup-link {
@@ -159,4 +224,29 @@
 .imagem-logo:hover {
   transform: scale(1.1);
   transition: transform 0.3s ease;
+}
+
+
+.alert-message {
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    
+    width: 380px; /* Assumindo uma largura típica para formulários de login */
+    max-width: 90%; /* Garante responsividade */
+    text-align: center;
+    font-weight: 600;
+}
+/* Estilo para Mensagens de SUCESSO */
+.alert-message.success {
+    background-color: #d4edda; /* Verde claro */
+    color: #155724; /* Verde escuro */
+    border: 1px solid #c3e6cb;
+}
+
+/* Estilo para Mensagens de ERRO (A mesma que .error-message, mas reaproveitando) */
+.alert-message.error {
+    background-color: #ffeaea; 
+    color: #ff3333; 
+    border: 1px solid #ff3333;
 }

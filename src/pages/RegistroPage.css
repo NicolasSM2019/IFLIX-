@@ -81,3 +81,17 @@
 .login-link p a:hover {
   text-decoration: underline;
 }
+
+
+.error-message {
+    color: #ff3333; 
+    background-color: #ffeaea; 
+    border: 1px solid #ff3333;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px; 
+    text-align: center;
+    font-size: 0.9em;
+    font-weight: 500;
+    width: 100%; /* Garante que ocupe a largura da form */
+}

@@ -1,17 +1,95 @@
 import "./LoginPage.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FaUser, FaLock } from "react-icons/fa";
-import { Link, useNavigate } from "react-router-dom";
+import { FcGoogle } from "react-icons/fc";
+
+import { Link, useNavigate, useLocation } from "react-router-dom";
+
+import { auth } from "../firebase";
+import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { signInWithEmailAndPassword } from "firebase/auth";
+
+const googleProvider = new GoogleAuthProvider();
 
 function LoginPage() {
-  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState(null);
   const navigate = useNavigate();
 
-  const handleSubmit = (event) => {
+  const location = useLocation();
+  const [alertMessage, setAlertMessage] = useState(null);
+
+  useEffect(() => {
+      if (location.state?.message) {
+          setAlertMessage({
+              message: location.state.message,
+              type: location.state.type 
+          });
+          // Limpar o estado para a mensagem não reaparecer
+          navigate(location.pathname, { replace: true, state: {} });
+      }
+  }, [location.state, location.pathname, navigate]);
+
+
+  const handleGoogleLogin = async () => {
+    setError(null);
+
+    try {
+        const result = await signInWithPopup(auth, googleProvider);
+
+        // As informações do usuário logado estão aqui:
+        const user = result.user;
+        const name = user.displayName;
+        const email = user.email;
+        const photoURL = user.photoURL;
+
+        console.log("Login com Google bem-sucedido!");
+        console.log("Nome:", name);
+        console.log("E-mail:", email);
+        console.log("Foto:", photoURL);
+
+        // Redireciona
+        navigate("/profiles");
+
+      } catch (error) {
+        // Trata erros (como o usuário fechar o pop-up ou negar permissões)
+        console.error("Erro ao fazer login com Google:", error.code, error.message);
+        setError("Falha ao entrar com Google. Tente novamente.");
+      }
+    };
+
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    console.log("Dados de Login:", { username, password });
-    navigate("/profiles");
+
+    try {
+      const userCredential = await signInWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+
+      const user = userCredential.user;
+      console.log("Usuário logado com sucesso:", user);
+      
+      navigate("/profiles",
+          { state: {
+              message: `Bem-vindo(a), ${user.displayName || user.email}!`,
+              type: "success"
+            }
+          }
+      ); 
+      
+    } catch (error) {
+      console.error("Erro ao fazer login:", error.code, error.message);
+      
+      if (error.code === 'auth/invalid-credential') {
+        setError("E-mail ou senha inválidos. Tente novamente.");
+      } else {
+        setError("Ocorreu um erro ao tentar entrar. Tente novamente mais tarde.");
+      }
+    }
+    
   };
 
   return (
@@ -32,6 +110,13 @@ function LoginPage() {
       />
       */}
 
+
+      {alertMessage && (
+          <div className={`alert-message ${alertMessage.type}`}>
+              <p>{alertMessage.message}</p>
+          </div>
+      )}
+
       <form onSubmit={handleSubmit}>
         <h1>Entrar</h1>
 
@@ -41,8 +126,8 @@ function LoginPage() {
             type="text"
             placeholder="E-mail"
             required
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
           />
           <FaUser className="icon" />
         </div>
@@ -59,16 +144,29 @@ function LoginPage() {
           <FaLock className="icon" />
         </div>
 
-        {/* Checkbox Lembrar */}
-        <div className="recall-forget">
+        {/* <div className="recall-forget">
           <label>
             <input type="checkbox" />
             Lembre de mim
           </label>
-        </div>
+        </div> */}
 
-        {/* Botão Entrar */}
-        <button type="submit">Entrar</button>
+       
+        {error && <p className="error-message" style={{ color: 'red' }}>{error}</p>}
+
+        <div className="button-container">
+          <button type="submit" className="btn-entrar">Entrar</button>
+
+          <button 
+              type="button" 
+              onClick={handleGoogleLogin} 
+              className="google-button"
+          >
+          <FcGoogle className="google-icon" />
+          Entrar com Google
+         </button>
+        </div>
+        
 
         {/* Link para registro */}
         <div className="signup-link">

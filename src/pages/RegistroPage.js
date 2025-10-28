@@ -1,21 +1,58 @@
 import "./RegistroPage.css";
 import { useState } from "react";
 import { FaUser, FaLock, FaEnvelope } from "react-icons/fa";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+
+import { auth } from "../firebase"; // Importe a instância de autenticação
+import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
 
 function RegistroPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [error, setError] = useState(null); // Para exibir erros
+  const navigate = useNavigate(); // Instância para navegação
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     if (password !== confirmPassword) {
       alert("As senhas não coincidem!");
       return;
     }
-    console.log("Dados de Registro:", { name, email, password });
+   
+    try {
+      const userCredential = await createUserWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+
+      const user = userCredential.user;
+
+      await updateProfile(user, {
+        displayName: name,
+      });
+
+      console.log("Usuário cadastrado com sucesso e nome salvo:", user);
+      
+      navigate("/", {state: { 
+              message: "🎉 Conta criada com sucesso! Faça login para continuar.",
+              type: "success"
+          }
+      });
+
+    } catch(error) {
+      console.error("Erro ao cadastrar:", error.code, error.message);
+      
+      if (error.code === 'auth/email-already-in-use') {
+        setError("Este e-mail já está em uso.");
+      } else if (error.code === 'auth/weak-password') {
+        setError("A senha deve ter no mínimo 6 caracteres.");
+      } else {
+        setError("Erro ao criar conta. Verifique os dados e tente novamente.");
+      }
+    }
   };
 
   return (
@@ -71,11 +108,11 @@ function RegistroPage() {
           <FaLock className="icon" />
         </div>
 
-        {/* Botão Registrar */}
+        {error && <p className="error-message">{error}</p>} {/* Exibe o erro */}
 
-        <Link to = '/'>
+       
         <button type="submit" > Registrar</button>
-        </Link>
+        
 
         {/* Link para Login */}
         <div className="login-link">
