@@ -10,7 +10,7 @@ export const carregarDadosCatalogo = async (tipo, setItemList, setCarregando, se
     if(genero) {
       console.log("Carregando dados do gênero:", genero);
 
-      const type = tipo == 'filmes' ? 'movie' : 'tv';
+      const type = tipo === 'filmes' ? 'movie' : 'tv';
       dados = await FilmesServiceApi.getByGenero(genero?.id, type);
     
     } else {

@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import PlaylistService from '../Services/PlaylistService.js';
 import { accountsMock } from '../Services/AccountMock.js';
-import { Link } from 'react-router-dom';
-import logo from '../Imagens/netflix.png';
 import './PerfilPage.css';
 import NavBar from '../Components/NavBar.js';
 import Carrossel from '../Components/Carrossel.js';
@@ -12,20 +10,20 @@ export default function PerfilPage() {
   const [playlist, setPlaylist] = useState([]);
   const [series, setSeries] = useState([]);
   const [filmes, setFilmes] = useState([]);
-  const [loading, setLoading] = useState(true);
+  //const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
     if (usuarioLogado) {
       setUsuario(usuarioLogado);
-      const account = accountsMock.find(acc => acc.usuarioId === usuarioLogado.id);
+      const account = accountsMock?.find(acc => acc.usuarioId === usuarioLogado.id);
       if (account) {
         setPlaylist(PlaylistService.getPlaylistByAccount(account.id));
         setSeries(PlaylistService.getPlaylistByAccount(account.id, "series"));
         setFilmes(PlaylistService.getPlaylistByAccount(account.id, "filmes"));
       }
     }
-    setLoading(false);
+    //setLoading(false);
   }, []);
 
   if (!usuario) return <p>Carregando usuário...</p>;

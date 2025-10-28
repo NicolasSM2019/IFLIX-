@@ -1,8 +1,8 @@
 import { usuarios } from './UsuarioMock.js';
-import { filmes, filmes2, filmesNum } from './FilmesMock.js';
+//import { filmes, filmes2, filmesNum } from './FilmesMock.js';
 
 // Junta todos os mocks de filmes
-const todosFilmes = [...filmes, ...filmes2, ...filmesNum];
+//const todosFilmes = [...filmes, ...filmes2, ...filmesNum];
 
 // Mock de Accounts com playlist original
 export const accountsMock = [

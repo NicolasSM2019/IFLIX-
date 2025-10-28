@@ -163,16 +163,7 @@ const FilmesServiceApi = {
       return [];
     }
   },
-  getComentarios: async(id,tipo) => {
-    try{
-      const endpoint = `/${tipo}/${id}/reviews`;
-      const data = await fetchTMDb(`/${tipo}/${id}/reviews`);
-      return data.results;
-    }catch (error) {
-      console.error('Erro ao buscar comentários para (${tipo}) ${id}:',error); 
-      return [];
-    }
-  },
+  
 
   getByGenero: async (generoIds, tipo = 'movie') => {
     try {
@@ -196,7 +187,7 @@ const FilmesServiceApi = {
   getVideoTraile:async(id,tipo) => {
     try{
       const data = await fetchTMDb(`/${tipo}/${id}/videos`);
-      return data
+      return data;
     } catch (error) {
       console.error('Erro ao buscar recomendação para (${tipo}) ${id}:',error); 
       return [];

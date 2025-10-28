@@ -33,18 +33,6 @@ function CatalogoPage() {
     };
 
     const carouselRef = useRef(null);
-    const handleNextClick = () => {
-        if (carouselRef.current) {
-            // O valor 300 pode ser ajustado conforme a largura dos seus cards + gap
-            carouselRef.current.scrollBy({ left: 300, behavior: 'smooth' });
-        }
-    };
-    const handlePrevClick = () => {
-        if (carouselRef.current) {
-            // O valor 300 pode ser ajustado conforme a largura dos seus cards + gap
-            carouselRef.current.scrollBy({ left: -300, behavior: 'smooth' });
-        }
-    };
 
     // 2. RENDERIZAÇÃO CONDICIONAL COM O SKELETON
     if (carregando) {

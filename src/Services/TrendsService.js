@@ -2,7 +2,6 @@
 
 // Importe os serviços de API, não os mocks
 import FilmesServiceApi from "./FilmesServiceApi.js";
-import ComentariosService from "./ComentariosService.js"; // Supondo que você tenha este serviço separado
 
 class TrendsService {
 

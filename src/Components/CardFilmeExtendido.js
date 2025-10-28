@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import "./CardFilmeExtendido.css";
 import filmesService from "../Services/FilmesService";
-import { FaComments, FaStar } from "react-icons/fa6";
+import { FaStar } from "react-icons/fa6";
 
 function CardFilmeExtendido({ filme }) { // A prop 'key' é usada pelo React e não precisa ser passada para dentro
 
@@ -14,7 +14,7 @@ function CardFilmeExtendido({ filme }) { // A prop 'key' é usada pelo React e n
         filmesService.addFilmeClicado(filme);
     }
 
-    const notaAvaliacao = Math.round(filme.nota_avaliacao);
+    //const notaAvaliacao = Math.round(filme.nota_avaliacao);
 
     return (
         <Link 

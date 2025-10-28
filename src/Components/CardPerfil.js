@@ -11,7 +11,7 @@ const CardPerfil = ({ usuario }) => {
 
         <Link to="/home" className="Perfil" onClick={handleClick}>
 
-            <img src={usuario.avatarImage} className="fotoPerfil"></img>
+            <img src={usuario.avatarImage} className="fotoPerfil" alt="foto-perfil"></img>
 
             <span className='NomePerfil'>
                 

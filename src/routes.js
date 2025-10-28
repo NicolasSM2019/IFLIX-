@@ -8,7 +8,6 @@ import LoginPage from "./pages/LoginPage";
 import TrendsPage from "./pages/TrendsPage";
 import RegistroPage from "./pages/RegistroPage";
 import  PoliticaPage from "./pages/PoliticaPage"
-import Rodape from "./Components/Rodape";
 
 function MainRoutes() {
     return (

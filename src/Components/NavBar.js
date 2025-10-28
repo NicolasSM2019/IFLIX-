@@ -1,6 +1,5 @@
 import "./NavBar.css"
 import logo from "../Imagens/netflix.png"
-import { FaRegUser } from "react-icons/fa6";
 import { Link } from 'react-router-dom'
 import { useEffect, useState } from "react";
 
@@ -20,7 +19,7 @@ function NavBar() {
 
             <div className="nav-bar-link">
                 <Link to="/profiles"  className="link">
-                    <img src={logo} className="imagem"></img>
+                    <img src={logo} className="imagem" alt="logo"></img>
                 </Link>                
 
                 <Link to="/home"  className="link"  >
@@ -49,7 +48,7 @@ function NavBar() {
 
             <div className="nav-bar-conta">
                 <Link to="/perfil">
-                  <img src={usuario?.avatarImage} className="foto-conta"></img>
+                  <img src={usuario?.avatarImage} className="foto-conta" alt="foto-conta"></img>
                 </Link>
                 <Link to="/perfil" className="linkconta">
                     <span >{usuario?.apelidoName}</span>
