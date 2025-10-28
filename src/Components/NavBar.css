@@ -77,3 +77,19 @@
 .foto-conta:hover {
   transform: scale(1.1);
 }
+
+.btn-logout {
+    background: #e50914; /* Vermelho Netflix */
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-left: 15px; /* Para separá-lo do nome/avatar */
+}
+
+.btn-logout:hover {
+    background-color: #f40612; /* Vermelho mais vivo */
+}

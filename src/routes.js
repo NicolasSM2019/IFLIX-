@@ -9,28 +9,32 @@ import TrendsPage from "./pages/TrendsPage";
 import RegistroPage from "./pages/RegistroPage";
 import  PoliticaPage from "./pages/PoliticaPage"
 
+import ProtectedRoute from "./ProtectedRoute"
+
 function MainRoutes() {
     return (
         <Routes>
             <Route path="/" element={<LoginPage />} />
-            
             <Route path="/registro" element={<RegistroPage />} />
 
-            <Route path="/SelecaoPerfil" element={<ProfilesPage />} />
-            <Route path="/profiles" element={<ProfilesPage />} />
-            <Route path="/perfil" element={<PerfilPage />} />
-            
-            <Route path="/home" element={<HomePage />} />
-            <Route path="/filme" element={<FilmePage />} />
-            <Route path="/filme/:tipo/:id" element={<FilmePage />} />
-            <Route path="/trends"  element={<TrendsPage />} />
+            <Route element={<ProtectedRoute />}>
+              <Route path="/SelecaoPerfil" element={<ProfilesPage />} />
+              <Route path="/profiles" element={<ProfilesPage />} />
+              <Route path="/perfil" element={<PerfilPage />} />
+              
+              <Route path="/home" element={<HomePage />} />
+              <Route path="/filme" element={<FilmePage />} />
+              <Route path="/filme/:tipo/:id" element={<FilmePage />} />
+              <Route path="/trends"  element={<TrendsPage />} />
 
-            <Route path="/privacidade"  element={<PoliticaPage />} />
-            
-            <Route path="/catalogo" element={<CatalogoPage />} />
-            <Route path="/catalogo/:tipo" element={<CatalogoPage />} />
-            
-            
+              <Route path="/privacidade"  element={<PoliticaPage />} />
+              
+              <Route path="/catalogo" element={<CatalogoPage />} />
+              <Route path="/catalogo/:tipo" element={<CatalogoPage />} />
+            </Route>
+
+
+            <Route path="*" element={<div>404 - Conteúdo não encontrado</div>} />
         </Routes>
     );
 }
