@@ -1,0 +1,14 @@
+{
+  "files": {
+    "main.css": "/static/css/main.c77bab82.css",
+    "main.js": "/static/js/main.90a28ad6.js",
+    "static/media/netflix.png": "/static/media/netflix.b6dc249437ab7e6ef913.png",
+    "index.html": "/index.html",
+    "main.c77bab82.css.map": "/static/css/main.c77bab82.css.map",
+    "main.90a28ad6.js.map": "/static/js/main.90a28ad6.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.c77bab82.css",
+    "static/js/main.90a28ad6.js"
+  ]
+}
