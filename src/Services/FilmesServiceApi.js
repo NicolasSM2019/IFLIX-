@@ -144,22 +144,20 @@ const FilmesServiceApi = {
   getSimilar: async(id,tipo) =>{
     try{
       const generos = await GenreCache.get(tipo);
-      const endpoint = `/${tipo}/${id}/similar`;
       const data = await fetchTMDb(`/${tipo}/${id}/similar`);
       return data.results.map((f) => mapData(f, generos, tipo));
     }catch (error) {
-      console.error('Erro ao buscar similares para (${tipo}) ${id}:', error);
+      console.error(`Erro ao buscar similares para (${tipo}) ${id}:`, error);
       return [];
     }
   },
   getRecomedado: async(id,tipo) =>{
     try{
       const generos = await GenreCache.get(tipo);
-      const endpoint = `/${tipo}/${id}/recommendations`;
       const data = await fetchTMDb(`/${tipo}/${id}/recommendations`);
       return data.results.map((item) => mapData(item, generos, tipo));
     }catch (error) {
-      console.error('Erro ao buscar recomendação para (${tipo}) ${id}:',error); 
+      console.error(`Erro ao buscar recomendação para (${tipo}) ${id}:`,error); 
       return [];
     }
   },
@@ -171,7 +169,7 @@ const FilmesServiceApi = {
       const data = await fetchTMDb(`/discover/${tipo}?with_genres=${generoIds}`);
       return data.results.map((f) => mapData(f, genres, tipo));
     } catch (error) {
-      console.error('Erro ao buscar recomendação para (${tipo}) ${id}:',error); 
+      console.error(`Erro ao buscar recomendação para (${tipo}):`,error); 
       return [];
     }
   },
@@ -180,7 +178,7 @@ const FilmesServiceApi = {
       const data = await fetchTMDb(`/${tipo}/${id}/reviews`);
       return data
     } catch (error) {
-      console.error('Erro ao buscar recomendação para (${tipo}) ${id}:',error); 
+      console.error(`Erro ao buscar recomendação para (${tipo}) ${id}:`,error); 
       return [];
     }
   },
@@ -189,7 +187,7 @@ const FilmesServiceApi = {
       const data = await fetchTMDb(`/${tipo}/${id}/videos`);
       return data;
     } catch (error) {
-      console.error('Erro ao buscar recomendação para (${tipo}) ${id}:',error); 
+      console.error(`Erro ao buscar recomendação para (${tipo}) ${id}:`,error); 
       return [];
     }
   },

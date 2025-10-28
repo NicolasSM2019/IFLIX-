@@ -49,4 +49,5 @@ class TrendsService {
 }
 
 // Exporta uma única instância do serviço
-export default new TrendsService();
+const trendServiceInstance =  new TrendsService();
+export default trendServiceInstance;

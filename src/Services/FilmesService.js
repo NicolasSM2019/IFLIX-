@@ -58,5 +58,5 @@ class FilmesService {
         return filmesClicados;
     }
 }
-
-export default new FilmesService();
+const filmeServiceInstance = new FilmesService();
+export default filmeServiceInstance;
