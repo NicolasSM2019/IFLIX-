@@ -1,6 +1,4 @@
-// Arquivo: src/Pages/TrendsPage.js
-
-import React, { useState, useEffect } from 'react'; // 1. Importar os hooks
+import React, { useState, useEffect } from 'react';
 import './TrendsPage.css';
 import trendsService from '../Services/TrendsService';
 import NavBar from '../Components/NavBar';
@@ -16,7 +14,7 @@ function TrendsPage() {
         const buscarDados = async () => {
             try {
                 const filmes = await trendsService.getPorComentarios(10);
-                setTopFilmes(filmes); // Guarda os filmes no estado
+                setTopFilmes(filmes);
             } catch (error) {
                 console.error("Erro na página Trends:", error);
             } finally {
