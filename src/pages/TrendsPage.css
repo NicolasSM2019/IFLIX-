@@ -1,8 +1,9 @@
 .container-filmeComentado {
   display: flex;
   flex-direction: row;
+  margin-top: 60px;
+  border-bottom:solid 2px rgb(124, 120, 120);
+
 }
 
-.comentarios-box {
-  align-self: center;
-}
+

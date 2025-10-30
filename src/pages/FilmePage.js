@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-
 import FilmesServiceApi from "../Services/FilmesServiceApi";
+import { MinhaListaLocalService } from "../Services/MinhaListaService";
 
 import Banner from "../Components/FilmeBanner";
 import Header from '../Components/FilmeHeader';
@@ -9,7 +9,7 @@ import ModeladorTrailer from '../Components/ModeladorTrailer';
 import ComentariosContainer from '../Components/ComentariosContainer';
 import Carrossel from "../Components/Carrossel";
 import NotFound from "./NotFound";
-import NaveBar from "../Components/NavBar";
+// import FilmePageSkeleton from "../Components/FilmePageSkeleton"; 
 import "./FilmePage.css";
 import NavBar from "../Components/NavBar";
 
@@ -18,17 +18,16 @@ function FilmePage() {
 
     const [trailerKey, setTrailerKey] = useState(null); 
     const [isModalOpen, setIsModalOpen] = useState(false);
-    
     const [filme, setFilme] = useState(null);
     const [carregando, setCarregando] = useState(true);
+
     const [similares, setSimilares] = useState([]);
     const [recomendacao, setRecomendacao] = useState([]);
-
     const [comentarios, setComentarios] = useState([]);
 
     useEffect(() => {
         const fetchFilme = async () => {
-            if (!id) {
+            if (!id || !tipo) {
                 setCarregando(false);
                 return;
             }
@@ -38,39 +37,30 @@ function FilmePage() {
             setFilme(null);
             setTrailerKey(null);
 
-            const dadosDoFilme = await FilmesServiceApi.getById(id, tipo);
-            setFilme(dadosDoFilme);
+            try {
+                const [dadosDoFilme, videoData, similaresData, recomendacaoData, comentariosData] = await Promise.all([
+                    FilmesServiceApi.getById(id, tipo),
+                    FilmesServiceApi.getVideoTraile(id, tipo),
+                    FilmesServiceApi.getSimilar(id, tipo),
+                    FilmesServiceApi.getRecomedado(id, tipo),
+                    FilmesServiceApi.getComentarios(id, tipo)
+                ]);
 
-            const videoData = await FilmesServiceApi.getVideoTraile(id, tipo);
+                setFilme(dadosDoFilme);
+                const oficialTrailer = videoData.results.find(v => v.type === 'Trailer' && v.site === 'YouTube' && v.official);
+                const anyTrailer = videoData.results.find(v => v.type === 'Trailer' && v.site === 'YouTube');
 
-            // CORRIGIDO: Usando 'YouTube' com letras maiúsculas, como vem da API
-            const oficialTrailer = videoData.results.find(
-                (video) => video.type === 'Trailer' && video.site === 'YouTube' && video.official
-            );
-            
-            if (oficialTrailer) {
-                setTrailerKey(oficialTrailer.key);
-            } else {
-                const anyTrailer = videoData.results.find(
-                    (video) => video.type === 'Trailer' && video.site === 'YouTube'
-                );
-                if (anyTrailer) {
-                    setTrailerKey(anyTrailer.key);
-                }
-            }
-            
-            if (dadosDoFilme) {
-                const similaresData = await FilmesServiceApi.getSimilar(id, tipo);
+                setTrailerKey(oficialTrailer?.key || anyTrailer?.key || null);
                 setSimilares(similaresData);
-
-                const recomendacaoData = await FilmesServiceApi.getRecomedado(id, tipo);
                 setRecomendacao(recomendacaoData);
-
-                const comentariosData = await FilmesServiceApi.getComentarios(id, tipo);
                 setComentarios(comentariosData.results || []);
+
+            } catch (error) {
+                console.error("Erro ao buscar dados do filme:", error);
+                setFilme(null); 
+            } finally {
+                setCarregando(false);
             }
-            
-            setCarregando(false);
         };
 
         fetchFilme();
@@ -86,6 +76,26 @@ function FilmePage() {
 
     const handleCloseModal = () => {
         setIsModalOpen(false);
+    };
+
+    const handleMinhaListaClick = () => {
+        if (!filme) {
+            alert("Erro: filme não carregado.");
+            return;
+        }
+
+        try {
+            const foiAdicionado = MinhaListaLocalService.adicionarItem(filme.id, filme.tipo);
+            
+            if (foiAdicionado) {
+                alert(`${filme.titulo} foi adicionado à Minha Lista!`);
+            } else {
+                alert(`${filme.titulo} JÁ ESTÁ na Minha Lista.`);
+            }
+        } catch (error) {
+            alert("Erro ao salvar na lista local.");
+            console.error(error);
+        }
     };
 
     if (carregando) {
@@ -104,14 +114,19 @@ function FilmePage() {
     return (
         <div className="Filme">
             <div className="Navbar">
-                <NaveBar />
+                <NavBar />
             </div>
             <div className="PaidetodosFilme">
                 <div className="divFilmeBanner">
                     <Banner filme={filme} />
                 </div>
                 <div className="infos">
-                    <Header filme={filme} onAssistirClicado={headerOpenModal}/>
+
+                    <Header 
+                        filme={filme} 
+                        onAssistirClicado={headerOpenModal}
+                        onMinhaListaClicado={handleMinhaListaClick} 
+                    />
                 </div>
             </div> 
               <div className="container-comentarios">
@@ -129,7 +144,6 @@ function FilmePage() {
                     <Carrossel listadeFilmes={recomendacao} descricao="Recomendados" />
                 </div>
             )}
-
            
             <ModeladorTrailer 
                 isOpen={isModalOpen} 

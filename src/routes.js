@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Router } from "react-router-dom";
 import ProfilesPage from "./pages/ProfilesPage";
 import PerfilPage from './pages/PerfilPage';
 import FilmePage from "./pages/FilmePage"; 
@@ -10,6 +10,8 @@ import RegistroPage from "./pages/RegistroPage";
 import  PoliticaPage from "./pages/PoliticaPage"
 
 import ProtectedRoute from "./ProtectedRoute"
+import Rodape from "./Components/Rodape";
+import FilmeComentarioPage from "./pages/FilmeComentarioPage";
 
 function MainRoutes() {
     return (
@@ -32,6 +34,15 @@ function MainRoutes() {
               <Route path="/catalogo" element={<CatalogoPage />} />
               <Route path="/catalogo/:tipo" element={<CatalogoPage />} />
             </Route>
+            <Route path="/privacidade"  element={<PoliticaPage />} />
+            
+            <Route path="/catalogo" element={<CatalogoPage />} />
+            <Route path="/catalogo/:tipo" element={<CatalogoPage />} />
+
+          
+            <Route path="/:tipo/:id/comentarios" element={<FilmeComentarioPage />} />
+
+      
 
 
             <Route path="*" element={<div>404 - Conteúdo não encontrado</div>} />
