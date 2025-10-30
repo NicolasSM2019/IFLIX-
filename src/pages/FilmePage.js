@@ -92,7 +92,6 @@ function FilmePage() {
         return (
             <>
                 <NavBar />
-                
             </>
         );
     }
