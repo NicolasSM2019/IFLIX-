@@ -38,27 +38,49 @@ class CurtidasFilmeRepository {
     }
   }
 
-  async getFilmesCurtidosByUserPerfil(user, perfil) {
-  try {
-    const q = query(
-      collection(db, this.collectionName),
-      where("userId", "==", user.uid),
-      where("perfilId", "==", perfil.id)
-    );
+  async wasCurtida(filme, user) {
+    try {
+      const filmeId = Number(filme.id);
+      const q = query(
+          collection(db, this.collectionName),
+          where("userId", "==", user.uid),
+          where("filmeId", "==", filmeId)
+      );
 
-    const snapshot = await getDocs(q);
-    
-    const filmeIds = snapshot.docs.map(doc => doc.data().filmeId);
-    
-    return filmeIds;
+      const snapshot = await getDocs(q);
+      const curtiu = snapshot.size > 0;
+      
+      console.log(`Curtida do ${user.uid} no filme ${filme.id}: ${curtiu}`);
+      
+      return curtiu;
 
-  } catch (error) {
-    console.error(`Erro ao buscar curtidas do perfil ${perfil.id} para o usuário ${user.uid}.`, error);
-    return [];
+    } catch (error) {
+      console.error(`Erro ao buscar curtida do ${user.uid} no filme ${filme.id}.`, error);
+      return false;
+    }
   }
-}
 
-async getFilmesCurtidosByUser(user) {
+  async getFilmesCurtidosByUserPerfil(user, perfil) {
+    try {
+      const q = query(
+        collection(db, this.collectionName),
+        where("userId", "==", user.uid),
+        where("perfilId", "==", perfil.id)
+      );
+
+      const snapshot = await getDocs(q);
+      
+      const filmeIds = snapshot.docs.map(doc => doc.data().filmeId);
+      
+      return filmeIds;
+
+    } catch (error) {
+      console.error(`Erro ao buscar curtidas do perfil ${perfil.id} para o usuário ${user.uid}.`, error);
+      return [];
+    }
+  }
+
+  async getFilmesCurtidosByUser(user) {
     try {
       const q = query(
         collection(db, this.collectionName),

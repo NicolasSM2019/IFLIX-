@@ -76,18 +76,29 @@ function FilmePage() {
 
     useEffect(() => {
       const loadDados = async () => {
+        const perfilLogado = JSON.parse(localStorage.getItem('perfilLogado'));
+
         console.log(`loading filme ${id} para o ususario ${currentUser?.uid}`)
+        
         const filmeId = Number(id);
         
         const comentariosAutorais = await avaliacaoFilmeRepository.getAvaliacoesByFilme(filmeId);
+        console.log('comentarios:')
         console.log(comentariosAutorais);
 
         const curtidas = await curtidasFilmeRepository.getCurtidasByFilmeCount(filmeId);
         console.log(`curtidas: ${curtidas}`);
-      };
 
-      loadDados();
-    }, [id]);
+        const curtiu = await curtidasFilmeRepository.wasCurtida(filme, currentUser);
+        console.log(`curtiu: ${curtiu}`);
+
+        
+        const inPlaylist = await playlistRepository.isInPlaylist(filme, perfilLogado, currentUser);
+        console.log(`inPlaylist: ${inPlaylist}`);
+      };
+      if(filme)
+        loadDados();
+    }, [id, filme]);
 
     const headerOpenModal = () => {
        if (trailerKey) {    
