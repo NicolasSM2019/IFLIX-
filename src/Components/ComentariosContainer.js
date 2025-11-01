@@ -42,7 +42,7 @@ function ComentariosContainer({ comentarios = [], nota_avaliacao, showAvaliacao 
               const conteudo = review.content;
               const dataCriacao = new Date(review.created_at).toLocaleDateString('pt-BR');
               
-              const avatarPath = detalhesAutor.avatar_path ? `https://image.tmdb.org/t/p/w45${detalhesAutor.avatar_path}` : 'https://via.placeholder.com/45'; // Uma imagem padrão
+              const avatarPath = detalhesAutor.avatar_path ? `https://image.tmdb.org/t/p/w45${detalhesAutor.avatar_path}` : 'https://via.placeholder.com/45';
 
               return (
                 <div className='comentario' key={review.id}>

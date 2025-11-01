@@ -7,12 +7,10 @@ import CardFilmeExtendido from '../Components/CardFilmeExtendido';
 import ComentariosContainer from '../Components/ComentariosContainer';
 
 function TrendsPage() {
-
     const [topFilmes, setTopFilmes] = useState([]);
     const [carregando, setCarregando] = useState(true);
 
     useEffect(() => {
-        // Criamos uma função async dentro do useEffect para poder usar 'await'
         const buscarDados = async () => {
             try {
                 const filmes = await trendsService.getPorComentarios(10);
@@ -25,8 +23,7 @@ function TrendsPage() {
         };
 
         buscarDados();
-    }, []); // O array vazio [] garante que isso só roda uma vez
-
+    }, []); 
     if (carregando) {
         return (
             <div className='container'>
@@ -48,7 +45,7 @@ function TrendsPage() {
                             <div className='filme-box'>
                                 <CardFilmeExtendido filme={filme} />
                             </div>
-                            <div className='comentarios-box'>
+                            <div className='comentarios-box'>                         
                                 <ComentariosContainer 
                                     comentarios={filme.comentarios} 
                                     nota_avaliacao={filme.nota_avaliacao}

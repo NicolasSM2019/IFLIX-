@@ -1,0 +1,198 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.all-container-Pagecompleto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px; /* Espaçamento geral */
+  max-width: 1200px;
+  margin: 20px auto; 
+  padding: 0 20px;
+  color: white;
+}
+
+
+
+.comentario-header-detalhes {
+  display: flex;
+  flex-direction: column; 
+
+  gap: 20px;
+  width: 100%;
+
+  padding-bottom: 24px;
+  margin-bottom: 20px;
+  margin-top: 60px;
+  
+}
+
+/* O PÔSTER */
+.comentario-header-poster {
+  width: 100%; 
+  max-width: 250px; 
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); /* Sombra para "saltar" */
+}
+
+/* O CONTAINER DA DIREITA (TÍTULO, SINOPSE, NOTA) */
+.comentario-header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1; /* Ocupa o espaço restante */
+  width: 100%;
+}
+
+/* O NOVO GRUPO (Título e Nota) */
+.header-titulo-e-nota {
+  display: flex;
+  flex-direction: column; /* Celular: Título em cima, nota embaixo */
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.comentario-header-info h1 {
+  font-size: 50px;
+  font-weight: 700;
+  color: white;
+  line-height: 1.1;
+}
+
+.info-avaliacao-Pagecompleto {
+  font-size: 1rem;
+  color: #ccc;
+}
+
+.avaliação-texto-Pagecompleto {
+  font-size: 2rem;
+  font-weight: 700;
+  color: white;
+  display: flex;
+  align-items: baseline; /* Alinha o 7.5 e o /10 */
+  gap: 5px;
+}
+
+.estrela-pagecompleto {
+  color: #f5c518; /* Amarelo "IMDb" */
+  font-size: 1.8rem;
+  margin-right: 5px;
+}
+
+.barra-dez {
+  font-size: 1rem;
+  color: #ccc;
+}
+
+/* Container da Sinopse */
+.comentario-descricao-container {
+  width: 100%;
+  line-height: 1.6;
+  color: #ddd;
+  font-size: 30px;
+}
+.comentario-descricao-container h3 {
+  display: none; 
+}
+
+@media (min-width: 768px) {
+  .comentario-header-detalhes {
+    flex-direction: row;   
+    align-items: flex-start;
+    gap: 30px;
+  }
+  .comentario-header-poster {
+    width: 400px; 
+    max-width: none;
+  }
+  .header-titulo-e-nota {
+    flex-direction: row;
+    align-items: center;
+  }
+  .info-avaliacao-Pagecompleto {
+    text-align: right; 
+  }
+}
+
+
+
+.comentario-container-Pagecompleto {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%; 
+  position: relative;
+}
+
+.lista-comentarios-Pagecompleto {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.avalicao-Pagecompleto {
+  font-size: 1.5rem; /* Título "Avaliações" */
+  color: white;
+  font-weight: 600;
+}
+
+/* O Card "Meio Acinzentado" */
+.comentario-Pagecompleto {
+  position: relative;
+  transition: 100ms ease-in-out;
+  border-radius: 10px;
+  width: 100%; 
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  color: white;
+  
+  /* Cor "Meio Acinzentado" */
+  background: #2c2c2c; 
+} 
+
+.comentario-Pagecompleto:hover {
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+.comentario-header-Pagecompleto {
+  color: white;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.foto-avatar-comentario-Pagecompleto {
+  height: 50px;
+  width: 50px;
+  object-fit: cover;
+  border-radius: 100%;
+}
+
+.comentario-texto-Pagecompleto {
+  display: -webkit-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #ddd; /* Texto um pouco mais claro */
+  line-height: 1.5;
+}
+
+.estrelas-Pagecompleto {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end; /* Alinha a data à direita */
+  align-items: center;
+  gap: 5px;
+  color: #aaa; /* Data mais sutil */
+}
+
+.comentario-data-Pagecompleto {
+  font-size: 12px;
+}

@@ -67,11 +67,11 @@
   position: relative;
   transition: 100ms ease-in-out;
   border-radius: 10px;
-  width: 250px;
+  width: 320px;
   padding: 14px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+
   gap: 15px;
   color: white;
   background: rgba(240, 248, 255, 0.08);
@@ -92,7 +92,11 @@
 }
 
 .comentario-texto {
-  color: white;
+  display: -webkit-box;
+  -webkit-line-clamp: 20; /* Define o número de linhas (ex: 3) */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .estrelas {
@@ -107,4 +111,3 @@
 .estrela {
   color: rgba(255, 255, 0, 0.896);
 }
-
