@@ -3,8 +3,9 @@ import { useState } from "react";
 import { FaUser, FaLock, FaEnvelope } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
 
-import { auth } from "../firebase"; // Importe a instância de autenticação
+import { auth } from "../firebase";
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
+import usuarioRepository from "../Repositories/UsuarioRepository";
 
 function RegistroPage() {
   const [name, setName] = useState("");
@@ -33,6 +34,22 @@ function RegistroPage() {
       await updateProfile(user, {
         displayName: name,
       });
+
+      await usuarioRepository.addUsuario(user, name, email);
+
+      await usuarioRepository.addPerfil(user, name);
+
+      await usuarioRepository.addPerfil(user, "Mãe de " + name);
+
+      await usuarioRepository.addPerfil(user, name + "do Gera");
+
+      // await setDoc(doc(db, "users", user.uid), {
+      //       uid: user.uid,
+      //       nomeCompleto: name,
+      //       email: email,
+      //       dataRegistro: new Date(),
+      //       perfilImage: 'url-da-imagem-padrao.png' 
+      // });
 
       console.log("Usuário cadastrado com sucesso e nome salvo:", user);
       

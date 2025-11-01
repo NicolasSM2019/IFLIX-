@@ -1,4 +1,6 @@
+
 import React, { useState, useEffect } from "react";
+import "./FilmePage.css";
 import { useParams } from "react-router-dom";
 
 import FilmesServiceApi from "../Services/FilmesServiceApi";
@@ -10,12 +12,16 @@ import ComentariosContainer from '../Components/ComentariosContainer';
 import Carrossel from "../Components/Carrossel";
 import NotFound from "./NotFound";
 import NaveBar from "../Components/NavBar";
-import "./FilmePage.css";
 import NavBar from "../Components/NavBar";
+import playlistRepository from "../Repositories/PlaylistRepository";
+import { useAuth } from "../context/AuthContext";
+import curtidasFilmeRepository from "../Repositories/CurtidasFilmeRepository";
+import avaliacaoFilmeRepository from "../Repositories/AvaliacaoFilmeRepository";
 
 function FilmePage() {
-    const { id, tipo } = useParams();
 
+    const { currentUser } = useAuth();
+    const { id, tipo } = useParams();
     const [trailerKey, setTrailerKey] = useState(null); 
     const [isModalOpen, setIsModalOpen] = useState(false);
     
@@ -76,6 +82,21 @@ function FilmePage() {
         fetchFilme();
     }, [id, tipo]);
 
+    useEffect(() => {
+      const loadDados = async () => {
+        console.log(`loading filme ${id} para o ususario ${currentUser?.uid}`)
+        const filmeId = Number(id);
+        
+        const comentariosAutorais = await avaliacaoFilmeRepository.getAvaliacoesByFilme(filmeId);
+        console.log(comentariosAutorais);
+
+        const curtidas = await curtidasFilmeRepository.getCurtidasByFilmeCount(filmeId);
+        console.log(`curtidas: ${curtidas}`);
+      };
+
+      loadDados();
+    }, [id]);
+
     const headerOpenModal = () => {
        if (trailerKey) {    
         setIsModalOpen(true);
@@ -83,6 +104,31 @@ function FilmePage() {
         alert('Trailer não encontrado');
        }
     };
+
+    const handleAddFilmePlaylist = () => {
+      const perfilLogado = JSON.parse(localStorage.getItem('perfilLogado'));
+      playlistRepository.addFilmePlaylist(filme, perfilLogado, currentUser);
+
+
+      const avaliacaoTexto = "Bom filme";
+      const avaliacaoNota = 9;
+      avaliacaoFilmeRepository.addAvaliacao(filme, perfilLogado, currentUser, avaliacaoTexto, avaliacaoNota);
+    };
+
+    // const handleRemoveFilmePlaylist = (playlistFilmeId) => {
+    //   playlistRepository.removeFilmePlaylist(playlistFilmeId);
+    // };
+
+    const handleCurtirFilme = () => {
+      const perfilLogado = JSON.parse(localStorage.getItem('perfilLogado'));
+      curtidasFilmeRepository.addCurtida(filme, perfilLogado, currentUser);
+    };
+
+    // const handleRemoverCurtidaFilme = (curtidaId) => {
+    //   curtidasFilmeRepository.removeCurtida(curtidaId);
+    // };
+
+
 
     const handleCloseModal = () => {
         setIsModalOpen(false);
@@ -110,7 +156,10 @@ function FilmePage() {
                     <Banner filme={filme} />
                 </div>
                 <div className="infos">
-                    <Header filme={filme} onAssistirClicado={headerOpenModal}/>
+                    <Header filme={filme} onAssistirClicado={headerOpenModal} 
+                      onAddPlaylist={handleAddFilmePlaylist} 
+                      onCurtir={handleCurtirFilme}
+                    />
                 </div>
             </div> 
               <div className="container-comentarios">

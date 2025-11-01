@@ -1,0 +1,87 @@
+import { db } from '../firebase'; 
+import { addDoc,setDoc, collection, deleteDoc, doc, getDocs, query, where } from 'firebase/firestore';
+
+class UsuarioRepository {
+  constructor() {
+    this.collectionName = "users";
+    this.collectionPerfilName = "perfis";
+  }
+
+  async addUsuario(user, nome, email) {
+    try {
+      await setDoc(doc(db, this.collectionName, user.uid), {
+        uid: user.uid,
+        nomeCompleto: nome,
+        email: email,
+        dataRegistro: new Date()
+      });
+      return true;
+    } catch (error) {
+      console.error(`Erro ao criar usuário ${user.uid}`, error);
+      throw error;
+    }
+  }
+
+  async addPerfil(user, perfilNome) {
+    try {
+      const novoPerfilData = {
+        userId: user.uid,
+        perfil: perfilNome,
+        dataRegistro: new Date()
+      };
+      
+      const docRef = await addDoc(collection(db, this.collectionPerfilName), novoPerfilData);
+      
+      const perfilCriado = {
+          id: docRef.id,
+          ...novoPerfilData
+      };
+
+      console.log(`Novo perfil ${perfilCriado.id} criado para o usuário ${user.uid}`);
+      
+      return perfilCriado;
+    } catch (error) {
+      console.error(`Erro ao criar usuário ${user.uid}`, error);
+      throw error;
+    }
+    
+  }
+
+  async removePerfil(perfilId) {
+   try {
+      const docRef = doc(db, this.collectionPerfilName, perfilId);
+      await deleteDoc(docRef);
+
+      console.log(`Perfil (Documento: ${perfilId}) removido.`);
+
+      return true;
+    } catch (error) {
+      console.error(`Erro ao remover o perfil ${perfilId}`, error);
+      throw error;
+    }
+  }
+
+  async getPerfisByUser(user) {
+    try {
+      const q = query(
+        collection(db, this.collectionPerfilName),
+        where("userId", "==", user.uid)
+      );
+
+      const snapshot = await getDocs(q);
+      
+      const perfisList = snapshot.docs.map(doc => ({
+        id: doc.id,
+        perfil: doc.data().perfil
+      }));
+      
+      return perfisList;
+    } catch (error) {
+      console.error(`Erro ao recuperar perfils do usuário ${user.uid}`, error);
+      throw error;
+    }
+  }
+}
+
+const usuarioRepository = new UsuarioRepository();
+export default usuarioRepository;

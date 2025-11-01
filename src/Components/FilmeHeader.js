@@ -4,7 +4,13 @@ import { FaPlay } from "react-icons/fa";
 import { Link } from 'react-router-dom'
 
 
-function FilmeHeader({ filme , onAssistirClicado}) {
+function FilmeHeader({ 
+    filme, 
+    onAssistirClicado, 
+    onAddPlaylist = () => {},
+    onCurtir = () => {}
+  }
+  ) {
     return (
         <div className='PaiHeader'>
             <div className='infoFilme'>
@@ -35,18 +41,11 @@ function FilmeHeader({ filme , onAssistirClicado}) {
                     <div className="atores-container">{filme.elenco}</div>
                  
                      <div className='Botoes-detalhes'>
-        
-
-
-
                           <span className='estilo-botao' onClick={onAssistirClicado}><FaPlay color ="000000" className='Icone'/> Assistir</span>
+                          <span className='estilo-lista' onClick={onAddPlaylist}><IoAddCircleOutline color ="000000" className='Lista'/>Playlist</span>
 
-
-
-                           <span className='estilo-lista'> <IoAddCircleOutline color ="000000" className='Lista'/>Minha Lista </span>
+                          <span className='estilo-lista' onClick={onCurtir}><IoAddCircleOutline color ="000000" className='Lista'/>Curtir</span>
                      </div>
-
-                
 
                     <div className='card-menu'>
                         <Link className='cor-visao'>
@@ -54,9 +53,6 @@ function FilmeHeader({ filme , onAssistirClicado}) {
                         </Link>
                         <Link className='cor-visao' to={'/catalogo'}> 
                             TITULOS SEMELHANTES 
-                        </Link>
-                        <Link className='cor-visao'>
-                            DETALHES
                         </Link>
                     </div>
 

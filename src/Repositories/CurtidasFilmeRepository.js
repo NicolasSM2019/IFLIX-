@@ -1,0 +1,99 @@
+import { db } from '../firebase'; 
+import { addDoc, collection, deleteDoc, doc, getDocs, query, where } from 'firebase/firestore';
+
+class CurtidasFilmeRepository {
+  
+  constructor() {
+    this.collectionName = "curtidas_filme";
+  }
+  
+  async addCurtida(filme, perfil, user) {
+    try {
+      const docRef = await addDoc(collection(db, this.collectionName), {
+        filmeId: filme.id,
+        userId: user.uid,
+        perfilId: perfil.id,
+        dataCurtida: new Date()
+      });
+
+      console.log(`Curtida ${docRef.id} adicionada ao filme ${filme.id} pelo usuário ${user.uid}`);
+
+      return true;
+
+    } catch (error) {
+      console.error(`Erro em adicionar curtida no filme ${filme.id}`, error);
+    }
+  }
+
+  async removeCurtida(curtidaId) {
+    try {
+      const docRef = doc(db, this.collectionName, curtidaId);
+      await deleteDoc(docRef);
+
+      console.log(`Curtida (Documento: ${curtidaId}) removida.`);
+
+      return true;
+    } catch (error) {
+      console.error();
+    }
+  }
+
+  async getFilmesCurtidosByUserPerfil(user, perfil) {
+  try {
+    const q = query(
+      collection(db, this.collectionName),
+      where("userId", "==", user.uid),
+      where("perfilId", "==", perfil.id)
+    );
+
+    const snapshot = await getDocs(q);
+    
+    const filmeIds = snapshot.docs.map(doc => doc.data().filmeId);
+    
+    return filmeIds;
+
+  } catch (error) {
+    console.error(`Erro ao buscar curtidas do perfil ${perfil.id} para o usuário ${user.uid}.`, error);
+    return [];
+  }
+}
+
+async getFilmesCurtidosByUser(user) {
+    try {
+      const q = query(
+        collection(db, this.collectionName),
+        where("userId", "==", user.uid)
+      );
+
+      const snapshot = await getDocs(q);
+      
+      const filmeIds = snapshot.docs.map(doc => doc.data().filmeId);
+      
+      return filmeIds;
+
+    } catch (error) {
+      console.error(`Erro ao buscar todas as curtidas do usuário ${user.uid}.`, error);
+      return [];
+    }
+  }
+
+  async getCurtidasByFilmeCount(filmeId) {
+    try {
+      const q = query(
+        collection(db, this.collectionName),
+        where("filmeId", "==", filmeId)
+      );
+      
+      const snapshot = await getDocs(q);
+      
+      return snapshot.size; 
+
+    } catch (error) {
+      console.error(`Erro ao contar curtidas para o filme ${filmeId}.`, error);
+      return 0;
+    }
+  }
+}
+
+const curtidasFilmeRepository = new CurtidasFilmeRepository();
+export default curtidasFilmeRepository;

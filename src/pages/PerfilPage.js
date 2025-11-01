@@ -4,8 +4,14 @@ import { accountsMock } from '../Services/AccountMock.js';
 import './PerfilPage.css';
 import NavBar from '../Components/NavBar.js';
 import Carrossel from '../Components/Carrossel.js';
+import playlistRepository from '../Repositories/PlaylistRepository.js';
+import { useAuth } from '../context/AuthContext.js';
+import curtidasFilmeRepository from '../Repositories/CurtidasFilmeRepository.js';
 
 export default function PerfilPage() {
+
+  const { currentUser } = useAuth ();
+
   const [usuario, setUsuario] = useState(null);
   const [playlist, setPlaylist] = useState([]);
   const [series, setSeries] = useState([]);
@@ -24,7 +30,30 @@ export default function PerfilPage() {
       }
     }
     //setLoading(false);
-  }, []);
+  }, [currentUser]);
+
+  useEffect(() => {
+    const loading = async () => {
+      const perfilLogado = JSON.parse(localStorage.getItem('perfilLogado'));
+      
+      const filmesDoPerfil = await playlistRepository.getFilmesByPerfil(perfilLogado.id, currentUser.uid);
+      console.log(filmesDoPerfil);
+
+      const todosPerfis = await playlistRepository.getPlaylistsByUser(currentUser.uid);
+      console.log(todosPerfis);
+
+      const filmesCurtidos = await curtidasFilmeRepository.getFilmesCurtidosByUser(currentUser);
+      console.log(filmesCurtidos);
+
+      const filmesCurtidosPerfil = await curtidasFilmeRepository.getFilmesCurtidosByUserPerfil(currentUser, perfilLogado);
+      console.log(filmesCurtidosPerfil);
+
+
+    };
+
+    loading();
+    
+  }, [currentUser]);
 
   if (!usuario) return <p>Carregando usuário...</p>;
 

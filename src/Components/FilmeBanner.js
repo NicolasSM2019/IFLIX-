@@ -4,11 +4,11 @@ function FilmeBanner ({filme}){
 
     return(
         <div className='Banner'>
-            <img src={filme.fotoThumbnail} class="BannerImg" alt="BannerImg"/>
+            <img src={filme.fotoThumbnail} className="BannerImg" alt="BannerImg"/>
         </div>
 
     )
 
 }
 
-export default FilmeBanner
+export default FilmeBanner;

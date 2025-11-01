@@ -1,18 +1,52 @@
-rules_version='2'
+rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+    
+    // 1. COLEÇÃO: users (Perfil Principal)
+    match /users/{userId} {
+      // O UID do documento DEVE ser igual ao UID do usuário logado.
+      allow create: if request.auth != null; 
+      allow read, update, delete: if request.auth.uid == userId;
+    }
+
+    // 2. COLEÇÃO: perfis (Perfis Secundários - NETFLIX)
+    // Garantindo que apenas o dono acesse seus perfis.
+    match /perfis/{perfilId} {
+      allow create: if request.auth != null; 
+      // Permissão baseada no campo 'userId' DENTRO do documento.
+      allow read, update, delete: if request.auth.uid == resource.data.userId;
+    }
+    
+    // 3. COLEÇÃO: playlist_filme (LISTA DE FILMES)
+    match /playlist_filme/{documentId} { // Usei {documentId} para evitar confusão de nome
+      
+      allow create: if request.auth != null;
+      allow read: if request.auth != null; // Leitura Pública para logados
+      
+      // CORREÇÃO CRÍTICA: Verifica se o UID logado é igual ao campo 'userId' do documento.
+      allow update, delete: if request.auth.uid == resource.data.userId;
+    }
+
+    // 4. COLEÇÃO: avaliacao_filme
+    match /avaliacao_filme/{avaliacaoId} {
+      allow create: if request.auth != null;
+      allow read: if request.auth != null;
+      // Permissão baseada no campo 'userId' DENTRO do documento.
+      allow update, delete: if request.auth.uid == resource.data.userId;
+    }
+
+    // 5. COLEÇÃO: curtidas_filme
+    match /curtidas_filme/{curtidasId} {
+      allow create: if request.auth != null;
+      allow read: if request.auth != null;
+      // Permissão baseada no campo 'userId' DENTRO do documento.
+      allow update, delete: if request.auth.uid == resource.data.userId;
+    }
+    
+    // 6. Regra geral: Nega tudo o que não foi explicitamente permitido
     match /{document=**} {
-      // This rule allows anyone with your database reference to view, edit,
-      // and delete all data in your database. It is useful for getting
-      // started, but it is configured to expire after 30 days because it
-      // leaves your app open to attackers. At that time, all client
-      // requests to your database will be denied.
-      //
-      // Make sure to write security rules for your app before that time, or
-      // else all client requests to your database will be denied until you
-      // update your rules.
-      allow read, write: if request.time < timestamp.date(2025, 11, 27);
+      allow read, write: if false; 
     }
   }
 }

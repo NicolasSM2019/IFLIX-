@@ -3,9 +3,13 @@ import { useNavigate, useLocation } from "react-router-dom";
 import SelecaoPerfil from "../Components/SelecaoPerfil";
 import { usuarios }  from "../Services/UsuarioMock";
 import { useEffect, useState } from "react";
+import { useAuth } from "../context/AuthContext";
+import usuarioRepository from "../Repositories/UsuarioRepository";
 
 function ProfilePage () {
-  const usuarioLimitador = [...usuarios].sort(() => Math.random() - 0.5).slice(0,4);
+  const { currentUser } = useAuth  ();
+
+  const perfis = [...usuarios].sort(() => Math.random() - 0.5).slice(0,4);
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -17,10 +21,20 @@ function ProfilePage () {
                 message: location.state.message,
                 type: location.state.type 
             });
-            // Limpar o estado para a mensagem não reaparecer
             navigate(location.pathname, { replace: true, state: {} });
         }
-    }, [location.state, location.pathname, navigate]);
+  }, [location.state, location.pathname, navigate]);
+
+  useEffect(() => {
+    const loadPerfis = async () => {
+      const perfisList = await usuarioRepository.getPerfisByUser(currentUser);
+      console.log(perfisList);
+    }
+
+
+    loadPerfis();
+    
+  }, [currentUser]);
 
   return(
    <div className="profiles-container">
@@ -31,7 +45,7 @@ function ProfilePage () {
           </div>
       )}
       
-      <SelecaoPerfil listaDeUsuarios={usuarioLimitador} /> 
+      <SelecaoPerfil listaDePerfis={perfis} /> 
     </div>
   )
 };

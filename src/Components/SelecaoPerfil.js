@@ -3,30 +3,22 @@ import BotaoVazado from "./BotaoVazado";
 import CardPerfil from "./CardPerfil";
 
 
-function SelecaoPerfil ({listaDeUsuarios}) {
-
+function SelecaoPerfil ({listaDePerfis}) {
     return(
-        
-        
         <div className="selecao-perfil">
             <h2>
-                Quem está assistindo? 
+                Qual perfil? 
             </h2>
 
             <div className="janelas">
-
-            {
-                listaDeUsuarios.map(user => 
-                    <CardPerfil key={user.id} usuario={user} />
-                )
-            }
-
+              {
+                  listaDePerfis.map(perfil => 
+                      <CardPerfil key={perfil.id} perfil={perfil} />
+                  )
+              }
             </div>
-
             <BotaoVazado />
-
         </div>
-
     );
 }
 

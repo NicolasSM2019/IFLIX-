@@ -47,7 +47,7 @@ function CarrosselNum({ listaNumerada }) {
         <div className="carrosselNum" ref={scrollRef}>
           {listaNumerada.map((filme, idx) => (
             <div className="conjuntoNum" key={filme.id}>
-              <Link to={`/filme/${filme.id}`} class="link-num" key={idx}>
+              <Link to={`/filme/${filme.id}`} className="link-num" key={idx}>
                 <span className="numero">{idx + 1}</span>
               </Link>
               <CardFilme filme={filme} />

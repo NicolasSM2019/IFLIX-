@@ -1,0 +1,95 @@
+import { db } from '../firebase'; 
+import { addDoc, collection, deleteDoc, doc, getDocs, orderBy, query, where } from 'firebase/firestore';
+
+class AvaliacaoFilmeRepository {
+  constructor() {
+    this.collectionName = "avaliacao_filme";
+  }
+
+  async addAvaliacao(filme, perfil, user, texto, avaliacaoNota) {
+    try {
+      const avaliacaoFilme = {
+        filmeId: filme.id,
+        userId: user.uid,
+        perfilId: perfil.id,
+        avaliacaoNota: avaliacaoNota,
+        conteudo: texto,
+        dataAvaliacao: new Date(),
+        filme: filme,
+        // user: {
+        //   uid: user.uid,
+        //   name: user.name,
+        // },
+      }
+
+      const docRef = await addDoc(collection(db, this.collectionName), {
+        ...avaliacaoFilme
+      });
+
+      console.log(`Avaliação ${docRef.id} adicionada ao filme ${avaliacaoFilme.filmeId} pelo usuário ${user.uid}`);
+
+    } catch (error) {
+      console.error("Erro ao adicionar avaliação.", error);
+    }
+  }
+
+  async removeAvaliacao(avaliacaoId) {
+    try {
+      const docRef = doc(db, this.collectionName, avaliacaoId);
+      await deleteDoc(docRef);
+
+      console.log(`Filme (Documento: ${avaliacaoId}) removida.`);
+
+      return true;
+    } catch (error) {
+      console.error("Erro ao remover avaliação.", error);
+    }
+  }
+
+  async getAvaliacoesByFilme(filmeId) {
+    try {
+      const q = query(
+        collection(db, this.collectionName),
+        where("filmeId", "==", filmeId),
+        //orderBy("dataAvaliacao", "desc")
+      );
+
+      const snapshot = await getDocs(q);
+      
+      const avaliacoes = snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }));
+
+      return avaliacoes;
+
+    } catch (error) {
+      console.error("Erro ao buscar avaliações.", error);
+    }
+  }
+
+  async getAvaliacoesByUser(userId) {
+    try {
+      const q = query(
+        collection(db, this.collectionName),
+        where("userId", "==", userId),
+        //orderBy("dataAvaliacao", "desc")
+      );
+
+      const snapshot = await getDocs(q);
+      
+      const avaliacoes = snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }));
+
+      return avaliacoes;
+
+    } catch (error) {
+      console.error("Erro ao buscar avaliações.", error);
+    }
+  }
+}
+
+const avaliacaoFilmeRepository = new AvaliacaoFilmeRepository();
+export default avaliacaoFilmeRepository;
