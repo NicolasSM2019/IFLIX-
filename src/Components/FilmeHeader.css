@@ -4,168 +4,101 @@
   padding: 25px;
   gap: 40px;
   max-width: 700px;
-}
-
-.texto {
-  display: flex;
+  color: white;
   font-family: Arial, Helvetica, sans-serif;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
 }
 
 .infoFilme {
   display: flex;
   flex-direction: column;
   gap: 15px;
-  width: 100%;
-  height: auto;
-  padding: 5px;
+}
+
+.NomeFilme {
+  font-size: 35px;
+  font-weight: bold;
 }
 
 .Tempo {
-  font-size: 16px;
-  color: rgba(200, 200, 200, 0.85);
+  font-size: 14px;
+  color: #ccc;
 }
 
 .caracteristicas {
   display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 20px;
+  gap: 15px;
+  font-size: 14px;
 }
 
-.lancamento {
-  font-weight: bold;
-}
-
-.temporadas {
+.hd-texto {
+  background-color: #000;
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1px solid #333;
   font-weight: bold;
 }
 
 .classificacao {
   display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 10px;
   align-items: center;
-}
-
-.hd-texto {
-  font-weight: bold;
-  border: solid 1px white;
-  border-radius: 2px;
-  width: 40px;
-  height: 25px;
-  padding-left: 5px;
+  gap: 10px;
 }
 
 .faixa-etaria-icon {
-  width: 40px;
-  height: 28px;
-  padding: 10px;
-  font-size: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
+  font-size: 14px;
   font-weight: bold;
-}
-
-.faixa-etaria-icon:hover {
-  scale: 1.08;
-}
-
-.icon-green {
-  border-radius: 5px;
-  background: green;
-  color: white;
+  padding: 5px 10px;
+  border-radius: 6px;
+  width: fit-content;
+  transition: 0.3s;
 }
 
 .icon-red {
-  border-radius: 5px;
-  background: red;
-  color: white;
+  background-color: #e50914;
+}
+
+.icon-green {
+  background-color: #2ecc71;
+}
+
+.faixa-etaria-icon:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 12px rgba(229, 9, 20, 0.6);
 }
 
 .sobre {
-  font-size: 18px;
-  color: white;
-  line-height: 1.4;
-}
-
-.descricao {
-  font-size: 20px;
-  color: white;
-  line-height: 1.4;
-  gap: 40px;
-}
-
-.genero-elenco-estefilme {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  gap: 10px;
-  min-width: 260px;
-  border: solid 1px white;
-  background-color: rgba(245, 245, 245, 0.95);
-  border-radius: 6px;
-  padding: 8px 12px;
-  color: black;
-}
-
-.nomezinho {
   font-size: 14px;
-  font-weight: bold;
-  text-align: center;
-  padding: 2px 0;
+  color: #ccc;
 }
 
-.card-menu {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 20px;
-  padding: 20px;
-  margin-top: 26px;
-  margin-right: 10px;
-  /* border: solid 2px red; */
-}
-
-.cor-visao {
-  color: rgb(255, 0, 0);
-  font-size: 20px;
-}
-
-.Nome {
+/* ====== DescriÃ§Ã£o ====== */
+.descricao {
   display: flex;
   flex-direction: column;
+  gap: 15px;
+  line-height: 1.6;
+  font-size: 15px;
+  color: #ddd;
 }
 
 .atores-container {
-  display: flex;
-  flex-direction: row;
-  border-left: 3px solid crimson;
-  padding: 10px;
-  margin-top: 25px;
+  font-style: italic;
+  color: #aaa;
 }
 
-.atores-container .titulo-elenco {
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.atores-container .ator {
-  font-size: 15px;
-  color: rgba(230, 230, 230, 0.9);
-}
-
+/* ====== BotÃµes ====== */
 .Botoes-detalhes {
   display: flex;
-  gap: 20px;
-  padding-top: 70px;
-  width: 200px;
-  height: 40px;
-  border-radius: 5px;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 15px;
+  padding-top: 25px;
+  flex-wrap: nowrap;
 }
 
 .estilo-botao,
@@ -173,30 +106,58 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px; /* espaço entre ícone e texto */
-  min-width: 150px; /* largura fixa igual */
-  height: 45px; /* altura fixa igual */
+  gap: 8px;
+  width: 150px;
+  height: 45px;
   border-radius: 6px;
   font-weight: bold;
-  font-size: 16px;
+  font-size: 15px;
   cursor: pointer;
-  transition: transform 0.2s;
   text-transform: uppercase;
+  transition: all 0.25s ease;
+  white-space: nowrap;
 }
 
 .estilo-botao {
-  background-color: #ff0033;
-  color: white;
-  border: none;
+  background-color: #e50914;
+  color: #fff;
+}
+
+.estilo-botao:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(229, 9, 20, 0.5);
 }
 
 .estilo-lista {
-  background-color: white;
-  color: black;
-  border: 1px solid #ccc;
+  background-color: #fff;
+  color: #e50914;
 }
 
-.estilo-botao:hover,
 .estilo-lista:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+/* ====== Menu inferior ====== */
+.card-menu {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 30px;
+  padding: 20px 0;
+  margin-top: 10px;
+  flex-wrap: nowrap;
+}
+
+.cor-visao {
+  color: #ff0000;
+  font-size: 17px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.cor-visao:hover {
+  text-shadow: 0 0 10px rgba(255, 0, 0, 0.6);
   transform: scale(1.05);
 }

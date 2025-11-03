@@ -1,0 +1,182 @@
+/* Estrutura principal */
+.page-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #000;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  position: relative;
+}
+
+/* Botão Entrar (Link estilizado) */
+.botao-entrar {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  background-color: #e50914;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  z-index: 10;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.botao-entrar:hover {
+  background-color: #f40612;
+}
+
+/* Hero */
+.hero-section {
+  text-align: center;
+  background-image: linear-gradient(to bottom, rgba(0,0,0,0.8), rgba(0,0,0,1)),
+    url("https://assets.nflxext.com/ffe/siteui/vlv3/5e15f87b-cd2c-43b5-85f0-0b985c292743/332b7e7a-74b4-4a57-b01e-724d6a4ad7c8/BR-pt-20231009-popsignuptwoweeks-perspective_alpha_website_large.jpg");
+  background-size: cover;
+  background-position: center;
+  padding: 100px 20px 60px;
+  display: flex;
+  flex-direction: column; /* garante que elementos fiquem em coluna */
+  align-items: center;    /* centraliza horizontalmente */
+}
+
+.hero-section h1 {
+  font-size: 3rem;
+  color: #e50914;
+  margin-bottom: 10px; /* espaço entre título e parágrafo */
+}
+
+.hero-section p {
+  font-size: 1.2rem;
+  margin: 0; /* remove margem que poderia empurrar para lado */
+}
+
+.hero-section .hero-action {
+  margin-top: 20px;
+}
+
+.hero-section input {
+  padding: 10px;
+  width: 250px;
+  border: none;
+  border-radius: 4px;
+  margin-right: 10px;
+}
+
+.hero-section button {
+  padding: 10px 20px;
+  background-color: #e50914;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Em alta */
+.em-alta {
+  padding: 40px 20px;
+}
+
+.em-alta h2 {
+  margin-bottom: 20px;
+}
+
+.filmes {
+  display: flex;
+  flex-direction: row; /* horizontal */
+  gap: 15px;           /* espaçamento entre os cards */
+  overflow-x: auto;    /* scroll horizontal */
+  scrollbar-width: none; /* esconde scroll Firefox */
+}
+
+.filmes::-webkit-scrollbar {
+  display: none; /* esconde scroll Chrome/Safari/Edge */
+}
+
+.filme-card {
+  flex: 0 0 150px; /* largura fixa */
+  height: 220px;
+  background-color: #222;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* Motivos */
+.motivos {
+  padding: 40px 20px;
+}
+
+.motivos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.motivo {
+  background-color: #111;
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 300px; /* largura menor */
+  margin: 0 auto;   /* centraliza horizontalmente */
+}
+
+/* FAQ */
+.faq {
+  padding: 40px 20px;
+  background-color: #111;
+}
+
+.faq h2 {
+  margin-bottom: 20px;
+}
+
+.faq-item {
+  background-color: #222;
+  margin: 10px auto;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s;
+  padding: 15px;
+  max-width: 1300px;
+}
+
+.faq-item:hover {
+  background-color: #333;
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+}
+
+.faq-answer {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: #ccc;
+}
+
+/* Rodapé */
+footer, .rodape-container {
+  background-color: #000;
+  color: #aaa;
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid #222;
+  margin-top: auto;
+}
+
+/* Garante que o rodapé fique sempre no fim da página */
+.page-container > :last-child {
+  margin-top: auto;
+}

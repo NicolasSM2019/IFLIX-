@@ -12,10 +12,12 @@ import  PoliticaPage from "./pages/PoliticaPage"
 import ProtectedRoute from "./ProtectedRoute"
 import Rodape from "./Components/Rodape";
 import FilmeComentarioPage from "./pages/FilmeComentarioPage";
+import IndexPageProfessor from "./pages/IndexPageProfessor";
 
 function MainRoutes() {
     return (
         <Routes>
+            <Route path="/" element={<IndexPageProfessor />} />
             <Route path="/" element={<LoginPage />} />
             <Route path="/registro" element={<RegistroPage />} />
 
