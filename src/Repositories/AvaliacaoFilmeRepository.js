@@ -68,11 +68,11 @@ class AvaliacaoFilmeRepository {
     }
   }
 
-  async getAvaliacoesByUser(userId) {
+  async getAvaliacoesByUser(user) {
     try {
       const q = query(
         collection(db, this.collectionName),
-        where("userId", "==", userId),
+        where("userId", "==", user.uid),
         //orderBy("dataAvaliacao", "desc")
       );
 

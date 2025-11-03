@@ -8,13 +8,13 @@ class PlaylistRepository {
   }
 
   async addFilmePlaylist(filme, perfil, user) {
-    
+  
     try {
       const playlistFilme = {
         id: user.uid + '-'+ perfil.id,
         userId: user.uid,
         filmeId: filme.id,
-        playlistId: perfil.id,
+        perfilId: perfil.id,
         playlistNome: perfil.nomeCompleto,
         created: new Date(),
         filme: filme,
@@ -25,7 +25,7 @@ class PlaylistRepository {
         ...playlistFilme
       });
 
-      console.log(`Filme ${filme.id} adicionado à playlist ${perfil.nome} para ${user.uid}`);
+      console.log(`Filme ${filme.id} adicionado à playlist ${perfil.id} para ${user.uid}`);
 
       return true;
     } catch(error) {
@@ -34,12 +34,12 @@ class PlaylistRepository {
     }
   }
 
-  async removeFilmePlaylist(playlistId) {
+  async removeFilmePlaylist(playlistDocId) {
     try {
-      const docRef = doc(db, this.collectionName, playlistId);
+      const docRef = doc(db, this.collectionName, playlistDocId);
       await deleteDoc(docRef);
 
-      console.log(`Filme (Documento: ${playlistId}) removido da playlist.`);
+      console.log(`Filme (Documento: ${playlistDocId}) removido da playlist.`);
 
       return true;
     } catch (error) {
@@ -48,34 +48,60 @@ class PlaylistRepository {
     }
   }
 
-  async getFilmesByPerfil(perfilId, userId) {
-      try {
-        const q = query(
-          collection(db, this.collectionName),
-          where("playlistId", "==", perfilId),
-          where("userId", "==", userId)
-        );
+  async isInPlaylist(filme, perfil, user) {
+    try {
+      const filmeId = Number(filme.id);
+      const perfilId = Number(perfil.id);
+      const q = query(
+        collection(db, this.collectionName),
+        where("perfilId", "==", perfilId),
+        where("userId", "==", user.uid),
+        where("filmeId", "==", filmeId),
+      );
 
-        const snapshot = await getDocs(q);
+      const snapshot = await getDocs(q);
+      const inPlaylist = snapshot.size > 0;
 
-        const filmes = snapshot.docs.map(doc => ({
-          id: doc.id,
-          ...doc.data()
-        }));
+      console.log(`Usuário ${user.uid} no perfil ${perfil.id} tem o filme ${filme.id} em playlist: ${inPlaylist}`);
+      
+      return inPlaylist;
 
-        return filmes;
-        
-      } catch (error) {
-        console.error("Erro ao buscar filmes por perfil:", error);
-        return [];
-      }
+
+    } catch (error) {
+      console.log(error);
+      return false;;
+    }
+
   }
 
-  async getPlaylistsByUser(userId) {
+  async getFilmesByPerfil(perfil, user) {
+    try {
+      const q = query(
+        collection(db, this.collectionName),
+        where("perfilId", "==", perfil.id),
+        where("userId", "==", user.uid)
+      );
+
+      const snapshot = await getDocs(q);
+
+      const filmes = snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }));
+
+      return filmes;
+      
+    } catch (error) {
+      console.error("Erro ao buscar filmes por perfil:", error);
+      return [];
+    }
+  }
+
+  async getPlaylistsByUser(user) {
      try {
       const q = query(
         collection(db, this.collectionName),
-        where("userId", "==", userId)
+        where("userId", "==", user.uid)
       );
 
       const snapshot = await getDocs(q);
@@ -86,11 +112,11 @@ class PlaylistRepository {
       }));
 
       const playlistsAgrupadas = todosOsFilmes.reduce((acc, item) => {
-          const key = item.playlistId; 
+          const key = item.perfilId; 
           
           if (!acc[key]) {
               acc[key] = { 
-                  playlistId: item.playlistId, 
+                  perfilId: item.perfilId, 
                   playlistNome: item.playlistNome, 
                   filmes: [],
               };

@@ -7,6 +7,7 @@ import Carrossel from '../Components/Carrossel.js';
 import playlistRepository from '../Repositories/PlaylistRepository.js';
 import { useAuth } from '../context/AuthContext.js';
 import curtidasFilmeRepository from '../Repositories/CurtidasFilmeRepository.js';
+import avaliacaoFilmeRepository from '../Repositories/AvaliacaoFilmeRepository.js';
 
 export default function PerfilPage() {
 
@@ -21,18 +22,25 @@ export default function PerfilPage() {
     const loading = async () => {
       const perfilLogado = JSON.parse(localStorage.getItem('perfilLogado'));
       
-      const filmesDoPerfil = await playlistRepository.getFilmesByPerfil(perfilLogado.id, currentUser.uid);
+      const filmesDoPerfil = await playlistRepository.getFilmesByPerfil(perfilLogado, currentUser);
+      console.log('filmesDoPerfil');
       console.log(filmesDoPerfil);
 
-      const todosPerfis = await playlistRepository.getPlaylistsByUser(currentUser.uid);
-      console.log(todosPerfis);
+      const playlistsUsuario = await playlistRepository.getPlaylistsByUser(currentUser);
+      console.log('perfils/playlist');
+      console.log(playlistsUsuario);
 
       const filmesCurtidos = await curtidasFilmeRepository.getFilmesCurtidosByUser(currentUser);
+      console.log('filmesCurtidos');
       console.log(filmesCurtidos);
 
       const filmesCurtidosPerfil = await curtidasFilmeRepository.getFilmesCurtidosByUserPerfil(currentUser, perfilLogado);
+      console.log('filmesCurtidos/perfil');
       console.log(filmesCurtidosPerfil);
 
+      const filmesAvaliados = await avaliacaoFilmeRepository.getAvaliacoesByUser(currentUser);
+      console.log('filmesAvaliados');
+      console.log(filmesAvaliados);
 
     };
 

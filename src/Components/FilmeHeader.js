@@ -44,7 +44,7 @@ function FilmeHeader({
             </div>
 
           <div className='card-menu'>
-              <Link className='cor-visao'>
+              <Link className='cor-visao' to={`/${filme.tipo}/${filme.id}/comentarios`}>
                   COMENTÁRIOS
               </Link>
               <Link className='cor-visao' to={'/catalogo'}> 
