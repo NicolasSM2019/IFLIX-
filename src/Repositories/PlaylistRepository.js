@@ -15,7 +15,7 @@ class PlaylistRepository {
         userId: user.uid,
         filmeId: filme.id,
         perfilId: perfil.id,
-        playlistNome: perfil.nomeCompleto,
+        perfilNome: perfil?.nome || user?.nomeCompleto || 'principal',
         created: new Date(),
         filme: filme,
         assistidido: false
@@ -117,7 +117,7 @@ class PlaylistRepository {
           if (!acc[key]) {
               acc[key] = { 
                   perfilId: item.perfilId, 
-                  playlistNome: item.playlistNome, 
+                  perfilNome: item.perfilNome, 
                   filmes: [],
               };
           }

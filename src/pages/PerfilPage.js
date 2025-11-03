@@ -22,7 +22,9 @@ export default function PerfilPage() {
     const loading = async () => {
       const perfilLogado = JSON.parse(localStorage.getItem('perfilLogado'));
       
-      const filmesDoPerfil = await playlistRepository.getFilmesByPerfil(perfilLogado, currentUser);
+      const filmesDoPerfilResult = await playlistRepository.getFilmesByPerfil(perfilLogado, currentUser);
+
+      const filmesDoPerfil = await filmesDoPerfilResult.map(result => result.filme).values().toArray();
       console.log('filmesDoPerfil');
       console.log(filmesDoPerfil);
 
