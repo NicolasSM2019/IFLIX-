@@ -9,6 +9,8 @@ import TrendsPage from "./pages/TrendsPage";
 import RegistroPage from "./pages/RegistroPage";
 import  PoliticaPage from "./pages/PoliticaPage"
 
+import NaoEncontrado from "./pages/NotFound";
+
 import ProtectedRoute from "./ProtectedRoute"
 import Rodape from "./Components/Rodape";
 import FilmeComentarioPage from "./pages/FilmeComentarioPage";
@@ -35,6 +37,8 @@ function MainRoutes() {
               <Route path="/catalogo/:tipo" element={<CatalogoPage />} />
             </Route>
             <Route path="/privacidade"  element={<PoliticaPage />} />
+
+            <Route path="/NaoEncontrado" element={<NaoEncontrado />} />
             
             <Route path="/catalogo" element={<CatalogoPage />} />
             <Route path="/catalogo/:tipo" element={<CatalogoPage />} />

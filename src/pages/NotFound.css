@@ -1,3 +1,38 @@
-.title {
+.Corpo {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed; 
+}
+
+.notfound-container {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column; 
+  justify-content: center; 
+  align-items: center;     
+  text-align: center;
+  gap: 10px; 
+}
+
+.titleFound {
+  font-size: 2.5rem;
+  font-weight: bold;
   color: white;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+  margin: 0;
+}
+
+.Error-404 {
+  font-size: 4rem;
+  color: #ff4444;
+  font-weight: 700;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+  margin: 0;
 }
