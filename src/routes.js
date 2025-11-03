@@ -17,6 +17,7 @@ function MainRoutes() {
     return (
         <Routes>
             <Route path="/" element={<LoginPage />} />
+            <Route path="/login" element={<LoginPage />} />
             <Route path="/registro" element={<RegistroPage />} />
 
             <Route element={<ProtectedRoute />}>
