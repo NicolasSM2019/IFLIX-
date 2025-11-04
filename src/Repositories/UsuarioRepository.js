@@ -27,6 +27,7 @@ class UsuarioRepository {
       const novoPerfilData = {
         userId: user.uid,
         perfil: perfilNome,
+        nome: perfilNome,
         dataRegistro: new Date()
       };
       

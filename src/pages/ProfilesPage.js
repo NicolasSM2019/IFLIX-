@@ -5,6 +5,7 @@ import { usuarios }  from "../Services/UsuarioMock";
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import usuarioRepository from "../Repositories/UsuarioRepository";
+import Rodape from '../Components/Rodape';
 
 function ProfilePage () {
   const { currentUser } = useAuth  ();
@@ -46,6 +47,8 @@ function ProfilePage () {
       )}
       
       <SelecaoPerfil listaDePerfis={perfis} /> 
+
+       <Rodape />
     </div>
   )
 };

@@ -19,6 +19,7 @@ import playlistRepository from "../Repositories/PlaylistRepository";
 import { useAuth } from "../context/AuthContext";
 import curtidasFilmeRepository from "../Repositories/CurtidasFilmeRepository";
 import avaliacaoFilmeRepository from "../Repositories/AvaliacaoFilmeRepository";
+import Rodape from "../Components/Rodape";
 
 function FilmePage() {
 
@@ -137,26 +138,6 @@ function FilmePage() {
         setIsModalOpen(false);
     };
 
-    const handleMinhaListaClick = () => {
-        if (!filme) {
-            alert("Erro: filme não carregado.");
-            return;
-        }
-
-        try {
-            const foiAdicionado = MinhaListaLocalService.adicionarItem(filme.id, filme.tipo);
-            
-            if (foiAdicionado) {
-                alert(`${filme.titulo} foi adicionado à Minha Lista!`);
-            } else {
-                alert(`${filme.titulo} JÁ ESTÁ na Minha Lista.`);
-            }
-        } catch (error) {
-            alert("Erro ao salvar na lista local.");
-            console.error(error);
-        }
-    };
-
     if (carregando) {
         return (
             <>
@@ -206,6 +187,8 @@ function FilmePage() {
                 onClose={handleCloseModal}  
                 trailerKey={trailerKey} 
             />
+
+            <Rodape />
         </div>
     );
 }
