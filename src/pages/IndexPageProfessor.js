@@ -1,11 +1,12 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./IndexPageProfessor.css";
 import Rodape from "../Components/Rodape";
+import CineLogo from "../imagens/CineLogo.png";
 
 export default function IndexPageProfessor() {
-  // Estado para controlar quais perguntas estão abertas
   const [openFAQ, setOpenFAQ] = useState({});
+  const navigate = useNavigate();
 
   const toggleFAQ = (index) => {
     setOpenFAQ((prev) => ({
@@ -14,24 +15,28 @@ export default function IndexPageProfessor() {
     }));
   };
 
+  const handleLogoClick = () => {
+    navigate("/");
+  };
+
   return (
     <div className="page-container">
-      {/* Botão Entrar (leva para /login) */}
-      <Link to="/login" className="botao-entrar">
+      <Link to="/LoginPage" className="botao-entrar">
         Entrar
       </Link>
 
-      {/* Seção principal */}
       <section className="hero-section">
-        <h1>Filmes, séries e muito mais. Sem limites.</h1>
-        <p>Assista onde quiser. Cancele quando quiser.</p>
-        <div className="hero-action">
-          <input type="email" placeholder="Email" />
-          <button>Vamos lá &gt;</button>
-        </div>
+        <button className="cine-logo-btn" onClick={handleLogoClick}>
+          <img
+            src={CineLogo}
+            alt="Logo Cineclube IFlix"
+            className="cine-logo"
+          />
+        </button>
+
+        <h1>Cineclube IFlix</h1>
       </section>
 
-      {/* Em alta */}
       <section className="em-alta">
         <h2>Em alta</h2>
         <div className="filmes">
@@ -43,7 +48,6 @@ export default function IndexPageProfessor() {
         </div>
       </section>
 
-      {/* Motivos */}
       <section className="motivos">
         <h2>Por que escolher o Cineclube IFlix?</h2>
         <div className="motivos-grid">
@@ -54,120 +58,53 @@ export default function IndexPageProfessor() {
         </div>
       </section>
 
-      {/* FAQ */}
       <section className="faq">
         <h2>Perguntas frequentes</h2>
 
-        {/* Pergunta 1 */}
-        <div className="faq-item">
-          <div
-            className="faq-question"
-            onClick={() => toggleFAQ(1)}
-            style={{ cursor: "pointer" }}
-          >
-            <span>O que é Cineclube IFlix?</span>
-            <span>{openFAQ[1] ? "-" : "+"}</span>
-          </div>
-          {openFAQ[1] && (
-            <div className="faq-answer">
-              Cineclube IFlix é uma plataforma de streaming que oferece filmes,
-              séries e conteúdos exclusivos para todos os dispositivos, sem
-              anúncios e com catálogo atualizado semanalmente.
+        {[
+          {
+            q: "O que é Cineclube IFlix?",
+            a: "Cineclube IFlix é uma plataforma de streaming que oferece filmes, séries e conteúdos exclusivos para todos os dispositivos, sem anúncios e com catálogo atualizado semanalmente.",
+          },
+          {
+            q: "Onde posso assistir?",
+            a: "Você pode assistir no seu celular, tablet, Smart TV ou computador.",
+          },
+          {
+            q: "Posso cancelar a qualquer momento?",
+            a: "Sim, você pode cancelar quando quiser, sem taxas ou complicações.",
+          },
+          {
+            q: "Quais formas de pagamento são aceitas?",
+            a: "Aceitamos cartões de crédito, débito e algumas carteiras digitais.",
+          },
+          {
+            q: "Existe período de teste gratuito?",
+            a: "Sim, oferecemos um período de teste gratuito para novos usuários.",
+          },
+          {
+            q: "Como entro em contato com o suporte?",
+            a: "Você pode entrar em contato pelo e-mail suporte@cineclubeiflix.com ou pelo chat dentro da plataforma.",
+          },
+        ].map((item, index) => (
+          <div className="faq-item" key={index}>
+            <div
+              className="faq-question"
+              onClick={() => toggleFAQ(index)}
+              style={{ cursor: "pointer" }}
+            >
+              <span>{item.q}</span>
+              <span>{openFAQ[index] ? "-" : "+"}</span>
             </div>
-          )}
-        </div>
-
-        {/* Pergunta 2 */}
-        <div className="faq-item">
-          <div
-            className="faq-question"
-            onClick={() => toggleFAQ(2)}
-            style={{ cursor: "pointer" }}
-          >
-            <span>Onde posso assistir?</span>
-            <span>{openFAQ[2] ? "-" : "+"}</span>
+            {openFAQ[index] && <div className="faq-answer">{item.a}</div>}
           </div>
-          {openFAQ[2] && (
-            <div className="faq-answer">
-              Você pode assistir no seu celular, tablet, Smart TV ou computador.
-            </div>
-          )}
-        </div>
-
-        {/* Pergunta 3 */}
-        <div className="faq-item">
-          <div
-            className="faq-question"
-            onClick={() => toggleFAQ(3)}
-            style={{ cursor: "pointer" }}
-          >
-            <span>Posso cancelar a qualquer momento?</span>
-            <span>{openFAQ[3] ? "-" : "+"}</span>
-          </div>
-          {openFAQ[3] && (
-            <div className="faq-answer">
-              Sim, você pode cancelar quando quiser, sem taxas ou complicações.
-            </div>
-          )}
-        </div>
-
-        {/* Pergunta 4 */}
-        <div className="faq-item">
-          <div
-            className="faq-question"
-            onClick={() => toggleFAQ(4)}
-            style={{ cursor: "pointer" }}
-          >
-            <span>Quais formas de pagamento são aceitas?</span>
-            <span>{openFAQ[4] ? "-" : "+"}</span>
-          </div>
-          {openFAQ[4] && (
-            <div className="faq-answer">
-              Aceitamos cartões de crédito, débito e algumas carteiras digitais.
-            </div>
-          )}
-        </div>
-
-        {/* Pergunta 5 */}
-        <div className="faq-item">
-          <div
-            className="faq-question"
-            onClick={() => toggleFAQ(5)}
-            style={{ cursor: "pointer" }}
-          >
-            <span>Existe período de teste gratuito?</span>
-            <span>{openFAQ[5] ? "-" : "+"}</span>
-          </div>
-          {openFAQ[5] && (
-            <div className="faq-answer">
-              Sim, oferecemos um período de teste gratuito para novos usuários.
-            </div>
-          )}
-        </div>
-
-        {/* Pergunta 6 */}
-        <div className="faq-item">
-          <div
-            className="faq-question"
-            onClick={() => toggleFAQ(6)}
-            style={{ cursor: "pointer" }}
-          >
-            <span>Como entro em contato com o suporte?</span>
-            <span>{openFAQ[6] ? "-" : "+"}</span>
-          </div>
-          {openFAQ[6] && (
-            <div className="faq-answer">
-              Você pode entrar em contato pelo e-mail suporte@cineclubeiflix.com
-              ou pelo chat dentro da plataforma.
-            </div>
-          )}
-        </div>
+        ))}
       </section>
 
-      {/* Rodapé */}
       <Rodape />
     </div>
   );
 }
+
 
 
