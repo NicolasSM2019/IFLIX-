@@ -19,7 +19,7 @@ function Carrossel({ listadeFilmes, descricao, expandido = false }) {
     <div className="minhaLista">
       <h2 className="titulo-carrossel">{descricao}</h2>
 
-      {/* Container do carrossel + botões */}
+
       <div className="carrosel-container">
         <button className="carrossel-button prev" onClick={scrollLeft}>
           &#10094;

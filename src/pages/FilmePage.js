@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import "./FilmePage.css";
 import { useParams } from "react-router-dom";
 import FilmesServiceApi from "../Services/FilmesServiceApi";
-import { MinhaListaLocalService } from "../Services/MinhaListaService";
+// import { MinhaListaLocalService } from "../Services/MinhaListaService"; // <-- Não precisamos mais disso
 
 import Banner from "../Components/FilmeBanner";
 import Header from '../Components/FilmeHeader';
@@ -11,11 +11,12 @@ import ComentariosContainer from '../Components/ComentariosContainer';
 import Carrossel from "../Components/Carrossel";
 import NotFound from "./NotFound";
 import NavBar from "../Components/NavBar";
-// import FilmePageSkeleton from "../Components/FilmePageSkeleton"; 
 import "./FilmePage.css";
-import playlistRepository from "../Repositories/PlaylistRepository";
+
+// 1. IMPORTS DO FIREBASE E REPOSITÓRIOS
+import playlistRepository from "../Repositories/PlaylistRepository"; // <-- Você também vai precisar de um para a playlist
 import { useAuth } from "../context/AuthContext";
-import curtidasFilmeRepository from "../Repositories/CurtidasFilmeRepository";
+import curtidasFilmeRepository from "../Repositories/CurtidasFilmeRepository"; // <-- AQUI
 import avaliacaoFilmeRepository from "../Repositories/AvaliacaoFilmeRepository";
 import Rodape from "../Components/Rodape";
 
@@ -32,6 +33,14 @@ function FilmePage() {
     const [recomendacao, setRecomendacao] = useState([]);
     const [comentarios, setComentarios] = useState([]);
 
+    // 2. NOVOS ESTADOS PARA O FIREBASE
+    const [curtiu, setCurtiu] = useState(false);
+    const [curtidaId, setCurtidaId] = useState(null); // <-- O ID que o wasCurtida retorna
+    const [totalCurtidas, setTotalCurtidas] = useState(0);
+    const [inPlaylist, setInPlaylist] = useState(false);
+    const [playlistFilmeId, setPlaylistFilmeId] = useState(null); // <-- ID da playlist
+
+    // UseEffect para buscar dados da API (Seu código original, sem mudanças)
     useEffect(() => {
         const fetchFilme = async () => {
             if (!id || !tipo) {
@@ -73,32 +82,56 @@ function FilmePage() {
         fetchFilme();
     }, [id, tipo]);
 
+    // 3. USEEFFECT PARA CARREGAR DADOS DO FIREBASE (Atualizado)
     useEffect(() => {
       const loadDados = async () => {
-        const perfilLogado = JSON.parse(localStorage.getItem('perfilLogado'));
+        // Se não houver usuário logado, redefinimos os estados
+        if (!currentUser) {
+            console.log("Usuário não logado.");
+            setCurtiu(false);
+            setCurtidaId(null);
+            setInPlaylist(false);
+            setPlaylistFilmeId(null);
+            setTotalCurtidas(0); // <-- Zerar contagem se deslogado
+            return;
+        }
 
-        console.log(`loading filme ${id} para o ususario ${currentUser?.uid}`)
+        const perfilLogado = JSON.parse(localStorage.getItem('perfilLogado'));
+        console.log(`Carregando dados do Firebase para filme ${id} e usuário ${currentUser?.uid}`);
         
         const filmeId = Number(id);
         
-        const comentariosAutorais = await avaliacaoFilmeRepository.getAvaliacoesByFilme(filmeId);
-        console.log('comentarios:')
-        console.log(comentariosAutorais);
+        // --- CONEXÃO COM O REPOSITÓRIO DE CURTIDAS ---
+        // (a) Pega a contagem total
+        const curtidasCount = await curtidasFilmeRepository.getCurtidasByFilmeCount(filmeId);
+        setTotalCurtidas(curtidasCount);
+        console.log(`Total de curtidas: ${curtidasCount}`);
 
-        const curtidas = await curtidasFilmeRepository.getCurtidasByFilmeCount(filmeId);
-        console.log(`curtidas: ${curtidas}`);
-
-        const curtiu = await curtidasFilmeRepository.wasCurtida(filme, currentUser);
-        console.log(`curtiu: ${curtiu}`);
-
+        // (b) Verifica se o usuário logado curtiu e pega o ID da curtida
+        const idDaCurtida = await curtidasFilmeRepository.wasCurtida(filme, currentUser);
+        setCurtiu(!!idDaCurtida); // !!(string) = true, !!(null) = false
+        setCurtidaId(idDaCurtida); // Salva o ID (ou null) no estado
+        console.log(`Usuário curtiu: ${!!idDaCurtida} (ID: ${idDaCurtida})`);
         
-        const inPlaylist = await playlistRepository.isInPlaylist(filme, perfilLogado, currentUser);
-        console.log(`inPlaylist: ${inPlaylist}`);
-      };
-      if(filme)
-        loadDados();
-    }, [id, filme]);
+        // --- CONEXÃO COM O REPOSITÓRIO DE PLAYLIST ---
+        // (Assumindo que seu playlistRepository funciona igual ao de curtidas)
+        const idDaPlaylist = await playlistRepository.isInPlaylist(filme, perfilLogado, currentUser);
+        setInPlaylist(!!idDaPlaylist);
+        setPlaylistFilmeId(idDaPlaylist);
+        console.log(`Está na playlist: ${!!idDaPlaylist} (ID: ${idDaPlaylist})`);
 
+        // (Seu código original de avaliações)
+        const comentariosAutorais = await avaliacaoFilmeRepository.getAvaliacoesByFilme(filmeId);
+        console.log('Comentários autorais:', comentariosAutorais);
+      };
+
+      if(filme) { // Só executa quando os dados da API (filme) chegarem
+        loadDados();
+      }
+    // Adicionamos currentUser como dependência
+    }, [id, filme, currentUser]); 
+
+    
     const headerOpenModal = () => {
        if (trailerKey) {    
         setIsModalOpen(true);
@@ -107,30 +140,55 @@ function FilmePage() {
        }
     };
 
-    const handleAddFilmePlaylist = () => {
+    // 4. HANDLERS (AÇÕES) ATUALIZADOS
+
+    const handleAddFilmePlaylist = async () => {
+      if (!currentUser) return alert("Você precisa estar logado.");
+      if (inPlaylist) return; // Segurança: Não adiciona se já estiver
+
       const perfilLogado = JSON.parse(localStorage.getItem('perfilLogado'));
-      playlistRepository.addFilmePlaylist(filme, perfilLogado, currentUser);
+      const novoId = await playlistRepository.addFilmePlaylist(filme, perfilLogado, currentUser);
+      
+      if (novoId) {
+        setInPlaylist(true);
+        setPlaylistFilmeId(novoId);
+      }
+          };
 
+     const handleRemoveFilmePlaylist = async () => {
+       if (!playlistFilmeId) return; // Segurança: Não remove se não tiver ID
 
-      const avaliacaoTexto = "Bom filme";
-      const avaliacaoNota = 9;
-      avaliacaoFilmeRepository.addAvaliacao(filme, perfilLogado, currentUser, avaliacaoTexto, avaliacaoNota);
+       await playlistRepository.removeFilmePlaylist(playlistFilmeId); // Passa o ID
+       
+       setInPlaylist(false);
+       setPlaylistFilmeId(null);
+     };
+
+    const handleCurtirFilme = async () => {
+      if (!currentUser) return alert("Você precisa estar logado.");
+      if (curtiu) return; // Segurança: Não curte se já curtiu
+
+      const perfilLogado = JSON.parse(localStorage.getItem('perfilLogado'));
+      // A função addCurtida não retorna o ID, então não precisamos salvar
+      await curtidasFilmeRepository.addCurtida(filme, perfilLogado, currentUser);
+      
+      // Precisamos recarregar o ID da curtida para poder removê-la depois
+      const novoId = await curtidasFilmeRepository.wasCurtida(filme, currentUser);
+
+      setCurtiu(true);
+      setCurtidaId(novoId);
+      setTotalCurtidas(totalCurtidas + 1); // Atualiza a contagem na tela
     };
 
-    // const handleRemoveFilmePlaylist = (playlistFilmeId) => {
-    //   playlistRepository.removeFilmePlaylist(playlistFilmeId);
-    // };
+     const handleRemoverCurtidaFilme = async () => {
+       if (!curtidaId) return; // Segurança: Não remove se não tiver ID
 
-    const handleCurtirFilme = () => {
-      const perfilLogado = JSON.parse(localStorage.getItem('perfilLogado'));
-      curtidasFilmeRepository.addCurtida(filme, perfilLogado, currentUser);
-    };
-
-    // const handleRemoverCurtidaFilme = (curtidaId) => {
-    //   curtidasFilmeRepository.removeCurtida(curtidaId);
-    // };
-
-
+       await curtidasFilmeRepository.removeCurtida(curtidaId); // Passa o ID
+       
+       setCurtiu(false);
+       setCurtidaId(null);
+       setTotalCurtidas(totalCurtidas - 1); // Atualiza a contagem na tela
+     };
 
     const handleCloseModal = () => {
         setIsModalOpen(false);
@@ -159,7 +217,12 @@ function FilmePage() {
                 </div>
                 <div className="infos">
                     <Header filme={filme} onAssistirClicado={headerOpenModal} 
+                      curtiu={curtiu}
+                      inPlaylist={inPlaylist}
+                      totalCurtidas={totalCurtidas}
                       onAddPlaylist={handleAddFilmePlaylist} 
+                      onRemovePlaylist={handleRemoveFilmePlaylist}
+                      onRemoveCurtida={handleRemoverCurtidaFilme}
                       onCurtir={handleCurtirFilme}
                     />
                 </div>

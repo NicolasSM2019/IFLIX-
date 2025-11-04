@@ -48,18 +48,22 @@ class CurtidasFilmeRepository {
       );
 
       const snapshot = await getDocs(q);
-      const curtiu = snapshot.size > 0;
-      
-      console.log(`Curtida do ${user.uid} no filme ${filme.id}: ${curtiu}`);
-      
-      return curtiu;
+
+      if (snapshot.empty) {
+        console.log(`Usuario ${user.uid} Não curtiu filme ${filme.id}`);
+        return null; 
+      } else {
+        const curtidaId = snapshot.docs[0].id;
+        console.log(`Curtida do ${user.uid} no filme ${filme.id}: ${curtidaId}`);
+        return curtidaId; 
+      }
 
     } catch (error) {
       console.error(`Erro ao buscar curtida do ${user.uid} no filme ${filme.id}.`, error);
-      return false;
+      return null; 
     }
+  
   }
-
   async getFilmesCurtidosByUserPerfil(user, perfil) {
     try {
       const q = query(

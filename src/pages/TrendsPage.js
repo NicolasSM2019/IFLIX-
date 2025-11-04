@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import './TrendsPage.css';
 import trendsService from '../Services/TrendsService';
 import NavBar from '../Components/NavBar';
+import { Link } from 'react-router-dom';
 
 import CardFilmeExtendido from '../Components/CardFilmeExtendido';
 import ComentariosContainer from '../Components/ComentariosContainer';
@@ -45,13 +46,13 @@ function TrendsPage() {
                             <div className='filme-box'>
                                 <CardFilmeExtendido filme={filme} />
                             </div>
-                            <div className='comentarios-box'>                         
+                            <Link className='comentarios-box' to={`/${filme.tipo}/${filme.id}/comentarios`}>                         
                                 <ComentariosContainer 
                                     comentarios={filme.comentarios} 
                                     nota_avaliacao={filme.nota_avaliacao}
                                     showAvaliacao={false} 
                                 />
-                            </div>
+                            </Link>
                         </div>     
                     )
                 }

@@ -1,15 +1,13 @@
 import "./ProfilesPage.css";
 import { useNavigate, useLocation } from "react-router-dom";
 import SelecaoPerfil from "../Components/SelecaoPerfil";
-import { usuarios }  from "../Services/UsuarioMock";
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
-import usuarioRepository from "../Repositories/UsuarioRepository";
 
 function ProfilePage () {
-  const { currentUser } = useAuth  ();
-
-  const perfis = [...usuarios].sort(() => Math.random() - 0.5).slice(0,4);
+  const { currentUser } = useAuth();
+  
+  const [perfis, setPerfis] = useState([]); 
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -26,15 +24,25 @@ function ProfilePage () {
   }, [location.state, location.pathname, navigate]);
 
   useEffect(() => {
-    const loadPerfis = async () => {
-      const perfisList = await usuarioRepository.getPerfisByUser(currentUser);
-      console.log(perfisList);
+    if (currentUser) {
+      const nomeDoPerfil = currentUser.displayName || currentUser.email;
+
+      const perfilVirtual = {
+        id: currentUser.uid, 
+        nome: nomeDoPerfil,   
+        email: currentUser.email,
+        imagemUrl: currentUser.photoURL || null 
+      };
+      
+      setPerfis([perfilVirtual]); 
+      
+      console.log("Perfil virtual criado a partir do currentUser:", perfilVirtual);
+
+    } else {
+      setPerfis([]);
+      console.log("Usuário não logado, nenhum perfil para mostrar.");
     }
-
-
-    loadPerfis();
-    
-  }, [currentUser]);
+  }, [currentUser]); 
 
   return(
    <div className="profiles-container">
@@ -49,7 +57,5 @@ function ProfilePage () {
     </div>
   )
 };
-
-   
 
 export default ProfilePage;

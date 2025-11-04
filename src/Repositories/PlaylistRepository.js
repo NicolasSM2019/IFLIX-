@@ -1,5 +1,5 @@
 import { db } from '../firebase'; 
-import { collection, deleteDoc, doc, getDocs, query, setDoc, where } from 'firebase/firestore';
+import { addDoc, collection, deleteDoc, doc, getDocs, query, setDoc, where } from 'firebase/firestore';
 
 class PlaylistRepository {
   
@@ -7,11 +7,16 @@ class PlaylistRepository {
     this.collectionName = "playlist_filme";
   }
 
-  async addFilmePlaylist(filme, perfil, user) {
+async addFilmePlaylist(filme, perfil, user) {
   
     try {
+      const docIdExiste = await this.isInPlaylist(filme, perfil, user);
+      if(docIdExiste) {
+        console.log(`Filme ja esta na playList`);
+        return docIdExiste;
+      }
+
       const playlistFilme = {
-        id: user.uid + '-'+ perfil.id,
         userId: user.uid,
         filmeId: filme.id,
         perfilId: perfil.id,
@@ -21,13 +26,15 @@ class PlaylistRepository {
         assistidido: false
       }
 
-      await setDoc(doc(db, this.collectionName, playlistFilme.id), {
+      const docRef = await addDoc(collection(db, this.collectionName), {
         ...playlistFilme
       });
+      const docId = docRef.id; 
 
-      console.log(`Filme ${filme.id} adicionado à playlist ${perfil.id} para ${user.uid}`);
+      console.log(`Filme ${filme.id} adicionado à playlist (ID: ${docId}) para ${user.uid}`);
 
-      return true;
+      return docId;
+
     } catch(error) {
       console.log(error);
       throw error;
@@ -60,12 +67,15 @@ class PlaylistRepository {
       );
 
       const snapshot = await getDocs(q);
-      const inPlaylist = snapshot.size > 0;
-
-      console.log(`Usuário ${user.uid} no perfil ${perfil.id} tem o filme ${filme.id} em playlist: ${inPlaylist}`);
-      
-      return inPlaylist;
-
+    
+      if(snapshot.empty){
+        console.log(`filme ${filme.id} Nao esta na playlist do perfil ${perfil.id}`);
+        return null;
+      }else{
+        const docId = snapshot.docs[0].id;
+        console.log(`filme ${filme.id} esta na playlist do perfil ${perfil.id}`);
+        return docId;
+      }
 
     } catch (error) {
       console.log(error);
