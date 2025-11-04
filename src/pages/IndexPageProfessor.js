@@ -29,43 +29,54 @@ export default function IndexPageProfessor() {
       <section className="em-alta">
         <h2>Em alta</h2>
         <div className="filmes">
-          <div className="filme-card">Filme 1</div>
-          <div className="filme-card">Filme 2</div>
-          <div className="filme-card">Filme 3</div>
-          <div className="filme-card">Filme 4</div>
-          <div className="filme-card">Filme 5</div>
-          <div className="filme-card">Filme 6</div>
-          <div className="filme-card">Filme 7</div>
-          <div className="filme-card">Filme 8</div>
-          <div className="filme-card">Filme 9</div>
-          <div className="filme-card">Filme 10</div>
+          {[...Array(10)].map((_, i) => (
+            <div className="filme-card" key={i}>
+              Filme {i + 1}
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* Seção "Motivos" */}
+      {/* === Seção "Motivos" (Atualizada) === */}
       <section className="motivos">
         <h2>Por que escolher o Cineclube IFlix?</h2>
         <div className="motivos-grid">
           <div className="motivo-card">
-            <h3>🎬 Acesse em qualquer lugar</h3>
-            <p>Assista em celulares, TVs, tablets e computadores com total liberdade.</p>
+            <div className="motivo-icone">🎬</div>
+            <h3>Acesse em qualquer lugar</h3>
+            <p>
+              Assista em celulares, TVs, tablets e computadores com total
+              liberdade e qualidade.
+            </p>
           </div>
           <div className="motivo-card">
-            <h3>🚫 Sem anúncios</h3>
-            <p>Desfrute da sua maratona sem interrupções nem propagandas.</p>
+            <div className="motivo-icone">📅</div>
+            <h3>Atualizações semanais</h3>
+            <p>
+              Receba novos filmes e séries toda semana, sempre com novidades e
+              lançamentos.
+            </p>
           </div>
           <div className="motivo-card">
-            <h3>📅 Atualizações semanais</h3>
-            <p>Receba novos filmes e séries toda semana, sempre com novidades.</p>
+            <div className="motivo-icone">🚫</div>
+            <h3>Sem anúncios</h3>
+            <p>
+              Desfrute da sua maratona sem interrupções nem propagandas
+              irritantes.
+            </p>
           </div>
           <div className="motivo-card">
-            <h3>⭐ Experiência premium</h3>
-            <p>Qualidade de imagem e som excepcionais para o melhor do entretenimento.</p>
+            <div className="motivo-icone">⭐</div>
+            <h3>Experiência premium</h3>
+            <p>
+              Imagem e som excepcionais para a melhor experiência de
+              entretenimento possível.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Seção FAQ */}
+      {/* FAQ */}
       <section className="faq">
         <h2>Perguntas frequentes</h2>
 

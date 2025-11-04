@@ -1,163 +1,186 @@
-.PaiHeader {
+.FilmeHeader {
+  position: relative;
+  height: 85vh;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
   display: flex;
-  flex-direction: column;
-  padding: 25px;
-  gap: 40px;
-  max-width: 700px;
-  color: white;
+  align-items: flex-end;
   font-family: Arial, Helvetica, sans-serif;
-  text-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
 }
 
-.infoFilme {
+/* Gradiente escuro da Netflix */
+.overlay {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 20%, rgba(0, 0, 0, 0.2) 80%);
   display: flex;
-  flex-direction: column;
-  gap: 15px;
+  align-items: flex-end;
+}
+
+.header-content {
+  padding: 80px 60px;
+  max-width: 700px;
+  margin-bottom: 100px;
 }
 
 .NomeFilme {
-  font-size: 35px;
-  font-weight: bold;
+  font-size: 60px;
+  font-weight: 900;
+  margin-bottom: 20px;
+  text-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
 }
 
-.Tempo {
-  font-size: 14px;
-  color: #ccc;
-}
-
+/* Informações (ano, HD, duração, gênero) */
 .caracteristicas {
   display: flex;
   align-items: center;
   gap: 15px;
-  font-size: 14px;
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: #bbb;
 }
 
 .hd-texto {
-  background-color: #000;
-  padding: 3px 8px;
-  border-radius: 5px;
-  border: 1px solid #333;
+  border: 1px solid #fff;
+  padding: 2px 8px;
+  border-radius: 4px;
   font-weight: bold;
-}
-
-.classificacao {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.faixa-etaria-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   font-size: 14px;
-  font-weight: bold;
-  padding: 5px 10px;
-  border-radius: 6px;
-  width: fit-content;
-  transition: 0.3s;
 }
 
+/* ===== CLASSIFICAÇÃO ETÁRIA ===== */
+.faixa-etaria-icon {
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 15px;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.9);
+}
+
+/* Adulto */
 .icon-red {
   background-color: #e50914;
 }
 
+/* Livre */
 .icon-green {
-  background-color: #2ecc71;
+  background-color: #1db954;
 }
 
-.faixa-etaria-icon:hover {
-  transform: scale(1.1);
-  box-shadow: 0 0 12px rgba(229, 9, 20, 0.6);
-}
-
-.sobre {
-  font-size: 14px;
-  color: #ccc;
-}
-
-/* ====== DescriÃ§Ã£o ====== */
+/* Descrição (sinopse) */
 .descricao {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  line-height: 1.6;
-  font-size: 15px;
+  font-size: 18px;
+  line-height: 1.5;
   color: #ddd;
+  max-width: 600px;
+  margin-bottom: 30px;
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
 }
 
-.atores-container {
-  font-style: italic;
-  color: #aaa;
-}
-
-/* ====== BotÃµes ====== */
-.Botoes-detalhes {
+/* Botões estilo Netflix */
+.botoes {
   display: flex;
-  justify-content: flex-start;
-  align-items: center;
   gap: 15px;
-  padding-top: 25px;
-  flex-wrap: nowrap;
+  margin-bottom: 30px;
 }
 
-.estilo-botao,
-.estilo-lista {
+.botao-assistir,
+.botao-lista,
+.botao-curtir {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  width: 150px;
-  height: 45px;
-  border-radius: 6px;
+  padding: 10px 25px;
+  border-radius: 5px;
   font-weight: bold;
-  font-size: 15px;
+  font-size: 16px;
   cursor: pointer;
+  transition: 0.3s ease;
   text-transform: uppercase;
-  transition: all 0.25s ease;
-  white-space: nowrap;
 }
 
-.estilo-botao {
-  background-color: #e50914;
+.botao-assistir {
+  background-color: #fff;
+  color: #000;
+}
+
+.botao-assistir:hover {
+  background-color: #e6e6e6;
+  transform: scale(1.05);
+}
+
+.botao-lista {
+  background-color: rgba(109, 109, 110, 0.7);
   color: #fff;
 }
 
-.estilo-botao:hover {
+.botao-lista:hover {
+  background-color: rgba(109, 109, 110, 0.4);
   transform: scale(1.05);
-  box-shadow: 0 0 15px rgba(229, 9, 20, 0.5);
 }
 
-.estilo-lista {
-  background-color: #fff;
-  color: #e50914;
+.botao-curtir {
+  background-color: rgba(109, 109, 110, 0.7);
+  color: #fff;
 }
 
-.estilo-lista:hover {
+.botao-curtir:hover {
+  background-color: rgba(109, 109, 110, 0.4);
   transform: scale(1.05);
-  box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
 }
 
-/* ====== Menu inferior ====== */
+.icone {
+  font-size: 18px;
+}
+
+/* Menu inferior (links) */
 .card-menu {
   display: flex;
-  justify-content: flex-start;
-  align-items: center;
   gap: 30px;
-  padding: 20px 0;
-  margin-top: 10px;
-  flex-wrap: nowrap;
 }
 
 .cor-visao {
-  color: #ff0000;
+  color: #e50914;
   font-size: 17px;
   font-weight: bold;
   text-decoration: none;
-  transition: 0.3s;
+  transition: 0.3s ease;
 }
 
 .cor-visao:hover {
-  text-shadow: 0 0 10px rgba(255, 0, 0, 0.6);
+  text-shadow: 0 0 10px rgba(229, 9, 20, 0.6);
   transform: scale(1.05);
+}
+
+/* === Responsividade === */
+@media (max-width: 768px) {
+  .header-content {
+    padding: 40px 20px;
+    margin-bottom: 60px;
+  }
+
+  .NomeFilme {
+    font-size: 38px;
+  }
+
+  .descricao {
+    font-size: 16px;
+    max-width: 90%;
+  }
+
+  .botoes {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .botao-assistir,
+  .botao-lista,
+  .botao-curtir {
+    width: 100%;
+    justify-content: center;
+  }
 }

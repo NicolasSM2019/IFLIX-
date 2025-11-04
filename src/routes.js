@@ -16,11 +16,12 @@ import Rodape from "./Components/Rodape";
 import FilmeComentarioPage from "./pages/FilmeComentarioPage";
 import IndexPageProfessor from "./pages/IndexPageProfessor";
 
+
 function MainRoutes() {
     return (
         <Routes>
-            
             <Route path="/" element={<LoginPage />} />
+            <Route path="/home" element={<IndexPageProfessor />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/registro" element={<RegistroPage />} />
 
