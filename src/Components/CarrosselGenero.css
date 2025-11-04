@@ -1,12 +1,15 @@
 .container-generos{
     display: flex;
+    justify-self: end;
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
 
-    width: 74%;
+    background-color: rgb(26, 26, 26);
+    border-radius: 20px;
+    width: 80%;
     margin-top: 100px;
-    margin-left: 13%;
+    margin-left: 10%;
 }
 
 .botao-genero {
@@ -16,11 +19,32 @@
     background-color: #181817;
     
     cursor: pointer;
-    font-size: 16px;
+    font-size: 22px;
     margin: 5px;
     padding: 10px;
 
-    /* border: solid 2px; */
-    /* border-color: red; */
+    border: solid 1px;
+    border-color: gray;
+    border-radius: 15px;
+}
+
+.botao-genero:hover {
+    background-color: #e50914;
+    color: white;
+    border-color: #e50914;
+}
+.botao-genero-clicado{
+    display: flex;
+    align-items: center;
+
+    background-color: #34333a;
+    
+    cursor: pointer;
+    font-size: 22px;
+    margin: 5px;
+    padding: 10px;
+
+    border: solid 1px;
+    border-color: gray;
     border-radius: 15px;
 }
