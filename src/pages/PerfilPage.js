@@ -8,6 +8,7 @@ import playlistRepository from '../Repositories/PlaylistRepository.js';
 import { useAuth } from '../context/AuthContext.js';
 import curtidasFilmeRepository from '../Repositories/CurtidasFilmeRepository.js';
 import avaliacaoFilmeRepository from '../Repositories/AvaliacaoFilmeRepository.js';
+import Rodape from '../Components/Rodape';
 
 export default function PerfilPage() {
 
@@ -91,6 +92,7 @@ export default function PerfilPage() {
         <Carrossel listadeFilmes={series} descricao="Minhas séries favoritas" expandido={true}/>
         <Carrossel listadeFilmes={filmes} descricao="Meus filmes"  expandido={true}/>
       </div>
+       <Rodape />
     </div>
   );
 }

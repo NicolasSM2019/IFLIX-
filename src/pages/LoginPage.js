@@ -8,6 +8,7 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 import { auth } from "../firebase";
 import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { signInWithEmailAndPassword } from "firebase/auth";
+import Rodape from '../Components/Rodape';
 
 const googleProvider = new GoogleAuthProvider();
 
@@ -175,7 +176,10 @@ function LoginPage() {
           </p>
         </div>
       </form>
+       <Rodape />
     </div>
+
+    
   );
 }
 

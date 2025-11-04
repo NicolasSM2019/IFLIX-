@@ -7,6 +7,8 @@ import CardFilmeExtendido from '../Components/CardFilmeExtendido';
 import { carregarDadosCatalogo } from "../Configuracoes/Catalogo";
 import "./CatalogoPage.css";
 import CarrosselGenero from "../Components/CarrosselGenero.js";
+import Rodape from '../Components/Rodape';
+
 
 // 1. IMPORTAÇÃO DO SKELETON
 import CatalogoSkeleton from "../Components/CatalogoSkeleton"; // <- Adicione esta linha
@@ -75,8 +77,12 @@ function CatalogoPage() {
                 </div>
 
             </div>
-
+            
+           <Rodape />
         </div>
+
+         
+
     )
 }
 

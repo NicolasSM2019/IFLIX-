@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import FilmesServiceApi from '../Services/FilmesServiceApi'; 
 import ComentariosCompleto from '../Components/ComentariosCompleto';
+import Rodape from '../Components/Rodape';
 
 function FilmeComentarioPage() {
     const { tipo, id } = useParams(); 
@@ -84,6 +85,7 @@ function FilmeComentarioPage() {
                     filme = {filme}
                 />
             </div>
+             <Rodape />
         </div>
     );
 }
