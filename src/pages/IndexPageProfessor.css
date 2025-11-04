@@ -8,6 +8,7 @@
   position: relative;
 }
 
+/* === BOTÃO ENTRAR === */
 .botao-entrar {
   position: absolute;
   top: 20px;
@@ -30,6 +31,7 @@
   background-color: #f40612;
 }
 
+/* === HERO SECTION === */
 .hero-section {
   text-align: center;
   background-image: linear-gradient(
@@ -52,46 +54,7 @@
   margin-bottom: 10px;
 }
 
-/* === LOGO COMO BOTÃO === */
-.cine-logo-btn {
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  margin-bottom: 25px;
-  transition: transform 0.3s ease, filter 0.3s ease;
-  animation: pulsar 2.5s infinite ease-in-out;
-}
-
-.cine-logo-btn:hover {
-  transform: scale(1.05);
-  filter: brightness(1.2);
-}
-
-.cine-logo {
-  width: 220px;
-  height: auto;
-  border-radius: 10px;
-  box-shadow: 0 0 25px rgba(229, 9, 20, 0.4);
-}
-
-/* Animação leve de pulsar */
-@keyframes pulsar {
-  0% {
-    transform: scale(1);
-    filter: brightness(1);
-  }
-  50% {
-    transform: scale(1.03);
-    filter: brightness(1.15);
-  }
-  100% {
-    transform: scale(1);
-    filter: brightness(1);
-  }
-}
-
-/* Em alta */
+/* === SEÇÃO EM ALTA === */
 .em-alta {
   padding: 40px 20px;
 }
@@ -123,25 +86,52 @@
   font-weight: bold;
 }
 
+/* === SEÇÃO MOTIVOS === */
 .motivos {
   padding: 40px 20px;
 }
 
+.motivos h2 {
+  text-align: center;
+  color: #ffffff;
+}
+
+/* GRID 2x2 com retângulos cinza */
 .motivos-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-  margin-top: 20px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-top: 30px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .motivo {
-  background-color: #111;
-  padding: 20px;
-  border-radius: 8px;
-  max-width: 300px;
-  margin: 0 auto;
+  background-color: #2b2b2b;
+  padding: 35px 25px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease, background-color 0.3s ease;
 }
 
+.motivo:hover {
+  transform: scale(1.05);
+  background-color: #3a3a3a;
+}
+
+/* Responsividade para telas pequenas */
+@media (max-width: 700px) {
+  .motivos-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* === FAQ === */
 .faq {
   padding: 40px 20px;
   background-color: #000000;
@@ -149,6 +139,7 @@
 
 .faq h2 {
   margin-bottom: 20px;
+  color: #ffffff;
 }
 
 .faq-item {
@@ -158,7 +149,7 @@
   cursor: pointer;
   transition: all 0.3s;
   padding: 15px;
-  max-width: 1300px;
+  max-width: 1000px;
 }
 
 .faq-item:hover {
@@ -177,6 +168,7 @@
   color: #ccc;
 }
 
+/* === RODAPÉ === */
 footer,
 .rodape-container {
   background-color: #000000;
@@ -190,3 +182,5 @@ footer,
 .page-container > :last-child {
   margin-top: auto;
 }
+
+

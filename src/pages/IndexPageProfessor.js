@@ -1,12 +1,10 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import "./IndexPageProfessor.css";
 import Rodape from "../Components/Rodape";
-import CineLogo from "../imagens/CineLogo.png";
 
 export default function IndexPageProfessor() {
   const [openFAQ, setOpenFAQ] = useState({});
-  const navigate = useNavigate();
 
   const toggleFAQ = (index) => {
     setOpenFAQ((prev) => ({
@@ -15,28 +13,19 @@ export default function IndexPageProfessor() {
     }));
   };
 
-  const handleLogoClick = () => {
-    navigate("/");
-  };
-
   return (
     <div className="page-container">
+      {/* Botão de entrar */}
       <Link to="/LoginPage" className="botao-entrar">
         Entrar
       </Link>
 
+      {/* Seção principal (Hero) */}
       <section className="hero-section">
-        <button className="cine-logo-btn" onClick={handleLogoClick}>
-          <img
-            src={CineLogo}
-            alt="Logo Cineclube IFlix"
-            className="cine-logo"
-          />
-        </button>
-
         <h1>Cineclube IFlix</h1>
       </section>
 
+      {/* Seção "Em alta" */}
       <section className="em-alta">
         <h2>Em alta</h2>
         <div className="filmes">
@@ -45,19 +34,38 @@ export default function IndexPageProfessor() {
           <div className="filme-card">Filme 3</div>
           <div className="filme-card">Filme 4</div>
           <div className="filme-card">Filme 5</div>
+          <div className="filme-card">Filme 6</div>
+          <div className="filme-card">Filme 7</div>
+          <div className="filme-card">Filme 8</div>
+          <div className="filme-card">Filme 9</div>
+          <div className="filme-card">Filme 10</div>
         </div>
       </section>
 
+      {/* Seção "Motivos" */}
       <section className="motivos">
         <h2>Por que escolher o Cineclube IFlix?</h2>
         <div className="motivos-grid">
-          <div className="motivo">🎬 Assista em qualquer dispositivo</div>
-          <div className="motivo">🚫 Sem anúncios, sem interrupções</div>
-          <div className="motivo">📅 Catálogo atualizado toda semana</div>
-          <div className="motivo">⭐ Experiência premium</div>
+          <div className="motivo-card">
+            <h3>🎬 Acesse em qualquer lugar</h3>
+            <p>Assista em celulares, TVs, tablets e computadores com total liberdade.</p>
+          </div>
+          <div className="motivo-card">
+            <h3>🚫 Sem anúncios</h3>
+            <p>Desfrute da sua maratona sem interrupções nem propagandas.</p>
+          </div>
+          <div className="motivo-card">
+            <h3>📅 Atualizações semanais</h3>
+            <p>Receba novos filmes e séries toda semana, sempre com novidades.</p>
+          </div>
+          <div className="motivo-card">
+            <h3>⭐ Experiência premium</h3>
+            <p>Qualidade de imagem e som excepcionais para o melhor do entretenimento.</p>
+          </div>
         </div>
       </section>
 
+      {/* Seção FAQ */}
       <section className="faq">
         <h2>Perguntas frequentes</h2>
 
@@ -105,6 +113,3 @@ export default function IndexPageProfessor() {
     </div>
   );
 }
-
-
-

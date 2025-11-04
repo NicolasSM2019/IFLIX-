@@ -17,7 +17,7 @@ import IndexPageProfessor from "./pages/IndexPageProfessor";
 function MainRoutes() {
     return (
         <Routes>
-            <Route path="/" element={<IndexPageProfessor />} />
+            
             <Route path="/" element={<LoginPage />} />
             <Route path="/registro" element={<RegistroPage />} />
 
