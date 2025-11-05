@@ -14,11 +14,7 @@ function CardFilme({ filme, expandido = false }) {
         <div className="titulo-card-heard">
         </div>
       </Link>
-      {expandido && (
-        <div className="card-footer">
-          <span className="genero">Gênero:{filme.genero}</span>
-        </div>
-      )}
+
     </div>
   );
 }

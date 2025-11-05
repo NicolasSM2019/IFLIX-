@@ -18,6 +18,9 @@ const CardPerfil = ({ perfil }) => {
         nomeExibido = perfil.nome; 
       }
     }
+    if (!nomeExibido) {
+      nomeExibido = "Sem Nome";
+    }
 
     return (
         <Link to="/home" className="Perfil" onClick={handleClick}>
@@ -39,6 +42,7 @@ const CardPerfil = ({ perfil }) => {
             </span>
 
         </Link>
+        
     );
 }
 

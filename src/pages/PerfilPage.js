@@ -4,6 +4,7 @@ import NavBar from '../Components/NavBar.js';
 import Carrossel from '../Components/Carrossel.js';
 import playlistRepository from '../Repositories/PlaylistRepository.js';
 import { useAuth } from '../context/AuthContext.js';
+import curtidasFilmeRepository from '../Repositories/CurtidasFilmeRepository.js';
 
 export default function PerfilPage() {
 
@@ -12,6 +13,8 @@ export default function PerfilPage() {
   const [series, setSeries] = useState([]);
   const [filmes, setFilmes] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  const [filmesCurtidos,setFilmesCurtidos] = useState([]);
 
   useEffect(() => {
     const carregarDadosDoFirebase = async () => {
@@ -25,8 +28,8 @@ export default function PerfilPage() {
       try {
         const perfilLogado = JSON.parse(localStorage.getItem('perfilLogado'));
         
-        const filmesDoPerfilResult = await playlistRepository.getFilmesByPerfil(perfilLogado, currentUser);
 
+        const filmesDoPerfilResult = await playlistRepository.getFilmesByPerfil(perfilLogado, currentUser);
         const todosOsItens = filmesDoPerfilResult.map(item => item.filme);
         
         const seriesData = todosOsItens.filter(item => 
@@ -37,6 +40,9 @@ export default function PerfilPage() {
         );
         setSeries(seriesData);
         setFilmes(filmesData);
+
+        const curtidosData = await curtidasFilmeRepository.getFilmesCurtidosByUserPerfil(currentUser, perfilLogado);
+        setFilmesCurtidos(curtidosData);
 
       } catch (error) {
         console.error("Erro ao carregar dados do perfil:", error);
@@ -60,11 +66,30 @@ export default function PerfilPage() {
   }
 
   return (
-    <div className="perfil-page">
+<div className="perfil-page">
       <NavBar/>
       <div className='card-carrosel'>
-        <Carrossel listadeFilmes={series} descricao="Minhas séries favoritas" expandido={true}/>
-        <Carrossel listadeFilmes={filmes} descricao="Meus filmes"  expandido={true}/>
+        {(series.length > 0) && (
+          <Carrossel 
+            listadeFilmes={series} 
+            descricao="Minhas séries favoritas" 
+            expandido={true}
+          />
+        )}
+        {(filmes.length > 0) && (
+          <Carrossel 
+            listadeFilmes={filmes} 
+            descricao="Meus filmes"  
+            expandido={true} 
+          />
+        )}
+        {(filmesCurtidos.length > 0) && (
+          <Carrossel 
+            listadeFilmes={filmesCurtidos} 
+            descricao="Filmes Curtidos"  
+            expandido={true} 
+          />
+        )}
       </div>
     </div>
   );

@@ -23,26 +23,51 @@ function ProfilePage () {
         }
   }, [location.state, location.pathname, navigate]);
 
-  useEffect(() => {
+useEffect(() => {
     if (currentUser) {
-      const nomeDoPerfil = currentUser.displayName || currentUser.email;
 
-      const perfilVirtual = {
+      const nomePrincipal = currentUser.displayName || currentUser.email;
+      const perfilPrincipal = {
         id: currentUser.uid, 
-        nome: nomeDoPerfil,   
+        nome: nomePrincipal,
         email: currentUser.email,
         imagemUrl: currentUser.photoURL || null 
       };
+
+      const perfilKids = {
+        id: "perfil-kids",
+        nome: "Kids",
+        imagemUrl: null 
+      };
+
+      const perfilVisitante = {
+        id: "perfil-visitante",
+        nome: "Visitante",
+        imagemUrl: null
+      };
+            const perfilVisitante2 = {
+        id: "perfil-visitante2",
+        nome: "Visitante 2",
+        imagemUrl: null 
+      };
+
       
-      setPerfis([perfilVirtual]); 
+      const listaDePerfisCompleta = [
+          perfilPrincipal, 
+          perfilKids, 
+          perfilVisitante,
+          perfilVisitante2
+      ];
       
-      console.log("Perfil virtual criado a partir do currentUser:", perfilVirtual);
+      setPerfis(listaDePerfisCompleta); 
+      
+      console.log("Perfis fakes criados:", listaDePerfisCompleta);
 
     } else {
+    
       setPerfis([]);
-      console.log("Usuário não logado, nenhum perfil para mostrar.");
     }
-  }, [currentUser]); 
+  }, [currentUser]);
 
   return(
    <div className="profiles-container">

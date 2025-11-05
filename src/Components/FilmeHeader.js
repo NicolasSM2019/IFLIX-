@@ -1,28 +1,26 @@
 import './FilmeHeader.css'
 import { Link } from 'react-router-dom' 
 import { FaPlay } from "react-icons/fa";
-// 1. Imports corrigidos (sem duplicatas)
 import { 
   IoAddCircleOutline,
   IoCheckmarkCircle,
   IoHeartOutline,
   IoHeart
 } from 'react-icons/io5'; 
+import { IoChatboxEllipsesSharp } from "react-icons/io5";
 
 
 function FilmeHeader({ 
-    // 2. Props que faltavam adicionadas
     filme,
     onAssistirClicado,
-
-    // Suas props do Firebase
     curtiu,
     inPlaylist,
     totalCurtidas,
     onAddPlaylist,
     onRemovePlaylist,
     onCurtir,
-    onRemoveCurtida
+    onRemoveCurtida,
+    totalComentarios,
   }
   ) {
 
@@ -40,7 +38,10 @@ function FilmeHeader({
               <div className='lancamento'>{filme.ano_lancamento}</div>
               <div className='temporadas'>{filme.temporadas}</div>
                   <span className='hd-texto'>HD</span>
+                  <Link className='icone-comentarios' to={`/${filme.tipo}/${filme.id}/comentarios`}> <span className='total-comentarios-header'> {totalComentarios}</span>  <IoChatboxEllipsesSharp  /></Link> 
+
             </div>
+          
           </div>
         </div>
         <div className='classificacao'>
@@ -77,11 +78,8 @@ function FilmeHeader({
                 )}
             </div>
           <div className='card-menu' >
-              <Link className='cor-visao'to={`/${filme.tipo}/${filme.id}/comentarios`} >
-                  COMENTÁRIOS
-              </Link>
-              <Link className='cor-visao' to={'/catalogo'}> 
-                  TITULOS SEMELHANTES 
+              <Link className='estilo-lista comentario' >
+                  COMENTAR
               </Link>
           </div>
         </div>

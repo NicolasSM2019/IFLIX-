@@ -1,6 +1,6 @@
 .container-generos{
     display: flex;
-    justify-self: end;
+    justify-self: center;
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
@@ -9,7 +9,7 @@
     border-radius: 20px;
     width: 80%;
     margin-top: 100px;
-    margin-left: 10%;
+
 }
 
 .botao-genero {

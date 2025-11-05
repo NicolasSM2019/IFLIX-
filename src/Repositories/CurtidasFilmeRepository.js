@@ -7,21 +7,31 @@ class CurtidasFilmeRepository {
     this.collectionName = "curtidas_filme";
   }
   
+
   async addCurtida(filme, perfil, user) {
     try {
+      const curtidaId = await this.wasCurtida(filme, user);
+      if(curtidaId){
+        console.log(`Filme ${filme.id} já foi curtido.`);
+        return curtidaId;
+      }
+      
       const docRef = await addDoc(collection(db, this.collectionName), {
         filmeId: filme.id,
         userId: user.uid,
         perfilId: perfil.id,
+        tipo: filme.tipo || filme.media_type, 
+        filme: filme, 
         dataCurtida: new Date()
       });
 
       console.log(`Curtida ${docRef.id} adicionada ao filme ${filme.id} pelo usuário ${user.uid}`);
 
-      return true;
+      return docRef.id;
 
     } catch (error) {
       console.error(`Erro em adicionar curtida no filme ${filme.id}`, error);
+      throw error;
     }
   }
 
@@ -64,6 +74,7 @@ class CurtidasFilmeRepository {
     }
   
   }
+
   async getFilmesCurtidosByUserPerfil(user, perfil) {
     try {
       const q = query(
@@ -73,10 +84,9 @@ class CurtidasFilmeRepository {
       );
 
       const snapshot = await getDocs(q);
-      
-      const filmeIds = snapshot.docs.map(doc => doc.data().filmeId);
-      
-      return filmeIds;
+      const filmes = snapshot.docs.map(doc => doc.data().filme);
+      return filmes.filter(Boolean); 
+     
 
     } catch (error) {
       console.error(`Erro ao buscar curtidas do perfil ${perfil.id} para o usuário ${user.uid}.`, error);

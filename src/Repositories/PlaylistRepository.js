@@ -1,5 +1,5 @@
 import { db } from '../firebase'; 
-import { addDoc, collection, deleteDoc, doc, getDocs, query, setDoc, where } from 'firebase/firestore';
+import { addDoc, collection, deleteDoc, doc, getDocs, query, where } from 'firebase/firestore';
 
 class PlaylistRepository {
   
@@ -7,13 +7,13 @@ class PlaylistRepository {
     this.collectionName = "playlist_filme";
   }
 
-async addFilmePlaylist(filme, perfil, user) {
+  async addFilmePlaylist(filme, perfil, user) {
   
     try {
       const docIdExiste = await this.isInPlaylist(filme, perfil, user);
       if(docIdExiste) {
-        console.log(`Filme ja esta na playList`);
-        return docIdExiste;
+        console.log(`Filme ja esta na playList (ID: ${docIdExiste})`);
+        return docIdExiste; 
       }
 
       const playlistFilme = {
@@ -26,14 +26,10 @@ async addFilmePlaylist(filme, perfil, user) {
         assistidido: false
       }
 
-      const docRef = await addDoc(collection(db, this.collectionName), {
-        ...playlistFilme
-      });
-      const docId = docRef.id; 
-
-      console.log(`Filme ${filme.id} adicionado à playlist (ID: ${docId}) para ${user.uid}`);
-
-      return docId;
+      const docRef = await addDoc(collection(db, this.collectionName), playlistFilme);
+      
+      console.log(`Filme ${filme.id} adicionado à playlist (ID: ${docRef.id})`);
+      return docRef.id; 
 
     } catch(error) {
       console.log(error);
@@ -45,9 +41,7 @@ async addFilmePlaylist(filme, perfil, user) {
     try {
       const docRef = doc(db, this.collectionName, playlistDocId);
       await deleteDoc(docRef);
-
-      console.log(`Filme (Documento: ${playlistDocId}) removido da playlist.`);
-
+      console.log(`Filme (Documento: ${playlistDocId}) removido.`);
       return true;
     } catch (error) {
       console.log(error);
@@ -57,38 +51,44 @@ async addFilmePlaylist(filme, perfil, user) {
 
   async isInPlaylist(filme, perfil, user) {
     try {
-      const filmeId = Number(filme.id);
-      const perfilId = Number(perfil.id);
+      const filmeId = Number(filme.id); 
+      
+      const perfilId = perfil.id;
+
       const q = query(
         collection(db, this.collectionName),
-        where("perfilId", "==", perfilId),
-        where("userId", "==", user.uid),
-        where("filmeId", "==", filmeId),
+        where("userId", "==", user.uid)
+      );
+      const snapshot = await getDocs(q);
+
+      const todosOsFilmesDoUsuario = snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }));
+
+      const filmeEncontrado = todosOsFilmesDoUsuario.find(item => 
+        item.filmeId === filmeId && item.perfilId === perfilId 
       );
 
-      const snapshot = await getDocs(q);
-    
-      if(snapshot.empty){
-        console.log(`filme ${filme.id} Nao esta na playlist do perfil ${perfil.id}`);
+      if (filmeEncontrado) {
+        console.log(`filme ${filmeId} esta na playlist do perfil ${perfilId}`);
+        return filmeEncontrado.id;
+      } else {
+        console.log(`filme ${filmeId} Nao esta na playlist do perfil ${perfilId}`);
         return null;
-      }else{
-        const docId = snapshot.docs[0].id;
-        console.log(`filme ${filme.id} esta na playlist do perfil ${perfil.id}`);
-        return docId;
       }
 
     } catch (error) {
       console.log(error);
-      return false;;
+      return null;
     }
-
   }
 
   async getFilmesByPerfil(perfil, user) {
     try {
       const q = query(
         collection(db, this.collectionName),
-        where("perfilId", "==", perfil.id),
+        where("perfilId", "==", perfil.id), 
         where("userId", "==", user.uid)
       );
 
@@ -108,41 +108,6 @@ async addFilmePlaylist(filme, perfil, user) {
   }
 
   async getPlaylistsByUser(user) {
-     try {
-      const q = query(
-        collection(db, this.collectionName),
-        where("userId", "==", user.uid)
-      );
-
-      const snapshot = await getDocs(q);
-
-      const todosOsFilmes = snapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      }));
-
-      const playlistsAgrupadas = todosOsFilmes.reduce((acc, item) => {
-          const key = item.perfilId; 
-          
-          if (!acc[key]) {
-              acc[key] = { 
-                  perfilId: item.perfilId, 
-                  perfilNome: item.perfilNome, 
-                  filmes: [],
-              };
-          }
-
-          acc[key].filmes.push(item.filme);
-          
-          return acc;
-      }, {});
-
-      return Object.values(playlistsAgrupadas);
-
-    } catch (error) {
-      console.error("Erro ao buscar e agrupar playlists por usuário:", error);
-      return [];
-    }
   }
 }
 
