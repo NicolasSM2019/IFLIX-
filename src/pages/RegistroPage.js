@@ -6,6 +6,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { auth } from "../firebase";
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
 import usuarioRepository from "../Repositories/UsuarioRepository";
+import Rodape from '../Components/Rodape';
 
 function RegistroPage() {
   const [name, setName] = useState("");
@@ -138,6 +139,8 @@ function RegistroPage() {
           </p>
         </div>
       </form>
+
+       <Rodape />
     </div>
   );
 }

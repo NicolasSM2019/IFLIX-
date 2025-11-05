@@ -5,6 +5,8 @@ import Carrossel from '../Components/Carrossel.js';
 import playlistRepository from '../Repositories/PlaylistRepository.js';
 import { useAuth } from '../context/AuthContext.js';
 import curtidasFilmeRepository from '../Repositories/CurtidasFilmeRepository.js';
+import avaliacaoFilmeRepository from '../Repositories/AvaliacaoFilmeRepository.js';
+import Rodape from '../Components/Rodape';
 
 export default function PerfilPage() {
 
@@ -91,6 +93,7 @@ export default function PerfilPage() {
           />
         )}
       </div>
+       <Rodape />
     </div>
   );
 }

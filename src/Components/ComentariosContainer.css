@@ -7,7 +7,7 @@
 
 .all-container {
   display: flex;
-  justify-content: space-between;
+
   gap: 20px;
 }
 
@@ -20,7 +20,7 @@
   gap: 20px;
   text-align: center;
   color: white;
-  margin-right: 40px;
+ 
 }
 
 .foto-avatar-comentario {
@@ -46,7 +46,6 @@
   position: relative;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 50px 10px;
   scroll-behavior: smooth;
   overflow-clip-margin: content-box;
   cursor: grab;
@@ -65,7 +64,7 @@
 /* Card de comentário */
 .comentario {
   position: relative;
-  transition: 100ms ease-in-out;
+  transition: 1000ms ease-in-out;
   border-radius: 10px;
   width: 320px;
   padding: 14px;
@@ -80,7 +79,8 @@
 }
 
 .comentario:hover {
-  scale: 1.08;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+  scale: 0.9;
 }
 
 .comentario-header {
@@ -93,7 +93,7 @@
 
 .comentario-texto {
   display: -webkit-box;
-  -webkit-line-clamp: 20; /* Define o número de linhas (ex: 3) */
+  -webkit-line-clamp: 10; /* Define o número de linhas (ex: 3) */
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;

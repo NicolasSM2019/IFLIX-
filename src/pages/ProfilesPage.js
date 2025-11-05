@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import SelecaoPerfil from "../Components/SelecaoPerfil";
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
+import Rodape from "../Components/Rodape";
 
 function ProfilePage () {
   const { currentUser } = useAuth();
@@ -79,6 +80,8 @@ useEffect(() => {
       )}
       
       <SelecaoPerfil listaDePerfis={perfis} /> 
+
+       <Rodape />
     </div>
   )
 };

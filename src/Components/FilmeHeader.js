@@ -10,6 +10,7 @@ import {
 import { IoChatboxEllipsesSharp } from "react-icons/io5";
 
 
+
 function FilmeHeader({ 
     filme,
     onAssistirClicado,
@@ -84,7 +85,7 @@ function FilmeHeader({
           </div>
         </div>
       </div>
-    )
-}
+    );
+  };
 
 export default FilmeHeader;

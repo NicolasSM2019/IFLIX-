@@ -14,11 +14,14 @@ import NaoEncontrado from "./pages/NotFound";
 import ProtectedRoute from "./ProtectedRoute"
 import Rodape from "./Components/Rodape";
 import FilmeComentarioPage from "./pages/FilmeComentarioPage";
+import IndexPageProfessor from "./pages/IndexPageProfessor";
+
 
 function MainRoutes() {
     return (
         <Routes>
             <Route path="/" element={<LoginPage />} />
+            <Route path="/home" element={<HomePage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/registro" element={<RegistroPage />} />
 
