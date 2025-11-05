@@ -8,7 +8,7 @@
   position: relative;
 }
 
-/* === BOTÃO ENTRAR === */
+
 .botao-entrar {
   position: absolute;
   top: 20px;
@@ -30,60 +30,120 @@
   background-color: #f40612;
 }
 
-/* === HERO SECTION === */
+
+.logo-topo {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 4rem;
+  font-weight: bold;
+  color: #e50914;
+  text-shadow: 0 0 15px rgba(229, 9, 20, 0.8);
+  z-index: 15;
+  letter-spacing: 1.5px;
+}
+
+
 .hero-section {
   text-align: center;
   background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), #000),
     url("https://assets.nflxext.com/ffe/siteui/vlv3/5e15f87b-cd2c-43b5-85f0-0b985c292743/332b7e7a-74b4-4a57-b01e-724d6a4ad7c8/BR-pt-20231009-popsignuptwoweeks-perspective_alpha_website_large.jpg");
   background-size: cover;
   background-position: center;
-  padding: 60px 20px 40px;
+  padding: 130px 20px 40px;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
 .hero-section h1 {
-  font-size: 3.2rem;
-  color: #e50914;
-  margin-top: 40px; /* Move o texto mais pra cima */
-  margin-bottom: 10px;
+  display: none;
 }
 
-/* === EM ALTA === */
+
 .em-alta {
-  padding: 40px 20px;
+  margin-top: 430px;
+  padding: 0;
+  text-align: center;
 }
 
 .em-alta h2 {
-  margin-bottom: 20px;
+  font-size: 1.8rem;
+  color: #fff;
+  margin: 0 0 15px 0;
+  text-align: left;
+  max-width: 80%;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .filmes {
   display: flex;
-  gap: 15px;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 20px;
   overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  padding-bottom: 10px;
   scrollbar-width: none;
+  -ms-overflow-style: none;
+  max-width: 80%;
+  margin: 0 auto;
+  transition: all 0.3s ease;
 }
 
 .filmes::-webkit-scrollbar {
-  display: none;
+  height: 6px;
+  opacity: 0;
+}
+
+.filmes::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.filmes::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: 10px;
+  transition: background-color 0.3s ease;
+}
+
+.filmes:hover {
+  scrollbar-width: thin;
+}
+
+.filmes:hover::-webkit-scrollbar-thumb {
+  background-color: #444;
+}
+
+.filmes:hover::-webkit-scrollbar-track {
+  background-color: #1a1a1a;
 }
 
 .filme-card {
-  flex: 0 0 150px;
-  height: 220px;
+  display: inline-block;
+  width: 180px;
+  height: 260px;
   background-color: #222;
   border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  text-align: center;
   font-weight: bold;
+  color: #fff;
+  line-height: 260px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
 }
 
-/* === MOTIVOS === */
+.filme-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(229, 9, 20, 0.5);
+}
+
+
 .motivos {
-  padding: 50px 20px;
+  padding: 90px 20px;
 }
 
 .motivos h2 {
@@ -91,22 +151,25 @@
   margin-bottom: 30px;
 }
 
-/* NOVO DESIGN ESTILO NETFLIX (cards com gradiente e ícones) */
 .motivos-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: 25px;
-  max-width: 900px;
+  max-width: 1000px;
   margin: 0 auto;
 }
 
 .motivo-card {
+  flex: 1 1 calc(45% - 20px);
   background: linear-gradient(135deg, #1f1f3a, #2d0f3a);
   border-radius: 12px;
   padding: 30px 25px;
   text-align: left;
   box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  min-width: 300px;
+  max-width: 450px;
 }
 
 .motivo-card:hover {
@@ -114,10 +177,25 @@
   box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
 }
 
+
+.motivo-titulo {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 8px;
+}
+
+.motivo-icone {
+  font-size: 1.6rem;
+  position: relative;
+  top: -2px; 
+  transition: top 0.2s ease;
+}
+
 .motivo-card h3 {
   color: #fff;
-  font-size: 1.3rem;
-  margin-bottom: 10px;
+  font-size: 1.4rem;
+  margin: 0;
 }
 
 .motivo-card p {
@@ -126,13 +204,16 @@
   line-height: 1.4;
 }
 
-/* === FAQ === */
+
 .faq {
-  padding: 40px 20px;
+  padding: 20px 20px 40px;
+  margin-top: -20px;
 }
 
 .faq h2 {
   margin-bottom: 20px;
+  text-align: center;
+  font-size: 1.8rem;
 }
 
 .faq-item {
@@ -160,7 +241,36 @@
   color: #ccc;
 }
 
-/* === RODAPÉ === */
+
+@media (max-width: 700px) {
+  .motivos-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .motivo-card {
+    width: 90%;
+  }
+
+  .logo-topo {
+    font-size: 2.8rem;
+    top: 8px;
+  }
+
+  .em-alta {
+    margin-top: 250px;
+  }
+
+  .filmes {
+    max-width: 90%;
+  }
+
+  .faq {
+    padding: 20px 15px;
+  }
+}
+
+
 footer,
 .rodape-container {
   background-color: #000;

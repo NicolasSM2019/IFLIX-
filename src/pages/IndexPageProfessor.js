@@ -15,17 +15,16 @@ export default function IndexPageProfessor() {
 
   return (
     <div className="page-container">
-      {/* Botão de entrar */}
+
+      <div className="logo-topo">Cineclube IFlix</div>
+
       <Link to="/LoginPage" className="botao-entrar">
         Entrar
       </Link>
 
-      {/* Seção principal (Hero) */}
-      <section className="hero-section">
-        <h1>Cineclube IFlix</h1>
-      </section>
+      <section className="hero-section"></section>
 
-      {/* Seção "Em alta" */}
+
       <section className="em-alta">
         <h2>Em alta</h2>
         <div className="filmes">
@@ -37,49 +36,31 @@ export default function IndexPageProfessor() {
         </div>
       </section>
 
-      {/* === Seção "Motivos" (Atualizada) === */}
+
       <section className="motivos">
         <h2>Por que escolher o Cineclube IFlix?</h2>
+
         <div className="motivos-grid">
-          <div className="motivo-card">
-            <div className="motivo-icone">🎬</div>
-            <h3>Acesse em qualquer lugar</h3>
-            <p>
-              Assista em celulares, TVs, tablets e computadores com total
-              liberdade e qualidade.
-            </p>
-          </div>
-          <div className="motivo-card">
-            <div className="motivo-icone">📅</div>
-            <h3>Atualizações semanais</h3>
-            <p>
-              Receba novos filmes e séries toda semana, sempre com novidades e
-              lançamentos.
-            </p>
-          </div>
-          <div className="motivo-card">
-            <div className="motivo-icone">🚫</div>
-            <h3>Sem anúncios</h3>
-            <p>
-              Desfrute da sua maratona sem interrupções nem propagandas
-              irritantes.
-            </p>
-          </div>
-          <div className="motivo-card">
-            <div className="motivo-icone">⭐</div>
-            <h3>Experiência premium</h3>
-            <p>
-              Imagem e som excepcionais para a melhor experiência de
-              entretenimento possível.
-            </p>
-          </div>
+          {[
+            { icon: "🎬", title: "Acesse em qualquer lugar", text: "Assista em celulares, TVs, tablets e computadores com total liberdade e qualidade." },
+            { icon: "📅", title: "Atualizações semanais", text: "Receba novos filmes e séries toda semana, sempre com novidades e lançamentos." },
+            { icon: "🚫", title: "Sem anúncios", text: "Desfrute da sua maratona sem interrupções nem propagandas irritantes." },
+            { icon: "⭐", title: "Experiência premium", text: "Imagem e som excepcionais para a melhor experiência de entretenimento possível." },
+          ].map((motivo, i) => (
+            <div className="motivo-card" key={i}>
+              <div className="motivo-titulo">
+                <span className="motivo-icone">{motivo.icon}</span>
+                <h3>{motivo.title}</h3>
+              </div>
+              <p>{motivo.text}</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* FAQ */}
+ 
       <section className="faq">
         <h2>Perguntas frequentes</h2>
-
         {[
           {
             q: "O que é Cineclube IFlix?",
