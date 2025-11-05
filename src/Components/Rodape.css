@@ -10,22 +10,27 @@
     align-items: center;
 }
 
-.rodape a {
-    color: #ffffff;
-    text-decoration: none;
-    margin: 0 10px;
-    font-size: 25px;
-}
-
-.rodape a:hover {
-    text-decoration: underline;
-    color:  red;
-   
-}
 
 .versao { 
     font-size: 15px;
     color: #ffffff;
     text-align: center;             
     margin-top: 10px;   
+}
+
+
+.link {
+  cursor: pointer;
+  transition: color 200ms ease;
+  color: aliceblue;
+  text-decoration: none;
+  font-size: 22px;
+  font-family: Arial, Helvetica, sans-serif;
+
+  margin-left: 10px;
+}
+
+.link:hover {
+  color: rgb(169, 169, 169);
+  text-decoration: none;
 }
