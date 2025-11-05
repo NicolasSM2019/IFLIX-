@@ -10,3 +10,5 @@
 ```sh
 npm start
 ```
+
+## Passos firebase
