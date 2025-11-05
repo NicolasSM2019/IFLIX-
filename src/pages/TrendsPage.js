@@ -5,6 +5,8 @@ import NavBar from '../Components/NavBar';
 
 import CardFilmeExtendido from '../Components/CardFilmeExtendido';
 import ComentariosContainer from '../Components/ComentariosContainer';
+import Rodape from '../Components/Rodape';
+
 
 function TrendsPage() {
     const [topFilmes, setTopFilmes] = useState([]);
@@ -56,6 +58,7 @@ function TrendsPage() {
                     )
                 }
             </div>
+             <Rodape />
         </div>
     );
 }

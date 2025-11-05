@@ -14,8 +14,11 @@
     color: #ffffff;
     text-decoration: none;
     margin: 0 10px;
+    font-size: 25px;
 }
 
 .rodape a:hover {
     text-decoration: underline;
+    color:  red;
+   
 }

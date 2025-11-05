@@ -1,202 +1,186 @@
-.PaiHeader {
+.FilmeHeader {
+  position: relative;
+  height: 85vh;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
   display: flex;
-  flex-direction: column;
-  padding: 25px;
-  gap: 40px;
-  max-width: 700px;
-}
-
-.texto {
-  display: flex;
+  align-items: flex-end;
   font-family: Arial, Helvetica, sans-serif;
 }
 
-.infoFilme {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
+/* Gradiente escuro da Netflix */
+.overlay {
   width: 100%;
-  height: auto;
-  padding: 5px;
+  height: 100%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 20%, rgba(0, 0, 0, 0.2) 80%);
+  display: flex;
+  align-items: flex-end;
 }
 
-.Tempo {
-  font-size: 16px;
-  color: rgba(200, 200, 200, 0.85);
+.header-content {
+  padding: 80px 60px;
+  max-width: 700px;
+  margin-bottom: 100px;
 }
 
+.NomeFilme {
+  font-size: 60px;
+  font-weight: 900;
+  margin-bottom: 20px;
+  text-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+}
+
+/* Informações (ano, HD, duração, gênero) */
 .caracteristicas {
   display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 20px;
-}
-
-.lancamento {
-  font-weight: bold;
-}
-
-.temporadas {
-  font-weight: bold;
-}
-
-.classificacao {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
+  gap: 15px;
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: #bbb;
 }
 
 .hd-texto {
+  border: 1px solid #fff;
+  padding: 2px 8px;
+  border-radius: 4px;
   font-weight: bold;
-  border: solid 1px white;
-  border-radius: 2px;
-  width: 40px;
-  height: 25px;
-  padding-left: 5px;
-}
-
-.faixa-etaria-icon {
-  width: 40px;
-  height: 28px;
-  padding: 10px;
-  font-size: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: bold;
-}
-
-.faixa-etaria-icon:hover {
-  scale: 1.08;
-}
-
-.icon-green {
-  border-radius: 5px;
-  background: green;
-  color: white;
-}
-
-.icon-red {
-  border-radius: 5px;
-  background: red;
-  color: white;
-}
-
-.sobre {
-  font-size: 18px;
-  color: white;
-  line-height: 1.4;
-}
-
-.descricao {
-  font-size: 20px;
-  color: white;
-  line-height: 1.4;
-  gap: 40px;
-}
-
-.genero-elenco-estefilme {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  gap: 10px;
-  min-width: 260px;
-  border: solid 1px white;
-  background-color: rgba(245, 245, 245, 0.95);
-  border-radius: 6px;
-  padding: 8px 12px;
-  color: black;
-}
-
-.nomezinho {
   font-size: 14px;
-  font-weight: bold;
-  text-align: center;
-  padding: 2px 0;
 }
 
-.card-menu {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 20px;
-  padding: 20px;
-  margin-top: 26px;
-  margin-right: 10px;
-  /* border: solid 2px red; */
-}
-
-.cor-visao {
-  color: rgb(255, 0, 0);
-  font-size: 20px;
-}
-
-.Nome {
-  display: flex;
-  flex-direction: column;
-}
-
-.atores-container {
-  display: flex;
-  flex-direction: row;
-  border-left: 3px solid crimson;
-  padding: 10px;
-  margin-top: 25px;
-}
-
-.atores-container .titulo-elenco {
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.atores-container .ator {
-  font-size: 15px;
-  color: rgba(230, 230, 230, 0.9);
-}
-
-.Botoes-detalhes {
-  display: flex;
-  gap: 20px;
-  padding-top: 70px;
-  width: 200px;
-  height: 40px;
-  border-radius: 5px;
-}
-
-.estilo-botao,
-.estilo-lista {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px; /* espaço entre ícone e texto */
-  min-width: 150px; /* largura fixa igual */
-  height: 45px; /* altura fixa igual */
+/* ===== CLASSIFICAÇÃO ETÁRIA ===== */
+.faixa-etaria-icon {
+  padding: 3px 10px;
   border-radius: 6px;
+  font-weight: bold;
+  font-size: 15px;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.9);
+}
+
+/* Adulto */
+.icon-red {
+  background-color: #e50914;
+}
+
+/* Livre */
+.icon-green {
+  background-color: #1db954;
+}
+
+/* Descrição (sinopse) */
+.descricao {
+  font-size: 18px;
+  line-height: 1.5;
+  color: #ddd;
+  max-width: 600px;
+  margin-bottom: 30px;
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+}
+
+/* Botões estilo Netflix */
+.botoes {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.botao-assistir,
+.botao-lista,
+.botao-curtir {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 25px;
+  border-radius: 5px;
   font-weight: bold;
   font-size: 16px;
   cursor: pointer;
-  transition: transform 0.2s;
+  transition: 0.3s ease;
   text-transform: uppercase;
 }
 
-.estilo-botao {
-  background-color: #ff0033;
-  color: white;
-  border: none;
+.botao-assistir {
+  background-color: #fff;
+  color: #000;
 }
 
-.estilo-lista {
-  background-color: white;
-  color: black;
-  border: 1px solid #ccc;
-}
-
-.estilo-botao:hover,
-.estilo-lista:hover {
+.botao-assistir:hover {
+  background-color: #e6e6e6;
   transform: scale(1.05);
+}
+
+.botao-lista {
+  background-color: rgba(109, 109, 110, 0.7);
+  color: #fff;
+}
+
+.botao-lista:hover {
+  background-color: rgba(109, 109, 110, 0.4);
+  transform: scale(1.05);
+}
+
+.botao-curtir {
+  background-color: rgba(109, 109, 110, 0.7);
+  color: #fff;
+}
+
+.botao-curtir:hover {
+  background-color: rgba(109, 109, 110, 0.4);
+  transform: scale(1.05);
+}
+
+.icone {
+  font-size: 18px;
+}
+
+/* Menu inferior (links) */
+.card-menu {
+  display: flex;
+  gap: 30px;
+}
+
+.cor-visao {
+  color: #e50914;
+  font-size: 17px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.cor-visao:hover {
+  text-shadow: 0 0 10px rgba(229, 9, 20, 0.6);
+  transform: scale(1.05);
+}
+
+/* === Responsividade === */
+@media (max-width: 768px) {
+  .header-content {
+    padding: 40px 20px;
+    margin-bottom: 60px;
+  }
+
+  .NomeFilme {
+    font-size: 38px;
+  }
+
+  .descricao {
+    font-size: 16px;
+    max-width: 90%;
+  }
+
+  .botoes {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .botao-assistir,
+  .botao-lista,
+  .botao-curtir {
+    width: 100%;
+    justify-content: center;
+  }
 }

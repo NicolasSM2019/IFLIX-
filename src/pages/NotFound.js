@@ -2,6 +2,7 @@ import NavBar from '../Components/NavBar';
 import Rodape from '../Components/Rodape';
 import './NotFound.css';
 
+
 function NotFound() {
     return (
         <div className='Corpo'>
