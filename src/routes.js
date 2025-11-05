@@ -21,7 +21,7 @@ function MainRoutes() {
     return (
         <Routes>
             <Route path="/" element={<LoginPage />} />
-            <Route path="/home" element={<IndexPageProfessor />} />
+            <Route path="/index" element={<IndexPageProfessor />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/registro" element={<RegistroPage />} />
 
