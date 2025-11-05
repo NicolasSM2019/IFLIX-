@@ -3,7 +3,7 @@
   flex-direction: column;
   background-color: rgb(24, 23, 23);
   border-radius: 10px;
-  width: 490px;
+  width: 460px;
   transition: transform 0.3s ease;
   margin: 20px;
   text-decoration: none;
@@ -50,13 +50,13 @@
 .filme-subtitulo {
   display: flex;
   flex-direction: row;
-  margin-right: 20px;
-  margin-left: 60px;
+  margin-right: 50px;
+  margin-left: 50px;
   font-size: 20px;
   margin-top: 5px;
   align-items: center;
   display: flex;
-  justify-content: flex-start;
+  justify-content:space-between;
   gap: 10px;
 }
 
@@ -69,7 +69,7 @@
 }
 
 .star {
-  color: rgb(255, 251, 16);
+  color: rgb(138, 138, 132);
   position: relative;
   top: -2px;
 }
@@ -108,7 +108,7 @@
 }
 
 .introducao {
-  padding: 28px;
+  padding: 28px 50px 18px;
   color: rgba(255, 255, 255, 0.551);
   font-size: 15px;
   text-align: start;
@@ -122,7 +122,7 @@
   flex-direction: column;
   align-items: start;
   justify-content: center;
-  padding: 10px 15px;
+  padding: 10px 50px;
   color: rgba(255, 255, 255, 0.303);
   font-size: 15px;
   border-top: 1px solid rgba(255, 255, 255, 0.114);
