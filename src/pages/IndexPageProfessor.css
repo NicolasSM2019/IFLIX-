@@ -83,14 +83,14 @@
   flex-direction: row;
   align-items: flex-start;
   justify-content: flex-start;
-  gap: 20px;
+  gap: 12px;
   overflow-x: auto;
   overflow-y: hidden;
   white-space: nowrap;
-  padding-bottom: 10px;
+  padding: 10px;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  max-width: 80%;
+ max-width: 80%;
   margin: 0 auto;
   transition: all 0.3s ease;
 }
@@ -122,10 +122,9 @@
   background-color: #1a1a1a;
 }
 
-.filme-card {
-  display: inline-block;
-  width: 180px;
-  height: 260px;
+.filme-card-index {
+  width: 160px;
+  height: 284px;
   background-color: #222;
   border-radius: 8px;
   text-align: center;

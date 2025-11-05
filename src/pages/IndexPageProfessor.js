@@ -29,7 +29,7 @@ export default function IndexPageProfessor() {
         <h2>Em alta</h2>
         <div className="filmes">
           {[...Array(10)].map((_, i) => (
-            <div className="filme-card" key={i}>
+            <div className="filme-card-index" key={i}>
               Filme {i + 1}
             </div>
           ))}
