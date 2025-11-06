@@ -10,7 +10,7 @@ function Rodape() {
             <p>&copy; 2025 Cineclube iflix. Todos os direitos reservados.</p>
             <p>
                 <Link to="/sobre"  className="link">Sobre</Link>
-                
+
                 <Link to="/contato"  className="link">Contato</Link>
                 <Link to="/privacidade"  className="link">Política de Privacidade</Link>
             </p>
