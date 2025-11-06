@@ -10,8 +10,8 @@ function Rodape() {
         <footer className="rodape">
             <p>&copy; 2025 Cineclube iflix. Todos os direitos reservados.</p>
             <p>
-                <Link to="/sobre"  className="linkRodape">Sobre</Link>
-                <Link to="/contato"  className="linkRodape">Contato</Link>
+                <Link to="/sobre"  className="linkRodape">Sobre |</Link>
+                <Link to="/contato"  className="linkRodape">Contato |</Link>
                 <Link to="/privacidade"  className="linkRodape">Política de Privacidade</Link>
             </p>
             <p className='versao'>versão 0.7.2</p>   
