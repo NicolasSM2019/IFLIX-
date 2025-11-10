@@ -54,8 +54,7 @@
   flex-direction: row;
   align-items: center;
   gap: 20px;
-  padding: 20px;
-  margin-top: 26px;
+  margin-top: 55px;
   margin-right: 10px;
   /* border: solid 2px red; */
 }
@@ -168,7 +167,7 @@
   border: 1px solid #ccc;
 }
 .comentario{
- margin-top: 25px; 
+ margin-top: 0px; 
 }
 
 .estilo-botao:hover,

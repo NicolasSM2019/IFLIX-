@@ -33,7 +33,7 @@ function CarrosselNum({ listaNumerada }) {
   };
   return (
     <div className="filmes">
-      <span id="title">Brasil: top 10 em séries hoje</span>
+      <span id="title"  className="titulo-carrossel">Brasil: top 10 em séries hoje</span>
 
       <div className="carrosel-container">
         <button className="btn-scroll left"
