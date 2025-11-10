@@ -81,3 +81,21 @@
 .carrossel-button.next {
   right: 10px;
 }
+.avatar-inicial-letra{
+  display: flex;
+  justify-content: center;
+  font-size: 70px;
+  color: #f1f1f1;
+  margin-bottom: 45px;
+  background-color: rgb(128, 128, 128);
+height: 90px;    
+}
+.avatar-inicial-container{
+width: 100px;
+;
+}
+.titulo-carrossel{
+  font-size: 40px;
+  display: flex;
+  flex-direction: row;
+}

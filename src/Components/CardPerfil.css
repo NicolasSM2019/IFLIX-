@@ -1,42 +1,35 @@
-.card-container {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
 
-.Perfil {
+.fotoPerfil{
+display: flex;
+align-items: center;
+justify-content: center;
+margin-bottom: 40px;
+text-decoration: none;
+
+
+}
+.NomePerfil{
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 10px;
-  width: fit-content;
-  cursor: pointer;
-  transition: transform ease 200ms;
+  justify-content: center;
+  margin-bottom: 40px;
   text-decoration: none;
+  color: aliceblue;
+  width: 150px; 
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;  
+  text-align: center;
 }
-
-.Perfil:hover {
+.Perfil{
+ text-decoration: none;
+  justify-items: center;
+  padding-top: 15px;
+  transition: transform 0.3s ease;
+}
+.FotoPerfil:hover{
+  color: rgb(169, 169, 169);
   transform: scale(1.1);
-}
+  -webkit-font-smoothing: subpixel-antialiased;
 
-.fotoPerfil {
-  width: 160px;
-  height: 160px;
-  border-radius: 2px;
-  margin: 15px;
-}
-
-.NomePerfil {
-  color: white;
-  font-size: 25px;
-}
-
-.card-footer {
-  display: flex;
-  flex-direction: row;
-}
-
-.genero {
-  color: gray;
-  font-size: 20px;
 }

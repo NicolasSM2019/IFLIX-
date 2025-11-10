@@ -1,4 +1,4 @@
-import { Routes, Route, Router } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import ProfilesPage from "./pages/ProfilesPage";
 import PerfilPage from './pages/PerfilPage';
 import FilmePage from "./pages/FilmePage"; 
@@ -12,13 +12,17 @@ import  PoliticaPage from "./pages/PoliticaPage"
 import NaoEncontrado from "./pages/NotFound";
 
 import ProtectedRoute from "./ProtectedRoute"
-import Rodape from "./Components/Rodape";
 import FilmeComentarioPage from "./pages/FilmeComentarioPage";
+import IndexPageProfessor from "./pages/IndexPageProfessor";
+import SobrePage from "./pages/SobrePage";
+
 
 function MainRoutes() {
     return (
         <Routes>
             <Route path="/" element={<LoginPage />} />
+            
+            <Route path="/index" element={<IndexPageProfessor />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/registro" element={<RegistroPage />} />
 
@@ -36,19 +40,14 @@ function MainRoutes() {
               
               <Route path="/catalogo" element={<CatalogoPage />} />
               <Route path="/catalogo/:tipo" element={<CatalogoPage />} />
+
+               <Route path="/:tipo/:id/comentarios" element={<FilmeComentarioPage />} />
             </Route>
             <Route path="/privacidade"  element={<PoliticaPage />} />
 
             <Route path="/NaoEncontrado" element={<NaoEncontrado />} />
-            
-            <Route path="/catalogo" element={<CatalogoPage />} />
-            <Route path="/catalogo/:tipo" element={<CatalogoPage />} />
 
-          
-            <Route path="/:tipo/:id/comentarios" element={<FilmeComentarioPage />} />
-
-      
-
+            <Route path="/sobre" element={<SobrePage />} />
 
             <Route path="*" element={<div>404 - Conteúdo não encontrado</div>} />
         </Routes>

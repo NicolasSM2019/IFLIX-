@@ -1,0 +1,31 @@
+.sobre-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+  background-color: #1b1b1b;
+  color: #fff;
+  padding: 40px;
+  text-decoration-color: #fff;
+}
+
+.sobre-content {
+  max-width: 800px;
+  text-align: center;
+}
+
+.sobre-logo {
+  width: 180px;
+  margin-bottom: 30px;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #e50914;
+}
+
+p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}

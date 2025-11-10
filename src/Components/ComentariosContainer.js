@@ -34,7 +34,7 @@ function ComentariosContainer({ comentarios = [], nota_avaliacao, showAvaliacao 
       }
       
       <div className="comentario-container">
-          <strong className='avalicao'>Avaliações</strong>
+         
           <div className='lista-comentarios'>
             {comentarios.map((review) => {
               const autor = review.author;

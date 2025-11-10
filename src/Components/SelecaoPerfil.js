@@ -15,7 +15,8 @@ function SelecaoPerfil ({listaDePerfis}) {
                   listaDePerfis.map(perfil => 
                       <CardPerfil key={perfil.id} perfil={perfil} />
                   )
-              }
+                }   
+
             </div>
             <BotaoVazado />
         </div>

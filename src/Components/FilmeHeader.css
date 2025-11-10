@@ -1,123 +1,52 @@
-.PaiHeader {
+.FilmeHeader {
+  position: relative;
+  height: 30vh;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
   display: flex;
-  flex-direction: column;
-  padding: 25px;
-  gap: 40px;
-  max-width: 700px;
-}
-
-.texto {
-  display: flex;
+  align-items: flex-end;
   font-family: Arial, Helvetica, sans-serif;
 }
 
-.infoFilme {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
+/* Gradiente escuro da Netflix */
+.overlay {
   width: 100%;
-  height: auto;
-  padding: 5px;
+  height: 100%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 20%, rgba(0, 0, 0, 0.2) 80%);
+  display: flex;
+  align-items: flex-end;
 }
 
-.Tempo {
-  font-size: 16px;
-  color: rgba(200, 200, 200, 0.85);
+.header-content {
+  padding: 80px 60px;
+  max-width: 700px;
+  margin-bottom: 100px;
 }
 
+.NomeFilme {
+  font-size: 60px;
+  font-weight: 900;
+  margin-bottom: 20px;
+  text-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+}
+
+/* Informações (ano, HD, duração, gênero) */
 .caracteristicas {
   display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 20px;
-}
-
-.lancamento {
-  font-weight: bold;
-}
-
-.temporadas {
-  font-weight: bold;
-}
-
-.classificacao {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
+  gap: 15px;
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: #bbb;
 }
 
 .hd-texto {
+  border: 1px solid #fff;
+  padding: 2px 8px;
+  border-radius: 4px;
   font-weight: bold;
-  border: solid 1px white;
-  border-radius: 2px;
-  width: 40px;
-  height: 25px;
-  padding-left: 5px;
-}
-
-.faixa-etaria-icon {
-  width: 40px;
-  height: 28px;
-  padding: 10px;
-  font-size: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: bold;
-}
-
-.faixa-etaria-icon:hover {
-  scale: 1.08;
-}
-
-.icon-green {
-  border-radius: 5px;
-  background: green;
-  color: white;
-}
-
-.icon-red {
-  border-radius: 5px;
-  background: red;
-  color: white;
-}
-
-.sobre {
-  font-size: 18px;
-  color: white;
-  line-height: 1.4;
-}
-
-.descricao {
-  font-size: 20px;
-  color: white;
-  line-height: 1.4;
-  gap: 40px;
-}
-
-.genero-elenco-estefilme {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  gap: 10px;
-  min-width: 260px;
-  border: solid 1px white;
-  background-color: rgba(245, 245, 245, 0.95);
-  border-radius: 6px;
-  padding: 8px 12px;
-  color: black;
-}
-
-.nomezinho {
   font-size: 14px;
-  font-weight: bold;
-  text-align: center;
-  padding: 2px 0;
 }
 
 .card-menu {
@@ -134,6 +63,8 @@
 .cor-visao {
   color: rgb(255, 0, 0);
   font-size: 20px;
+  text-decoration: none;
+  border: solid 2px red;
 }
 
 .Nome {
@@ -178,16 +109,57 @@
   height: 45px; /* altura fixa igual */
   border-radius: 6px;
   font-weight: bold;
+  font-size: 15px;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+}
+
+/* Adulto */
+.icon-red {
+  background-color: #e50914;
+}
+
+/* Livre */
+.icon-green {
+  background-color: #1db954;
+}
+
+/* Descrição (sinopse) */
+.descricao {
+  font-size: 18px;
+  line-height: 1.5;
+  color: #ddd;
+  max-width: 600px;
+  margin-bottom: 30px;
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+}
+
+/* Botões estilo Netflix */
+.botoes {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.botao-assistir,
+.botao-lista,
+.botao-curtir {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 25px;
+  border-radius: 5px;
+  font-weight: bold;
   font-size: 16px;
   cursor: pointer;
-  transition: transform 0.2s;
+  transition: 0.3s ease;
   text-transform: uppercase;
 }
 
-.estilo-botao {
-  background-color: #ff0033;
-  color: white;
-  border: none;
+.botao-assistir {
+  background-color: #fff;
+  color: #000;
 }
 
 .estilo-lista {
@@ -195,8 +167,24 @@
   color: black;
   border: 1px solid #ccc;
 }
+.comentario{
+ margin-top: 25px; 
+}
 
 .estilo-botao:hover,
 .estilo-lista:hover {
   transform: scale(1.05);
+}
+.icone-comentarios {
+  color: white;
+  font-size: 25px;
+  text-decoration: none;
+  margin-bottom: 5px;
+  
+}
+.total-comentarios-header{
+  color: white;
+  font-size: 25px;
+  text-decoration: none;
+  margin-bottom: -4px;
 }

@@ -1,15 +1,14 @@
 import "./ProfilesPage.css";
 import { useNavigate, useLocation } from "react-router-dom";
 import SelecaoPerfil from "../Components/SelecaoPerfil";
-import { usuarios }  from "../Services/UsuarioMock";
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
-import usuarioRepository from "../Repositories/UsuarioRepository";
+import Rodape from "../Components/Rodape";
 
 function ProfilePage () {
-  const { currentUser } = useAuth  ();
-
-  const perfis = [...usuarios].sort(() => Math.random() - 0.5).slice(0,4);
+  const { currentUser } = useAuth();
+  
+  const [perfis, setPerfis] = useState([]); 
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -25,15 +24,50 @@ function ProfilePage () {
         }
   }, [location.state, location.pathname, navigate]);
 
-  useEffect(() => {
-    const loadPerfis = async () => {
-      const perfisList = await usuarioRepository.getPerfisByUser(currentUser);
-      console.log(perfisList);
-    }
+useEffect(() => {
+    if (currentUser) {
 
+      const nomePrincipal = currentUser.displayName || currentUser.email;
+      const perfilPrincipal = {
+        id: currentUser.uid, 
+        nome: nomePrincipal,
+        email: currentUser.email,
+        imagemUrl: currentUser.photoURL || null 
+      };
 
-    loadPerfis();
+      const perfilKids = {
+        id: "perfil-kids",
+        nome: "Kids",
+        imagemUrl: null 
+      };
+
+      const perfilVisitante = {
+        id: "perfil-visitante",
+        nome: "Visitante",
+        imagemUrl: null
+      };
+            const perfilVisitante2 = {
+        id: "perfil-visitante2",
+        nome: "Visitante 2",
+        imagemUrl: null 
+      };
+
+      
+      const listaDePerfisCompleta = [
+          perfilPrincipal, 
+          perfilKids, 
+          perfilVisitante,
+          perfilVisitante2
+      ];
+      
+      setPerfis(listaDePerfisCompleta); 
+      
+      console.log("Perfis fakes criados:", listaDePerfisCompleta);
+
+    } else {
     
+      setPerfis([]);
+    }
   }, [currentUser]);
 
   return(
@@ -46,10 +80,10 @@ function ProfilePage () {
       )}
       
       <SelecaoPerfil listaDePerfis={perfis} /> 
+
+       <Rodape />
     </div>
   )
 };
-
-   
 
 export default ProfilePage;

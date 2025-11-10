@@ -1,9 +1,8 @@
-
 import React, { useState, useEffect } from "react";
 import "./FilmePage.css";
 import { useParams } from "react-router-dom";
 import FilmesServiceApi from "../Services/FilmesServiceApi";
-import { MinhaListaLocalService } from "../Services/MinhaListaService";
+// import { MinhaListaLocalService } from "../Services/MinhaListaService"; // <-- Não precisamos mais disso
 
 import Banner from "../Components/FilmeBanner";
 import Header from '../Components/FilmeHeader';
@@ -11,11 +10,10 @@ import ModeladorTrailer from '../Components/ModeladorTrailer';
 import ComentariosContainer from '../Components/ComentariosContainer';
 import Carrossel from "../Components/Carrossel";
 import NotFound from "./NotFound";
-import NaveBar from "../Components/NavBar";
-// import FilmePageSkeleton from "../Components/FilmePageSkeleton"; 
-import "./FilmePage.css";
 import NavBar from "../Components/NavBar";
-import playlistRepository from "../Repositories/PlaylistRepository";
+import "./FilmePage.css";
+
+import playlistRepository from "../Repositories/PlaylistRepository"; 
 import { useAuth } from "../context/AuthContext";
 import curtidasFilmeRepository from "../Repositories/CurtidasFilmeRepository";
 import avaliacaoFilmeRepository from "../Repositories/AvaliacaoFilmeRepository";
@@ -34,6 +32,11 @@ function FilmePage() {
     const [recomendacao, setRecomendacao] = useState([]);
     const [comentarios, setComentarios] = useState([]);
 
+    const [curtiu, setCurtiu] = useState(false);
+    const [curtidaId, setCurtidaId] = useState(null); 
+    const [totalCurtidas, setTotalCurtidas] = useState(0);
+    const [inPlaylist, setInPlaylist] = useState(false);
+    const [playlistFilmeId, setPlaylistFilmeId] = useState(null); 
     useEffect(() => {
         const fetchFilme = async () => {
             if (!id || !tipo) {
@@ -77,30 +80,45 @@ function FilmePage() {
 
     useEffect(() => {
       const loadDados = async () => {
-        const perfilLogado = JSON.parse(localStorage.getItem('perfilLogado'));
+        if (!currentUser) {
+            console.log("Usuário não logado.");
+            setCurtiu(false);
+            setCurtidaId(null);
+            setInPlaylist(false);
+            setPlaylistFilmeId(null);
+            setTotalCurtidas(0); 
+            return;
+        }
 
-        console.log(`loading filme ${id} para o ususario ${currentUser?.uid}`)
+        const perfilLogado = JSON.parse(localStorage.getItem('perfilLogado'));
+        console.log(`Carregando dados do Firebase para filme ${id} e usuário ${currentUser?.uid}`);
         
         const filmeId = Number(id);
         
-        const comentariosAutorais = await avaliacaoFilmeRepository.getAvaliacoesByFilme(filmeId);
-        console.log('comentarios:')
-        console.log(comentariosAutorais);
+        const curtidasCount = await curtidasFilmeRepository.getCurtidasByFilmeCount(filmeId);
+        setTotalCurtidas(curtidasCount);
+        console.log(`Total de curtidas: ${curtidasCount}`);
 
-        const curtidas = await curtidasFilmeRepository.getCurtidasByFilmeCount(filmeId);
-        console.log(`curtidas: ${curtidas}`);
-
-        const curtiu = await curtidasFilmeRepository.wasCurtida(filme, currentUser);
-        console.log(`curtiu: ${curtiu}`);
-
+        const idDaCurtida = await curtidasFilmeRepository.wasCurtida(filme, currentUser);
+        setCurtiu(!!idDaCurtida); 
+        setCurtidaId(idDaCurtida); 
+        console.log(`Usuário curtiu: ${!!idDaCurtida} (ID: ${idDaCurtida})`);
         
-        const inPlaylist = await playlistRepository.isInPlaylist(filme, perfilLogado, currentUser);
-        console.log(`inPlaylist: ${inPlaylist}`);
-      };
-      if(filme)
-        loadDados();
-    }, [id, filme]);
+        const idDaPlaylist = await playlistRepository.isInPlaylist(filme, perfilLogado, currentUser);
+        setInPlaylist(!!idDaPlaylist);
+        setPlaylistFilmeId(idDaPlaylist);
+        console.log(`Está na playlist: ${!!idDaPlaylist} (ID: ${idDaPlaylist})`);
 
+        const comentariosAutorais = await avaliacaoFilmeRepository.getAvaliacoesByFilme(filmeId);
+        console.log('Comentários autorais:', comentariosAutorais);
+      };
+
+      if(filme) {
+        loadDados();
+      }
+    }, [id, filme, currentUser]); 
+
+    
     const headerOpenModal = () => {
        if (trailerKey) {    
         setIsModalOpen(true);
@@ -109,30 +127,47 @@ function FilmePage() {
        }
     };
 
-    const handleAddFilmePlaylist = () => {
+
+    const handleAddFilmePlaylist = async () => {
+      if (!currentUser) return alert("Você precisa estar logado.");
+      if (inPlaylist) return;
       const perfilLogado = JSON.parse(localStorage.getItem('perfilLogado'));
-      playlistRepository.addFilmePlaylist(filme, perfilLogado, currentUser);
+      const novoId = await playlistRepository.addFilmePlaylist(filme, perfilLogado, currentUser);
+      
+      if (novoId) {
+        setInPlaylist(true);
+        setPlaylistFilmeId(novoId);
+      }
+          };
 
+     const handleRemoveFilmePlaylist = async () => {
+       if (!playlistFilmeId) return; 
+       await playlistRepository.removeFilmePlaylist(playlistFilmeId); 
+       
+       setInPlaylist(false);
+       setPlaylistFilmeId(null);
+     };
 
-      const avaliacaoTexto = "Bom filme";
-      const avaliacaoNota = 9;
-      avaliacaoFilmeRepository.addAvaliacao(filme, perfilLogado, currentUser, avaliacaoTexto, avaliacaoNota);
+    const handleCurtirFilme = async () => {
+      if (!currentUser) return alert("Você precisa estar logado.");
+      if (curtiu) return; 
+      const perfilLogado = JSON.parse(localStorage.getItem('perfilLogado'));
+      await curtidasFilmeRepository.addCurtida(filme, perfilLogado, currentUser);
+      
+      const novoId = await curtidasFilmeRepository.wasCurtida(filme, currentUser);
+
+      setCurtiu(true);
+      setCurtidaId(novoId);
+      setTotalCurtidas(totalCurtidas + 1); 
     };
 
-    // const handleRemoveFilmePlaylist = (playlistFilmeId) => {
-    //   playlistRepository.removeFilmePlaylist(playlistFilmeId);
-    // };
-
-    const handleCurtirFilme = () => {
-      const perfilLogado = JSON.parse(localStorage.getItem('perfilLogado'));
-      curtidasFilmeRepository.addCurtida(filme, perfilLogado, currentUser);
-    };
-
-    // const handleRemoverCurtidaFilme = (curtidaId) => {
-    //   curtidasFilmeRepository.removeCurtida(curtidaId);
-    // };
-
-
+     const handleRemoverCurtidaFilme = async () => {
+       if (!curtidaId) return; 
+       await curtidasFilmeRepository.removeCurtida(curtidaId); 
+       setCurtiu(false);
+       setCurtidaId(null);
+       setTotalCurtidas(totalCurtidas - 1);
+     };
 
     const handleCloseModal = () => {
         setIsModalOpen(false);
@@ -161,8 +196,14 @@ function FilmePage() {
                 </div>
                 <div className="infos">
                     <Header filme={filme} onAssistirClicado={headerOpenModal} 
+                      curtiu={curtiu}
+                      inPlaylist={inPlaylist}
+                      totalCurtidas={totalCurtidas}
                       onAddPlaylist={handleAddFilmePlaylist} 
+                      onRemovePlaylist={handleRemoveFilmePlaylist}
+                      onRemoveCurtida={handleRemoverCurtidaFilme}
                       onCurtir={handleCurtirFilme}
+                      totalComentarios={comentarios.length}
                     />
                 </div>
             </div> 

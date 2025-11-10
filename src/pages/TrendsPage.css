@@ -3,7 +3,12 @@
   flex-direction: row;
   margin-top: 60px;
   border-bottom:solid 2px rgb(124, 120, 120);
+  text-decoration: none;
 
 }
 
-
+.comentarios-box{
+  text-decoration: none;
+  color: aliceblue;
+ 
+}

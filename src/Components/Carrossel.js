@@ -3,10 +3,8 @@ import CardFilme from "./CardFilme";
 import "./Carrossel.css";
 
 function Carrossel({ listadeFilmes, descricao, expandido = false }) {
-  // Cria uma referência para o container do carrossel
   const carroselRef = useRef(null);
 
-  // Funções para mover o carrossel
   const scrollLeft = () => {
     carroselRef.current.scrollBy({ left: -300, behavior: "smooth" });
   };
@@ -17,9 +15,9 @@ function Carrossel({ listadeFilmes, descricao, expandido = false }) {
 
   return (
     <div className="minhaLista">
-      <h2 className="titulo-carrossel">{descricao}</h2>
+      <span className="titulo-carrossel">{descricao}</span>
 
-      {/* Container do carrossel + botões */}
+
       <div className="carrosel-container">
         <button className="carrossel-button prev" onClick={scrollLeft}>
           &#10094;
