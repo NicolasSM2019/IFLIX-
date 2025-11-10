@@ -48,16 +48,18 @@
 }
 
 .filme-subtitulo {
+  position: absolute;
+  top: 8px;
   display: flex;
   flex-direction: row;
-  margin-right: 50px;
-  margin-left: 50px;
+  width: 90%;
+  /* margin-right: 50px;
+  margin-left: 50px; */
   font-size: 20px;
   margin-top: 5px;
   align-items: center;
   display: flex;
   justify-content:space-between;
-  gap: 10px;
 }
 
 .item-opcional {
@@ -70,7 +72,7 @@
 
 .star {
   color: rgb(138, 138, 132);
-  position: relative;
+  /* position: relative; */
   top: -2px;
 }
 
@@ -80,6 +82,7 @@
 }
 
 .img-container {
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;     
@@ -126,4 +129,10 @@
   color: rgba(255, 255, 255, 0.303);
   font-size: 15px;
   border-top: 1px solid rgba(255, 255, 255, 0.114);
+}
+
+.subitem-header{
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
 }

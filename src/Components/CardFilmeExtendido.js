@@ -25,7 +25,16 @@ function CardFilmeExtendido({ filme }) { // A prop 'key' é usada pelo React e n
             <div className='header-filme'>
             </div>
 
-            <div className='img-container'>
+            <div className='img-container' >
+                <div className='filme-subtitulo'>
+                    <div className="notas">
+                        <div className='subitem-header'><FaStar className='star' /> {filme.nota_avaliacao}</div>
+                        <div className='subitem-header faixa'>{filme.faixa_etaria}</div>
+                    </div>
+                    <div className="comentarios"> 
+                        <div className='subitem-header'><FaRegComments className='comment' /> {filme.curtidas}</div>
+                    </div>
+                </div>
                 <img src={filme.fotoThumbnail} className='foto' alt={filme.titulo} />
             </div>
 
@@ -49,15 +58,7 @@ function CardFilmeExtendido({ filme }) { // A prop 'key' é usada pelo React e n
                     <div className='footer-item'>Indicações: {filme.indicacoes_premios}</div>
                 }
             </div> 
-            <div className='filme-subtitulo'>
-                <div className="notas">
-                    <div className='subitem-header'><FaStar className='star' /> {filme.nota_avaliacao}</div>
-                    <div className='subitem-header faixa'>{filme.faixa_etaria}</div>
-                </div>
-                <div className="comentarios"> 
-                    <div className='subitem-header'><FaRegComments className='comment' /> {filme.curtidas}</div>
-                </div>
-            </div>
+            
         </Link>
     );
 }
