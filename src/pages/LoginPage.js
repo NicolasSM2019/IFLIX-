@@ -13,6 +13,8 @@ import Rodape from '../Components/Rodape';
 const googleProvider = new GoogleAuthProvider();
 
 function LoginPage() {
+
+  console.log('login');
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
