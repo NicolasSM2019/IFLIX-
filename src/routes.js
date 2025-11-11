@@ -13,6 +13,7 @@ import ProtectedRoute from "./ProtectedRoute";
 import FilmeComentarioPage from "./pages/FilmeComentarioPage";
 import IndexPageProfessor from "./pages/IndexPageProfessor";
 import SobrePage from "./pages/SobrePage";
+import Contato from "./pages/ContatoPage"
 
 function MainRoutes() {
   return (
@@ -39,6 +40,7 @@ function MainRoutes() {
       <Route path="/privacidade" element={<PoliticaPage />} />
       <Route path="/NaoEncontrado" element={<NaoEncontrado />} />
       <Route path="/sobre" element={<SobrePage />} />
+      <Route path="/contato" element={<Contato />} />
       <Route path="*" element={<div>404 - Conteúdo não encontrado</div>} />
     </Routes>
   );
