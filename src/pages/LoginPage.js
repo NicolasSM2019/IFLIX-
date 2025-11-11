@@ -96,23 +96,12 @@ function LoginPage() {
   };
 
   return (
+    <>
     <div className="container-login">
-      {/* Logotipo Netflix */}
       <img
-        src="https://images.ctfassets.net/4cd45et68cgf/Rx83JoRDMkYNlMC9MKzcB/2b14d5a59fc3937afd3f03191e19502d/Netflix-Symbol.png?w=700&h=456"
-        alt="Logotipo-NETFLIX"
+        src="/CineLogo.png"
         className="imagem-logo"
       />
-
-      {/* 
-      Imagem de fundo (caso queira ativar)
-      <img
-        src="https://assets.nflxext.com/ffe/siteui/vlv3/d482944d-eab4-4a64-89c9-a07a508a6e42/web/BR-pt-20250929-TRIFECTA-perspective_f86e1617-a2fa-4e69-9251-41c164062b2e_large.jpg"
-        alt="Imagem-de-Fundo"
-        className="background-image"
-      />
-      */}
-
 
       {alertMessage && (
           <div className={`alert-message ${alertMessage.type}`}>
@@ -121,9 +110,6 @@ function LoginPage() {
       )}
 
       <form onSubmit={handleSubmit}>
-        <h1>Entrar</h1>
-
-        {/* Campo de E-mail */}
         <div className="input-field">
           <input
             type="text"
@@ -135,7 +121,6 @@ function LoginPage() {
           <FaUser className="icon" />
         </div>
 
-        {/* Campo de Senha */}
         <div className="input-field">
           <input
             type="password"
@@ -146,14 +131,6 @@ function LoginPage() {
           />
           <FaLock className="icon" />
         </div>
-
-        {/* <div className="recall-forget">
-          <label>
-            <input type="checkbox" />
-            Lembre de mim
-          </label>
-        </div> */}
-
        
         {error && <p className="error-message" style={{ color: 'red' }}>{error}</p>}
 
@@ -178,10 +155,10 @@ function LoginPage() {
           </p>
         </div>
       </form>
-       <Rodape />
+       
     </div>
-
-    
+    <Rodape />
+    </>
   );
 }
 

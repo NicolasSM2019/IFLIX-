@@ -1,11 +1,41 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./IndexPageProfessor.css";
 import Rodape from "../Components/Rodape";
-
+import BannerDeFundo from "../Imagens/BannerDeFundo.jpg"; // ✅ Caminho correto
+import filmesServiceApi from "../Services/FilmesServiceApi";
+import Carrossel from "../Components/Carrossel";
+import CarrosselNum from "../Components/CarrosselNum";
 
 export default function IndexPageProfessor() {
   const [openFAQ, setOpenFAQ] = useState({});
+
+  const [popularMovies, setPopularMovies] = useState([]);
+  const [popularSeries, setPopularSeries] = useState([]);
+  const [topRatedMovies, setTopRatedMovies] = useState([]);
+
+  useEffect(() => {
+    const carregarTodosOsDados = async () => {
+      console.log("Carregando dados para a página inicial...");
+      try {
+        const [movies, series, topRated] = await Promise.all([
+          filmesServiceApi.getPopularMovies(),
+          filmesServiceApi.getPopularSeries(),
+          filmesServiceApi.getTopRatedMovies(),
+        ]);
+
+        setPopularMovies(movies);
+        setPopularSeries(series);
+        setTopRatedMovies(topRated);
+      } catch (error) {
+        console.error("Erro ao carregar dados:", error);
+      }
+    };
+
+    carregarTodosOsDados();
+
+
+  }, []);
 
   const toggleFAQ = (index) => {
     setOpenFAQ((prev) => ({
@@ -17,37 +47,59 @@ export default function IndexPageProfessor() {
   return (
     <div className="page-container">
 
-      {/* Logo e botão Entrar */}
-      <div className="logo-topo">Cineclube IFlix</div>
-      <Link to="/LoginPage" className="botao-entrar">Entrar</Link>
+      
 
-      {/* Banner com fade suave */}
-      <section className="hero-section">
+      <div className="logo-topo">
+        <img src="/CineLogo.png" alt="Cineclube IFlix" className="logo-cineflix" />
+      </div>
+      <Link to="/login" className="botao-entrar">
+        Entrar
+      </Link>
+
+      <section
+        className="hero-section"
+        style={{
+          backgroundImage: `url(${BannerDeFundo})`,
+        }}
+      >
         <div className="fade-top"></div>
         <div className="fade-bottom"></div>
       </section>
 
-      {/* Seção "Em alta" */}
       <section className="em-alta">
-        <h2>Em alta</h2>
-        <div className="filmes">
-          {[...Array(10)].map((_, i) => (
-            <div className="filme-card-index" key={i}>
-              Filme {i + 1}
-            </div>
-          ))}
-        </div>
+        {popularMovies.length > 0 && (
+          <Carrossel 
+            descricao="Filmes Populares" 
+            listadeFilmes={popularMovies} 
+          />
+        )}
+
       </section>
 
-      {/* Seção Motivos */}
       <section className="motivos">
         <h2>Por que escolher o Cineclube IFlix?</h2>
         <div className="motivos-grid">
           {[
-            { icon: "🎬", title: "Acesse em qualquer lugar", text: "Assista em celulares, TVs, tablets e computadores com total liberdade e qualidade." },
-            { icon: "📅", title: "Atualizações semanais", text: "Receba novos filmes e séries toda semana, sempre com novidades e lançamentos." },
-            { icon: "🚫", title: "Sem anúncios", text: "Desfrute da sua maratona sem interrupções nem propagandas irritantes." },
-            { icon: "⭐", title: "Experiência premium", text: "Imagem e som excepcionais para a melhor experiência de entretenimento possível." },
+            {
+              icon: "🎬",
+              title: "Acesse em qualquer lugar",
+              text: "Assista em celulares, TVs, tablets e computadores com total liberdade e qualidade.",
+            },
+            {
+              icon: "📅",
+              title: "Atualizações semanais",
+              text: "Receba novos filmes e séries toda semana, sempre com novidades e lançamentos.",
+            },
+            {
+              icon: "🚫",
+              title: "Sem anúncios",
+              text: "Desfrute da sua maratona sem interrupções nem propagandas irritantes.",
+            },
+            {
+              icon: "⭐",
+              title: "Experiência premium",
+              text: "Imagem e som excepcionais para a melhor experiência de entretenimento possível.",
+            },
           ].map((motivo, i) => (
             <div className="motivo-card" key={i}>
               <div className="motivo-titulo">

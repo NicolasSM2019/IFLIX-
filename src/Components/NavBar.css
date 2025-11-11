@@ -33,7 +33,8 @@
 .imagem {
   display: flex;
   align-items: center;
-  height: 90px;
+  height: 70px;
+  margin-top: 10px;
 }
 
 .nav-bar-link {
