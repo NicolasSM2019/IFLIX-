@@ -25,7 +25,6 @@ class PlaylistService {
     return filmesDaConta;
   }
 
-  // Adicionar item à playlist
   static addToPlaylist(accountId, itemId) {
     const account = accountsMock.find(acc => acc.id === accountId);
     if (!account || account.playlist.includes(itemId)) return false;

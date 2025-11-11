@@ -22,13 +22,14 @@ class UsuarioRepository {
     }
   }
 
-  async addPerfil(user, perfilNome) {
+  async addPerfil(user, perfilNome, imagePath = null) {
     try {
       const novoPerfilData = {
         userId: user.uid,
         perfil: perfilNome,
         nome: perfilNome,
-        dataRegistro: new Date()
+        dataRegistro: new Date(),
+        imagePath: imagePath
       };
       
       const docRef = await addDoc(collection(db, this.collectionPerfilName), novoPerfilData);
@@ -62,7 +63,7 @@ class UsuarioRepository {
     }
   }
 
-  async getPerfisByUser(user) {
+async getPerfisByUser(user) {
     try {
       const q = query(
         collection(db, this.collectionPerfilName),
@@ -70,13 +71,15 @@ class UsuarioRepository {
       );
 
       const snapshot = await getDocs(q);
-      
+
       const perfisList = snapshot.docs.map(doc => ({
         id: doc.id,
-        perfil: doc.data().perfil
+        ...doc.data() 
       }));
-      
+
+      console.log(`Perfis encontrados para ${user.uid}:`, perfisList);
       return perfisList;
+
     } catch (error) {
       console.error(`Erro ao recuperar perfils do usuário ${user.uid}`, error);
       throw error;

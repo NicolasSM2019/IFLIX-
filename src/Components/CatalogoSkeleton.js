@@ -9,7 +9,7 @@ const CatalogoSkeleton = () => {
         'w-lg', 'w-sm', 'w-lg', 'w-md',
     ];
 
-    const skeletonCards = Array.from({ length: 8 }); // Suficiente para preencher a tela inicial
+    const skeletonCards = Array.from({ length: 8 }); 
 
     return (
         <div className='container-skeleton'> 

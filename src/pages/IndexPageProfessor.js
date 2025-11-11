@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import "./IndexPageProfessor.css";
 import Rodape from "../Components/Rodape";
 
+
 export default function IndexPageProfessor() {
   const [openFAQ, setOpenFAQ] = useState({});
 
