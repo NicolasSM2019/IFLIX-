@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import "./CardFilmeExtendido.css";
 import filmesService from "../Services/FilmesService";
 import { FaStar,FaRegComments,FaRegCommentDots } from "react-icons/fa6";
+import { LiaCommentsSolid } from "react-icons/lia";
+import { MdStars } from "react-icons/md";
 
 function CardFilmeExtendido({ filme }) { // A prop 'key' é usada pelo React e não precisa ser passada para dentro
 
@@ -28,11 +30,11 @@ function CardFilmeExtendido({ filme }) { // A prop 'key' é usada pelo React e n
             <div className='img-container' >
                 <div className='filme-subtitulo'>
                     <div className="notas">
-                        <div className='subitem-header'><FaStar className='star' /> {filme.nota_avaliacao}</div>
+                        <div className='subitem-header'><MdStars className='star' /> {filme.nota_avaliacao}</div>
                         <div className='subitem-header faixa'>{filme.faixa_etaria}</div>
                     </div>
                     <div className="comentarios"> 
-                        <div className='subitem-header'><FaRegComments className='comment' /> {filme.curtidas}</div>
+                        <div className='subitem-header'><LiaCommentsSolid className='comment' /> {filme.curtidas}</div>
                     </div>
                 </div>
                 <img src={filme.fotoThumbnail} className='foto' alt={filme.titulo} />

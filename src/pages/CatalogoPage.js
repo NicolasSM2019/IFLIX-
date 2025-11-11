@@ -62,7 +62,7 @@ function CatalogoPage() {
                 <NavBar />
             </div>
 
-            <div >
+            <div className="car-gen" >
                 <CarrosselGenero handleFiltroGenero={handleFiltroGenero} generoSelecionado={generoSelecionado}/>
             </div>
 
