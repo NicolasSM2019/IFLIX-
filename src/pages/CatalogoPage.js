@@ -63,7 +63,7 @@ function CatalogoPage() {
             </div>
 
             <div className="car-gen" >
-                <CarrosselGenero handleFiltroGenero={handleFiltroGenero} generoSelecionado={generoSelecionado}/>
+                <CarrosselGenero handleFiltroGenero={handleFiltroGenero} tipo={tipo} generoSelecionado={generoSelecionado}/>
             </div>
 
             <div className='containers-catalogo2'>
