@@ -76,7 +76,7 @@ function FilmeComentarioPage() {
     return (
         <div className="filme-comentario-page">
             <NavBar />
-            <div> 
+            <div > 
                 <ComentariosCompleto
                     comentarios={listaDeComentarios} 
                     showAvaliacao={true}

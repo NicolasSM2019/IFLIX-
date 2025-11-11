@@ -1,6 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { MinhaListaLocalService } from '../Services/MinhaListaService.js'; 
-import FilmesServiceApi from '../Services/FilmesServiceApi.js'; 
 import './PerfilPage.css';
 import NavBar from '../Components/NavBar.js';
 import Carrossel from '../Components/Carrossel.js';
@@ -12,85 +10,88 @@ import Rodape from '../Components/Rodape';
 
 export default function PerfilPage() {
 
-  const { currentUser } = useAuth ();
+  const { currentUser } = useAuth();
 
-  const [usuario, setUsuario] = useState(null);
   const [series, setSeries] = useState([]);
   const [filmes, setFilmes] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  const [filmesCurtidos,setFilmesCurtidos] = useState([]);
+
   useEffect(() => {
-    const loading = async () => {
-      const perfilLogado = JSON.parse(localStorage.getItem('perfilLogado'));
+    const carregarDadosDoFirebase = async () => {
       
-      const filmesDoPerfilResult = await playlistRepository.getFilmesByPerfil(perfilLogado, currentUser);
-
-      const filmesDoPerfil = await filmesDoPerfilResult.map(result => result.filme).values().toArray();
-      console.log('filmesDoPerfil');
-      console.log(filmesDoPerfil);
-
-      const playlistsUsuario = await playlistRepository.getPlaylistsByUser(currentUser);
-      console.log('perfils/playlist');
-      console.log(playlistsUsuario);
-
-      const filmesCurtidos = await curtidasFilmeRepository.getFilmesCurtidosByUser(currentUser);
-      console.log('filmesCurtidos');
-      console.log(filmesCurtidos);
-
-      const filmesCurtidosPerfil = await curtidasFilmeRepository.getFilmesCurtidosByUserPerfil(currentUser, perfilLogado);
-      console.log('filmesCurtidos/perfil');
-      console.log(filmesCurtidosPerfil);
-
-      const filmesAvaliados = await avaliacaoFilmeRepository.getAvaliacoesByUser(currentUser);
-      console.log('filmesAvaliados');
-      console.log(filmesAvaliados);
-
-    };
-
-    loading();
-    
-  }, [currentUser]);
-  
-
-  useEffect(() => {
-    const carregarPerfil = async () => {
+      if (!currentUser) {
+        setLoading(false);
+        return; 
+      }
+      
+      setLoading(true);
       try {
-        const listaDeIds = MinhaListaLocalService.getLista();
-        const idsFilmes = listaDeIds.filter(item => item.tipo === 'movie');
-        const idsSeries = listaDeIds.filter(item => item.tipo === 'tv');
+        const perfilLogado = JSON.parse(localStorage.getItem('perfilLogado'));
+        
 
-        const promessasFilmes = idsFilmes.map(item =>
-          FilmesServiceApi.getById(item.id, item.tipo)
+        const filmesDoPerfilResult = await playlistRepository.getFilmesByPerfil(perfilLogado, currentUser);
+        const todosOsItens = filmesDoPerfilResult.map(item => item.filme);
+        
+        const seriesData = todosOsItens.filter(item => 
+          item.media_type === 'tv' || item.tipo === 'tv'
         );
-        const promessasSeries = idsSeries.map(item =>
-          FilmesServiceApi.getById(item.id, item.tipo)
+        const filmesData = todosOsItens.filter(item => 
+          item.media_type === 'movie' || item.tipo === 'movie'
         );
+        setSeries(seriesData);
+        setFilmes(filmesData);
 
-        const filmesResolvidos = await Promise.all(promessasFilmes);
-        const seriesResolvidas = await Promise.all(promessasSeries);
-
-        setFilmes(filmesResolvidos.filter(Boolean));
-        setSeries(seriesResolvidas.filter(Boolean));
+        const curtidosData = await curtidasFilmeRepository.getFilmesCurtidosByUserPerfil(currentUser, perfilLogado);
+        setFilmesCurtidos(curtidosData);
 
       } catch (error) {
-          console.error("Erro ao buscar detalhes da lista local:", error);
+        console.error("Erro ao carregar dados do perfil:", error);
+        setSeries([]); 
+        setFilmes([]);
+      } finally {
+        setLoading(false); 
       }
-      setLoading(false);
     };
 
-    carregarPerfil();
+    carregarDadosDoFirebase();
     
-  }, []);
-
-
-  if (loading) return <p>Carregando perfil...</p>;
+  }, [currentUser]); 
+  if (loading) {
+    return (
+      <>
+        <NavBar />
+        <p style={{ color: 'white', textAlign: 'center' }}>Carregando perfil...</p>
+      </>
+    );
+  }
 
   return (
-    <div className="perfil-page">
+<div className="perfil-page">
       <NavBar/>
       <div className='card-carrosel'>
-        <Carrossel listadeFilmes={series} descricao="Minhas séries favoritas" expandido={true}/>
-        <Carrossel listadeFilmes={filmes} descricao="Meus filmes"  expandido={true}/>
+        {(series.length > 0) && (
+          <Carrossel 
+            listadeFilmes={series} 
+            descricao="Minhas séries favoritas" 
+            expandido={true}
+          />
+        )}
+        {(filmes.length > 0) && (
+          <Carrossel 
+            listadeFilmes={filmes} 
+            descricao="Meus filmes"  
+            expandido={true} 
+          />
+        )}
+        {(filmesCurtidos.length > 0) && (
+          <Carrossel 
+            listadeFilmes={filmesCurtidos} 
+            descricao="Filmes Curtidos"  
+            expandido={true} 
+          />
+        )}
       </div>
        <Rodape />
     </div>
