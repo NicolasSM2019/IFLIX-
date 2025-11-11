@@ -16,15 +16,17 @@ export default function IndexPageProfessor() {
   return (
     <div className="page-container">
 
+      {/* Logo e botão Entrar */}
       <div className="logo-topo">Cineclube IFlix</div>
+      <Link to="/LoginPage" className="botao-entrar">Entrar</Link>
 
-      <Link to="/LoginPage" className="botao-entrar">
-        Entrar
-      </Link>
+      {/* Banner com fade suave */}
+      <section className="hero-section">
+        <div className="fade-top"></div>
+        <div className="fade-bottom"></div>
+      </section>
 
-      <section className="hero-section"></section>
-
-
+      {/* Seção "Em alta" */}
       <section className="em-alta">
         <h2>Em alta</h2>
         <div className="filmes">
@@ -36,10 +38,9 @@ export default function IndexPageProfessor() {
         </div>
       </section>
 
-
+      {/* Seção Motivos */}
       <section className="motivos">
         <h2>Por que escolher o Cineclube IFlix?</h2>
-
         <div className="motivos-grid">
           {[
             { icon: "🎬", title: "Acesse em qualquer lugar", text: "Assista em celulares, TVs, tablets e computadores com total liberdade e qualidade." },
@@ -58,7 +59,7 @@ export default function IndexPageProfessor() {
         </div>
       </section>
 
- 
+      {/* FAQ */}
       <section className="faq">
         <h2>Perguntas frequentes</h2>
         {[
