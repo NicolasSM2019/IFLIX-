@@ -8,7 +8,15 @@
   position: relative;
 }
 
-/* === BOTÃO ENTRAR === */
+/* ✅ Logo no canto esquerdo superior */
+.logo-cineflix {
+  margin-top: 150px;
+  height: auto;
+  z-index: 25;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+}
+
+/* Botão "Entrar" */
 .botao-entrar {
   position: absolute;
   top: 20px;
@@ -30,60 +38,103 @@
   background-color: #f40612;
 }
 
-/* === HERO SECTION === */
+/* Texto "Cineclube IFlix" centralizado */
+.logo-topo {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 4rem;
+  font-weight: bold;
+  color: #e50914;
+  text-shadow: 0 0 15px rgba(229, 9, 20, 0.8);
+  z-index: 15;
+  letter-spacing: 1.5px;
+}
+
+/* 🎥 Hero Section com o Banner */
 .hero-section {
+  position: relative;
   text-align: center;
-  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), #000),
-    url("https://assets.nflxext.com/ffe/siteui/vlv3/5e15f87b-cd2c-43b5-85f0-0b985c292743/332b7e7a-74b4-4a57-b01e-724d6a4ad7c8/BR-pt-20231009-popsignuptwoweeks-perspective_alpha_website_large.jpg");
+  background-image: url("../Imagens/BannerDeFundo.jpg");
   background-size: cover;
-  background-position: center;
-  padding: 60px 20px 40px;
+  background-position: center center;
+  background-repeat: no-repeat;
+  height: 85vh;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 80px;
+  overflow: hidden; /* evita que sombras escapem */
 }
-
-.hero-section h1 {
-  font-size: 3.2rem;
-  color: #e50914;
-  margin-top: 40px; /* Move o texto mais pra cima */
-  margin-bottom: 10px;
+/* Efeito de fade para suavizar transição com o resto da página */
+.hero-section::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 100%);
+  pointer-events: none;
 }
-
-/* === EM ALTA === */
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 180px; /* controla o quanto a sombra desce */
+  background: linear-gradient(to bottom, #000 30%, rgba(0,0,0,0) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+/* Seção “Em alta” */
 .em-alta {
-  padding: 40px 20px;
+  margin-top: 30px;
+  text-align: center;
 }
 
 .em-alta h2 {
-  margin-bottom: 20px;
+  font-size: 1.8rem;
+  color: #fff;
+  text-align: left;
+  max-width: 80%;
+  margin: 0 auto 15px auto;
 }
 
 .filmes {
   display: flex;
-  gap: 15px;
+  flex-direction: row;
+  gap: 12px;
   overflow-x: auto;
-  scrollbar-width: none;
+  padding: 10px;
+  max-width: 80%;
+  margin: 0 auto;
 }
 
-.filmes::-webkit-scrollbar {
-  display: none;
-}
-
-.filme-card {
-  flex: 0 0 150px;
-  height: 220px;
+.filme-card-index {
+  width: 160px;
+  height: 284px;
   background-color: #222;
   border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  text-align: center;
   font-weight: bold;
+  color: #fff;
+  line-height: 260px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
 }
 
-/* === MOTIVOS === */
+.filme-card-index:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(229, 9, 20, 0.5);
+}
+
+/* Motivos */
 .motivos {
-  padding: 50px 20px;
+  padding: 90px 20px;
 }
 
 .motivos h2 {
@@ -91,20 +142,23 @@
   margin-bottom: 30px;
 }
 
-/* NOVO DESIGN ESTILO NETFLIX (cards com gradiente e ícones) */
 .motivos-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: 25px;
-  max-width: 900px;
+  max-width: 1000px;
   margin: 0 auto;
 }
 
 .motivo-card {
+  flex: 1 1 calc(45% - 20px);
   background: linear-gradient(135deg, #1f1f3a, #2d0f3a);
   border-radius: 12px;
   padding: 30px 25px;
   text-align: left;
+  min-width: 300px;
+  max-width: 450px;
   box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -114,25 +168,27 @@
   box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
 }
 
-.motivo-card h3 {
-  color: #fff;
-  font-size: 1.3rem;
-  margin-bottom: 10px;
+.motivo-titulo {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 8px;
 }
 
-.motivo-card p {
-  color: #ccc;
-  font-size: 1rem;
-  line-height: 1.4;
+.motivo-icone {
+  font-size: 1.6rem;
 }
 
-/* === FAQ === */
+/* FAQ */
 .faq {
-  padding: 40px 20px;
+  padding: 20px 20px 40px;
+  margin-top: -20px;
 }
 
 .faq h2 {
   margin-bottom: 20px;
+  text-align: center;
+  font-size: 1.8rem;
 }
 
 .faq-item {
@@ -160,7 +216,7 @@
   color: #ccc;
 }
 
-/* === RODAPÉ === */
+/* Rodapé */
 footer,
 .rodape-container {
   background-color: #000;
@@ -168,4 +224,25 @@ footer,
   text-align: center;
   padding: 20px;
   margin-top: auto;
+}
+
+/* Responsivo */
+@media (max-width: 700px) {
+  .logo-cineflix {
+    width: 120px;
+  }
+
+  .logo-topo {
+    font-size: 2.5rem;
+    top: 12px;
+  }
+
+  .hero-section {
+    padding: 100px 20px 60px;
+    background-position: center top;
+  }
+
+  .em-alta {
+    margin-top: 20px;
+  }
 }

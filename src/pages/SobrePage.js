@@ -16,7 +16,7 @@ const SobrePage = () => {
           <h1>Sobre o projeto REACTFLIX</h1>
 
           <p>
-            O Reactflix é um projeto inspirado na interface da Netflix
+            O Reactflix é um projeto inspirado na interface da Netflix com um foco educativo.
 
           </p>
 

@@ -1,11 +1,41 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./IndexPageProfessor.css";
 import Rodape from "../Components/Rodape";
-
+import BannerDeFundo from "../Imagens/BannerDeFundo.jpg"; // ✅ Caminho correto
+import filmesServiceApi from "../Services/FilmesServiceApi";
+import Carrossel from "../Components/Carrossel";
+import CarrosselNum from "../Components/CarrosselNum";
 
 export default function IndexPageProfessor() {
   const [openFAQ, setOpenFAQ] = useState({});
+
+  const [popularMovies, setPopularMovies] = useState([]);
+  const [popularSeries, setPopularSeries] = useState([]);
+  const [topRatedMovies, setTopRatedMovies] = useState([]);
+
+  useEffect(() => {
+    const carregarTodosOsDados = async () => {
+      console.log("Carregando dados para a página inicial...");
+      try {
+        const [movies, series, topRated] = await Promise.all([
+          filmesServiceApi.getPopularMovies(),
+          filmesServiceApi.getPopularSeries(),
+          filmesServiceApi.getTopRatedMovies(),
+        ]);
+
+        setPopularMovies(movies);
+        setPopularSeries(series);
+        setTopRatedMovies(topRated);
+      } catch (error) {
+        console.error("Erro ao carregar dados:", error);
+      }
+    };
+
+    carregarTodosOsDados();
+
+
+  }, []);
 
   const toggleFAQ = (index) => {
     setOpenFAQ((prev) => ({
@@ -16,71 +46,75 @@ export default function IndexPageProfessor() {
 
   return (
     <div className="page-container">
-      {/* Botão de entrar */}
-      <Link to="/LoginPage" className="botao-entrar">
+
+      
+
+      <div className="logo-topo">
+        <img src="/CineLogo.png" alt="Cineclube IFlix" className="logo-cineflix" />
+      </div>
+      <Link to="/login" className="botao-entrar">
         Entrar
       </Link>
 
-      {/* Seção principal (Hero) */}
-      <section className="hero-section">
-        <h1>Cineclube IFlix</h1>
+      <section
+        className="hero-section"
+        style={{
+          backgroundImage: `url(${BannerDeFundo})`,
+        }}
+      >
+        <div className="fade-top"></div>
+        <div className="fade-bottom"></div>
       </section>
 
-      {/* Seção "Em alta" */}
       <section className="em-alta">
-        <h2>Em alta</h2>
-        <div className="filmes">
-          {[...Array(10)].map((_, i) => (
-            <div className="filme-card" key={i}>
-              Filme {i + 1}
-            </div>
-          ))}
-        </div>
+        {popularMovies.length > 0 && (
+          <Carrossel 
+            descricao="Filmes Populares" 
+            listadeFilmes={popularMovies} 
+          />
+        )}
+
       </section>
 
-      {/* === Seção "Motivos" (Atualizada) === */}
       <section className="motivos">
         <h2>Por que escolher o Cineclube IFlix?</h2>
         <div className="motivos-grid">
-          <div className="motivo-card">
-            <div className="motivo-icone">🎬</div>
-            <h3>Acesse em qualquer lugar</h3>
-            <p>
-              Assista em celulares, TVs, tablets e computadores com total
-              liberdade e qualidade.
-            </p>
-          </div>
-          <div className="motivo-card">
-            <div className="motivo-icone">📅</div>
-            <h3>Atualizações semanais</h3>
-            <p>
-              Receba novos filmes e séries toda semana, sempre com novidades e
-              lançamentos.
-            </p>
-          </div>
-          <div className="motivo-card">
-            <div className="motivo-icone">🚫</div>
-            <h3>Sem anúncios</h3>
-            <p>
-              Desfrute da sua maratona sem interrupções nem propagandas
-              irritantes.
-            </p>
-          </div>
-          <div className="motivo-card">
-            <div className="motivo-icone">⭐</div>
-            <h3>Experiência premium</h3>
-            <p>
-              Imagem e som excepcionais para a melhor experiência de
-              entretenimento possível.
-            </p>
-          </div>
+          {[
+            {
+              icon: "🎬",
+              title: "Acesse em qualquer lugar",
+              text: "Assista em celulares, TVs, tablets e computadores com total liberdade e qualidade.",
+            },
+            {
+              icon: "📅",
+              title: "Atualizações semanais",
+              text: "Receba novos filmes e séries toda semana, sempre com novidades e lançamentos.",
+            },
+            {
+              icon: "🚫",
+              title: "Sem anúncios",
+              text: "Desfrute da sua maratona sem interrupções nem propagandas irritantes.",
+            },
+            {
+              icon: "⭐",
+              title: "Experiência premium",
+              text: "Imagem e som excepcionais para a melhor experiência de entretenimento possível.",
+            },
+          ].map((motivo, i) => (
+            <div className="motivo-card" key={i}>
+              <div className="motivo-titulo">
+                <span className="motivo-icone">{motivo.icon}</span>
+                <h3>{motivo.title}</h3>
+              </div>
+              <p>{motivo.text}</p>
+            </div>
+          ))}
         </div>
       </section>
 
       {/* FAQ */}
       <section className="faq">
         <h2>Perguntas frequentes</h2>
-
         {[
           {
             q: "O que é Cineclube IFlix?",

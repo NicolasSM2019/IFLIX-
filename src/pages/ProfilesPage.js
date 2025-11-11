@@ -4,86 +4,77 @@ import SelecaoPerfil from "../Components/SelecaoPerfil";
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import Rodape from "../Components/Rodape";
+import CriarPerfil from "./CriarPerfilPage";
+import usuarioRepository from "../Repositories/UsuarioRepository";
 
-function ProfilePage () {
+function ProfilesPage() {
   const { currentUser } = useAuth();
-  
-  const [perfis, setPerfis] = useState([]); 
 
+  const [alertMessage, setAlertMessage] = useState(null);
   const navigate = useNavigate();
   const location = useLocation();
-  const [alertMessage, setAlertMessage] = useState(null);
+
+  const [profiles, setProfiles]= useState([]);
+
+  const notifyNewPefil = async (novoPerfil) => {
+    
+    setProfiles([...profiles, novoPerfil]);
+
+  }
+
+  const handleDeletePerfil = async (perfil) => {
+    await usuarioRepository.removePerfil(perfil.id);
+    setProfiles(prev => prev.filter(p => p.id !== perfil.id));
+  }
 
   useEffect(() => {
-        if (location.state?.message) {
-            setAlertMessage({
-                message: location.state.message,
-                type: location.state.type 
-            });
-            navigate(location.pathname, { replace: true, state: {} });
-        }
+    if (location.state?.message) {
+      setAlertMessage({
+        message: location.state.message,
+        type: location.state.type,
+      });
+      navigate(location.pathname, { replace: true, state: {} });
+    }
   }, [location.state, location.pathname, navigate]);
 
-useEffect(() => {
-    if (currentUser) {
+  useEffect(() => {
 
-      const nomePrincipal = currentUser.displayName || currentUser.email;
-      const perfilPrincipal = {
-        id: currentUser.uid, 
-        nome: nomePrincipal,
-        email: currentUser.email,
-        imagemUrl: currentUser.photoURL || null 
-      };
+    const loadProfiles = async () => {
+      if (currentUser) {
+        
+        let resultPerfis = await usuarioRepository.getPerfisByUser(currentUser);
+        
+        if(resultPerfis.length  == 0) {
+          await usuarioRepository.addPerfil(currentUser, currentUser.displayName);
 
-      const perfilKids = {
-        id: "perfil-kids",
-        nome: "Kids",
-        imagemUrl: null 
-      };
+          await usuarioRepository.addPerfil(currentUser, currentUser.displayName + ' do Gera');
 
-      const perfilVisitante = {
-        id: "perfil-visitante",
-        nome: "Visitante",
-        imagemUrl: null
-      };
-            const perfilVisitante2 = {
-        id: "perfil-visitante2",
-        nome: "Visitante 2",
-        imagemUrl: null 
-      };
+          resultPerfis = await usuarioRepository.getPerfisByUser(currentUser);
 
-      
-      const listaDePerfisCompleta = [
-          perfilPrincipal, 
-          perfilKids, 
-          perfilVisitante,
-          perfilVisitante2
-      ];
-      
-      setPerfis(listaDePerfisCompleta); 
-      
-      console.log("Perfis fakes criados:", listaDePerfisCompleta);
-
-    } else {
-    
-      setPerfis([]);
+        }
+        console.log(resultPerfis);
+        setProfiles(resultPerfis);
+  
+      }
     }
+
+    loadProfiles();
+    
   }, [currentUser]);
 
-  return(
-   <div className="profiles-container">
-
+  return (
+    <div className="profiles-container">
       {alertMessage && (
-          <div className={`alert-message ${alertMessage.type}`}>
-              <p>{alertMessage.message}</p>
-          </div>
+        <div className={`alert-message ${alertMessage.type}`}>
+          <p>{alertMessage.message}</p>
+        </div>
       )}
-      
-      <SelecaoPerfil listaDePerfis={perfis} /> 
 
-       <Rodape />
+      <SelecaoPerfil listaDePerfis={profiles} onDeletePerfil={handleDeletePerfil} />
+      <CriarPerfil notifyParent={notifyNewPefil}/>
+      <Rodape />
     </div>
-  )
-};
+  );
+}
 
-export default ProfilePage;
+export default ProfilesPage;

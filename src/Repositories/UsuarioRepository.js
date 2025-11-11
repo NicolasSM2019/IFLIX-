@@ -22,13 +22,14 @@ class UsuarioRepository {
     }
   }
 
-  async addPerfil(user, perfilNome) {
+  async addPerfil(user, perfilNome, imagePath = null) {
     try {
       const novoPerfilData = {
         userId: user.uid,
         perfil: perfilNome,
         nome: perfilNome,
-        dataRegistro: new Date()
+        dataRegistro: new Date(),
+        imagePath: imagePath
       };
       
       const docRef = await addDoc(collection(db, this.collectionPerfilName), novoPerfilData);

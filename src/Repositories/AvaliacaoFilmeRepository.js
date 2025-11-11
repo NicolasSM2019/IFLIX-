@@ -6,7 +6,7 @@ class AvaliacaoFilmeRepository {
     this.collectionName = "avaliacao_filme";
   }
 
-  async addAvaliacao(filme, perfil, user, texto, avaliacaoNota) {
+async addAvaliacao(filme, perfil, user, texto, avaliacaoNota) {
     try {
       const avaliacaoFilme = {
         filmeId: filme.id,
@@ -15,21 +15,20 @@ class AvaliacaoFilmeRepository {
         avaliacaoNota: avaliacaoNota,
         conteudo: texto,
         dataAvaliacao: new Date(),
-        filme: filme,
-        // user: {
-        //   uid: user.uid,
-        //   name: user.name,
-        // },
+        
+        perfilNome: perfil.nome  || "Anônimo",
+        perfilImagemUrl: perfil.imagemUrl || null
       }
 
-      const docRef = await addDoc(collection(db, this.collectionName), {
-        ...avaliacaoFilme
-      });
+      const docRef = await addDoc(collection(db, this.collectionName), avaliacaoFilme);
 
-      console.log(`Avaliação ${docRef.id} adicionada ao filme ${avaliacaoFilme.filmeId} pelo usuário ${user.uid}`);
+      console.log(`Avaliação ${docRef.id} adicionada ao filme ${avaliacaoFilme.filmeId}`);
+      
+      return { id: docRef.id, ...avaliacaoFilme };
 
     } catch (error) {
       console.error("Erro ao adicionar avaliação.", error);
+      return null;
     }
   }
 

@@ -8,8 +8,7 @@ import {
   IoHeart
 } from 'react-icons/io5'; 
 import { IoChatboxEllipsesSharp } from "react-icons/io5";
-
-
+import { FaRegCommentDots } from "react-icons/fa"; // Ícone de Comentar
 
 function FilmeHeader({ 
     filme,
@@ -22,8 +21,10 @@ function FilmeHeader({
     onCurtir,
     onRemoveCurtida,
     totalComentarios,
-  }
-  ) {
+    
+    // A prop que o FilmePage.js está enviando
+    onComentarClick 
+  }) {
 
     if (!filme) {
       return null; 
@@ -39,7 +40,12 @@ function FilmeHeader({
               <div className='lancamento'>{filme.ano_lancamento}</div>
               <div className='temporadas'>{filme.temporadas}</div>
                   <span className='hd-texto'>HD</span>
-                  <Link className='icone-comentarios' to={`/${filme.tipo}/${filme.id}/comentarios`}> <span className='total-comentarios-header'> {totalComentarios}</span>  <IoChatboxEllipsesSharp  /></Link> 
+                  
+
+                  <span className='icone-comentarios' onClick={onComentarClick}> 
+                    <span className='total-comentarios-header'> {totalComentarios}</span>  
+                    <IoChatboxEllipsesSharp   />
+                  </span> 
 
             </div>
           
@@ -79,13 +85,16 @@ function FilmeHeader({
                 )}
             </div>
           <div className='card-menu' >
-              <Link className='estilo-lista comentario' >
-                  COMENTAR
-              </Link>
+          
+       <span className='estilo-lista comentario' onClick={onComentarClick}>
+                <FaRegCommentDots className='Icone'/> COMENTAR
+              </span>
+              
+              <Link to={`/${filme.tipo}/${filme.id}/comentarios`} className='estilo-lista'> comentarios </Link>
           </div>
         </div>
       </div>
     );
-  };
+}
 
 export default FilmeHeader;
