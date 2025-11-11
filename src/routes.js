@@ -17,8 +17,7 @@ import SobrePage from "./pages/SobrePage";
 function MainRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<LoginPage />} />
-      <Route path="/index" element={<IndexPageProfessor />} />
+      <Route path="/" element={<IndexPageProfessor />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/registro" element={<RegistroPage />} />
 
