@@ -1,9 +1,9 @@
 import React, { useState } from "react";
-import "./CriarPerfilPage.css"; // vamos criar esse arquivo abaixo
+import "./CriarPerfilPage.css";
 import usuarioRepository from "../Repositories/UsuarioRepository";
 import { useAuth } from "../context/AuthContext";
 
-function CriarPerfilPage({notifyParent = () => {}}) {
+function CriarPerfilPage({ notifyParent = () => {} }) {
 
   const { currentUser } = useAuth();
 
@@ -25,7 +25,11 @@ function CriarPerfilPage({notifyParent = () => {}}) {
 
     notifyParent(result);
 
-    
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
     setNome("");
     setImagemUrl("");
   };
@@ -33,6 +37,7 @@ function CriarPerfilPage({notifyParent = () => {}}) {
   return (
     <form className="criar-perfil-form" onSubmit={handleSubmit}>
       <h3>Criar Novo Perfil</h3>
+
       <input
         type="text"
         placeholder="Nome do perfil"

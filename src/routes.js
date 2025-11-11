@@ -8,12 +8,12 @@ import LoginPage from "./pages/LoginPage";
 import TrendsPage from "./pages/TrendsPage";
 import RegistroPage from "./pages/RegistroPage";
 import PoliticaPage from "./pages/PoliticaPage";
-import NaoEncontrado from "./pages/NotFound";
 import ProtectedRoute from "./ProtectedRoute";
 import FilmeComentarioPage from "./pages/FilmeComentarioPage";
 import IndexPageProfessor from "./pages/IndexPageProfessor";
 import SobrePage from "./pages/SobrePage";
 import Contato from "./pages/ContatoPage"
+import NotFound from "./pages/NotFound";
 
 function MainRoutes() {
   return (
@@ -38,10 +38,9 @@ function MainRoutes() {
       </Route>
 
       <Route path="/privacidade" element={<PoliticaPage />} />
-      <Route path="/NaoEncontrado" element={<NaoEncontrado />} />
       <Route path="/sobre" element={<SobrePage />} />
       <Route path="/contato" element={<Contato />} />
-      <Route path="*" element={<div>404 - Conteúdo não encontrado</div>} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }

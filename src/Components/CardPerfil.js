@@ -8,11 +8,7 @@ const CardPerfil = ({ perfil, notifyDelete = () => {} }) => {
     }
 
     const handleDelete = async (perfilSelecionado) => {
-        console.log('delete');
-        console.log(perfilSelecionado);
-
         notifyDelete(perfilSelecionado);
-
     }
 
 
