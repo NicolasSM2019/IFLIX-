@@ -62,8 +62,8 @@ function CatalogoPage() {
                 <NavBar />
             </div>
 
-            <div >
-                <CarrosselGenero handleFiltroGenero={handleFiltroGenero} generoSelecionado={generoSelecionado}/>
+            <div className="car-gen" >
+                <CarrosselGenero handleFiltroGenero={handleFiltroGenero} tipo={tipo} generoSelecionado={generoSelecionado}/>
             </div>
 
             <div className='containers-catalogo2'>

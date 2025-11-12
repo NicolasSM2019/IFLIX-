@@ -16,7 +16,7 @@ async addAvaliacao(filme, perfil, user, texto, avaliacaoNota) {
         conteudo: texto,
         dataAvaliacao: new Date(),
         
-        perfilNome: perfil.nome,
+        perfilNome: perfil.nome  || "Anônimo",
         perfilImagemUrl: perfil.imagemUrl || null
       }
 

@@ -18,8 +18,7 @@ import NotFound from "./pages/NotFound";
 function MainRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<LoginPage />} />
-      <Route path="/index" element={<IndexPageProfessor />} />
+      <Route path="/" element={<IndexPageProfessor />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/registro" element={<RegistroPage />} />
 
