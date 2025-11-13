@@ -2,30 +2,26 @@ import "./ProfilesPage.css";
 import { useNavigate, useLocation } from "react-router-dom";
 import SelecaoPerfil from "../Components/SelecaoPerfil";
 import { useEffect, useState } from "react";
-import { useAuth } from "../context/AuthContext";
 import Rodape from "../Components/Rodape";
 import CriarPerfil from "./CriarPerfilPage";
 import usuarioRepository from "../Repositories/UsuarioRepository";
 
 function ProfilesPage() {
-  const { currentUser } = useAuth();
-
+  const [profiles, setProfiles] = useState([]);
   const [alertMessage, setAlertMessage] = useState(null);
+
+  const currentUser = { uid: "usuario-demo", displayName: "Usuário Demo" };
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [profiles, setProfiles]= useState([]);
+  const notifyNewPefil = (novoPerfil) => {
+    setProfiles((prev) => [...prev, novoPerfil]);
+  };
 
-  const notifyNewPefil = async (novoPerfil) => {
-    
-    setProfiles([...profiles, novoPerfil]);
-
-  }
-
-  const handleDeletePerfil = async (perfil) => {
-    await usuarioRepository.removePerfil(perfil.id);
-    setProfiles(prev => prev.filter(p => p.id !== perfil.id));
-  }
+  const handleDeletePerfil = (perfil) => {
+    usuarioRepository.removePerfil(perfil.id);
+    setProfiles((prev) => prev.filter((p) => p.id !== perfil.id));
+  };
 
   useEffect(() => {
     if (location.state?.message) {
@@ -38,29 +34,16 @@ function ProfilesPage() {
   }, [location.state, location.pathname, navigate]);
 
   useEffect(() => {
+    const resultPerfis = usuarioRepository.getPerfisByUser(currentUser.uid);
 
-    const loadProfiles = async () => {
-      if (currentUser) {
-        
-        let resultPerfis = await usuarioRepository.getPerfisByUser(currentUser);
-        
-        if(resultPerfis.length  == 0) {
-          await usuarioRepository.addPerfil(currentUser, currentUser.displayName);
-
-          await usuarioRepository.addPerfil(currentUser, currentUser.displayName + ' do Gera');
-
-          resultPerfis = await usuarioRepository.getPerfisByUser(currentUser);
-
-        }
-        console.log(resultPerfis);
-        setProfiles(resultPerfis);
-  
-      }
+    if (resultPerfis.length === 0) {
+      usuarioRepository.addPerfil(currentUser, currentUser.displayName);
+      usuarioRepository.addPerfil(currentUser, `${currentUser.displayName} do Gera`);
     }
 
-    loadProfiles();
-    
-  }, [currentUser]);
+    const perfisAtualizados = usuarioRepository.getPerfisByUser(currentUser.uid);
+    setProfiles(perfisAtualizados);
+  }, []);
 
   return (
     <div className="profiles-container">
@@ -71,7 +54,7 @@ function ProfilesPage() {
       )}
 
       <SelecaoPerfil listaDePerfis={profiles} onDeletePerfil={handleDeletePerfil} />
-      <CriarPerfil notifyParent={notifyNewPefil}/>
+      <CriarPerfil notifyParent={notifyNewPefil} />
       <Rodape />
     </div>
   );
