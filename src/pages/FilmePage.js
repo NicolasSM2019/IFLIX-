@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react"; 
 import "./FilmePage.css";
 import { useParams } from "react-router-dom";
 import FilmesServiceApi from "../Services/FilmesServiceApi";
@@ -16,6 +16,8 @@ import curtidasFilmeRepository from "../Repositories/CurtidasFilmeRepository";
 import avaliacaoFilmeRepository from "../Repositories/AvaliacaoFilmeRepository";
 import Rodape from "../Components/Rodape";
 import ModalComentarios from "../Components/ModalComentarios"; 
+import FilmeCarregando from "../Components/FilmeCarregando";   
+
 function FilmePage() {
 
     const { currentUser } = useAuth();
@@ -97,17 +99,15 @@ function FilmePage() {
                     FilmesServiceApi.getComentarios(id, tipo)
                 ]);
 
-            const filmeId = Number(id);
+                const filmeId = Number(id);
                 const comentariosFirebase = await avaliacaoFilmeRepository.getAvaliacoesByFilme(filmeId);
                 
                 const comentariosFirebaseFormatados = comentariosFirebase.map(fbComment => ({
-                    author: fbComment.perfilNome || "Usuário", 
-                    
-                    content: fbComment.conteudo, 
-                    
+                    author: fbComment.perfilNome || "Usuário",
+                    content: fbComment.conteudo,
                     id: fbComment.id,
                     author_details: {
-                      avatar_path: fbComment.perfilImagemUrl || null, 
+                      avatar_path: fbComment.perfilImagemUrl || null,
                       rating: fbComment.avaliacaoNota 
                     },
                     created_at: fbComment.dataAvaliacao?.toDate().toISOString() || new Date().toISOString()
@@ -164,6 +164,7 @@ function FilmePage() {
         alert('Trailer não encontrado');
        }
     };
+
     const closeTrailerModal = () => {
         setIsTrailerModalOpen(false);
     };
@@ -178,12 +179,14 @@ function FilmePage() {
         setPlaylistFilmeId(novoId);
       }
     };
-     const handleRemoveFilmePlaylist = async () => {
+
+    const handleRemoveFilmePlaylist = async () => {
        if (!playlistFilmeId) return; 
        await playlistRepository.removeFilmePlaylist(playlistFilmeId); 
        setInPlaylist(false);
        setPlaylistFilmeId(null);
      };
+
     const handleCurtirFilme = async () => {
       if (!currentUser) return alert("Você precisa estar logado.");
       if (curtiu) return; 
@@ -194,7 +197,8 @@ function FilmePage() {
       setCurtidaId(novoId);
       setTotalCurtidas(totalCurtidas + 1); 
     };
-     const handleRemoverCurtidaFilme = async () => {
+
+    const handleRemoverCurtidaFilme = async () => {
        if (!curtidaId) return; 
        await curtidasFilmeRepository.removeCurtida(curtidaId); 
        setCurtiu(false);
@@ -203,10 +207,12 @@ function FilmePage() {
      };
 
 
+    
     if (carregando) {
         return (
             <>
                 <NavBar />
+                <FilmeCarregando />  
             </>
         );
     }
@@ -225,7 +231,9 @@ function FilmePage() {
                     <Banner filme={filme} />
                 </div>
                 <div className="infos">
-                    <Header filme={filme} onAssistirClicado={openTrailerModal} 
+                    <Header
+                      filme={filme}
+                      onAssistirClicado={openTrailerModal} 
                       curtiu={curtiu}
                       inPlaylist={inPlaylist}
                       totalCurtidas={totalCurtidas}
@@ -237,11 +245,11 @@ function FilmePage() {
                       onComentarClick={openComentarioModal}
                     />
                 </div>
-            </div> 
-              <div className="container-comentarios">
-                <ComentariosContainer comentarios={comentarios} nota_avaliacao={filme.vote_average} />
             </div>
 
+            <div className="container-comentarios">
+                <ComentariosContainer comentarios={comentarios} nota_avaliacao={filme.vote_average} />
+            </div>
 
             {similares.length > 0 && (
                 <div className="container-similares">
@@ -260,6 +268,7 @@ function FilmePage() {
                 onClose={closeTrailerModal}  
                 trailerKey={trailerKey} 
             />
+
             <ModalComentarios 
                 isOpen={isComentarioModalOpen} 
                 onClose={closeComentarioModal} 
