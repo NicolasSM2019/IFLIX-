@@ -1,20 +1,24 @@
 import "./CriarPerfilPage.css";
 import { useState } from "react";
 import usuarioRepository from "../Repositories/UsuarioRepository";
+import { useAuth } from "../context/AuthContext";
 
 function CriarPerfilPage({ notifyParent = () => {} }) {
+
+  const { currentUser } = useAuth();
+
   const [nome, setNome] = useState("");
   const [imagemUrl, setImagemUrl] = useState("");
-  const currentUser = { uid: "usuario-demo", displayName: "Usuário Demo" };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+
     if (!nome.trim()) {
       alert("O nome do perfil é obrigatório!");
       return;
     }
 
-    const novoPerfil = usuarioRepository.addPerfil(currentUser, nome, imagemUrl);
+    const novoPerfil = await usuarioRepository.addPerfil(currentUser, nome, imagemUrl);
     notifyParent(novoPerfil);
 
     window.scrollTo({ top: 0, behavior: "smooth" });

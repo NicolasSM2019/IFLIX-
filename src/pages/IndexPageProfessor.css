@@ -104,15 +104,6 @@
   margin: 0 auto 15px auto;
 }
 
-.filmes {
-  display: flex;
-  flex-direction: row;
-  gap: 12px;
-  overflow-x: auto;
-  padding: 10px;
-  max-width: 80%;
-  margin: 0 auto;
-}
 
 .filme-card-index {
   width: 160px;
