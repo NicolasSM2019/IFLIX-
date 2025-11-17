@@ -40,7 +40,7 @@ function ProfilesPage() {
     const loadPerfis = async () => {
 
       if(currentUser) {
-        const resultPerfis = await usuarioRepository.getPerfisByUser(currentUser.uid);
+        const resultPerfis = await usuarioRepository.getPerfisByUser(currentUser);
 
         if (resultPerfis.length === 0) {
           await usuarioRepository.addPerfil(currentUser, currentUser.displayName);

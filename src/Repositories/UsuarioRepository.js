@@ -1,36 +1,89 @@
+import { db } from '../firebase'; 
+import { addDoc,setDoc, collection, deleteDoc, doc, getDocs, query, where } from 'firebase/firestore';
+
 class UsuarioRepository {
   constructor() {
-    this.localStorageKey = "perfis";
+    this.collectionName = "users";
+    this.collectionPerfilName = "perfis";
   }
 
-  
-  getPerfisByUser(userId) {
-    const all = JSON.parse(localStorage.getItem(this.localStorageKey)) || [];
-    return all.filter((perfil) => perfil.userId === userId);
+  async addUsuario(user, nome, email) {
+    try {
+      await setDoc(doc(db, this.collectionName, user.uid), {
+        uid: user.uid,
+        nomeCompleto: nome,
+        email: email,
+        dataRegistro: new Date()
+      });
+      return true;
+    } catch (error) {
+      console.error(`Erro ao criar usuário ${user.uid}`, error);
+      throw error;
+    }
   }
 
-  
-  addPerfil(user, nome, imagemUrl = "") {
-    const all = JSON.parse(localStorage.getItem(this.localStorageKey)) || [];
+  async addPerfil(user, perfilNome, imagePath = null) {
+    try {
+      const novoPerfilData = {
+        userId: user.uid,
+        perfil: perfilNome,
+        nome: perfilNome,
+        dataRegistro: new Date(),
+        imagePath: imagePath
+      };
+      
+      const docRef = await addDoc(collection(db, this.collectionPerfilName), novoPerfilData);
+      
+      const perfilCriado = {
+          id: docRef.id,
+          ...novoPerfilData
+      };
 
-    const novoPerfil = {
-      id: Date.now().toString(),
-      userId: user.uid,
-      nome,
-      imagemUrl,
-      dataRegistro: new Date().toISOString(),
-    };
-
-    all.push(novoPerfil);
-    localStorage.setItem(this.localStorageKey, JSON.stringify(all));
-    return novoPerfil;
+      console.log(`Novo perfil ${perfilCriado.id} criado para o usuário ${user.uid}`);
+      
+      return perfilCriado;
+    } catch (error) {
+      console.error(`Erro ao criar usuário ${user.uid}`, error);
+      throw error;
+    }
+    
   }
 
-  removePerfil(perfilId) {
-    const all = JSON.parse(localStorage.getItem(this.localStorageKey)) || [];
-    const atualizados = all.filter((p) => p.id !== perfilId);
-    localStorage.setItem(this.localStorageKey, JSON.stringify(atualizados));
-    return true;
+  async removePerfil(perfilId) {
+   try {
+      const docRef = doc(db, this.collectionPerfilName, perfilId);
+      await deleteDoc(docRef);
+
+      console.log(`Perfil (Documento: ${perfilId}) removido.`);
+
+      return true;
+    } catch (error) {
+      console.error(`Erro ao remover o perfil ${perfilId}`, error);
+      throw error;
+    }
+  }
+
+async getPerfisByUser(user) {
+    try {
+      const q = query(
+        collection(db, this.collectionPerfilName),
+        where("userId", "==", user.uid)
+      );
+
+      const snapshot = await getDocs(q);
+
+      const perfisList = snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data() 
+      }));
+
+      console.log(`Perfis encontrados para ${user.uid}:`, perfisList);
+      return perfisList;
+
+    } catch (error) {
+      console.error(`Erro ao recuperar perfils do usuário ${user.uid}`, error);
+      throw error;
+    }
   }
 }
 

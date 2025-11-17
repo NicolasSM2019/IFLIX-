@@ -40,13 +40,7 @@ function CardFilmeExtendido({ filme }) { // A prop 'key' é usada pelo React e n
                 <img src={filme.fotoThumbnail} className='foto' alt={filme.titulo} />
             </div>
 
-<<<<<<< HEAD
-            <div className='filme-subtitulo'>
-                <div className='subitem-header faixa'>{filme.faixa_etaria}</div>
-            </div>
-=======
            
->>>>>>> a0ee32b73f1bb9b231304520688736c4a857f149
 
             {filme.temporadas &&
                 <div className='item-opcional'>{filme.temporadas}</div>
