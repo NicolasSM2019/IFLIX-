@@ -2,7 +2,7 @@ import './CarrosselGenero.css'
 import FilmesServiceApi from '../Services/FilmesServiceApi'
 import { useEffect, useState } from 'react'
 
-function CarrosselGenero ({handleFiltroGenero, generoSelecionado}, tipo){
+function CarrosselGenero ({handleFiltroGenero, generoSelecionado, tipo}){
 
     const [generos, setGeneros] = useState([]);
     const type = tipo == 'series' ? 'tv' : 'movie';
@@ -20,7 +20,6 @@ function CarrosselGenero ({handleFiltroGenero, generoSelecionado}, tipo){
             try {
                 const result = await FilmesServiceApi.getGeneros(type);
                 setGeneros(result);
-                
             } catch (error) {
                 console.error("Erro ao buscar gêneros:", error);
             }

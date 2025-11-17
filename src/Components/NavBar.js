@@ -5,7 +5,6 @@ import { signOut } from "firebase/auth"; // Importe a função signOut
 import { auth } from '../firebase'; // Importe a instância de auth
 import { useAuth } from '../context/AuthContext';
 
-import logo from "../Imagens/netflix.png"
 import { useEffect } from "react";
 
 function NavBar() {
@@ -37,7 +36,7 @@ function NavBar() {
 
           <div className="nav-bar-link">
               <Link to="/profiles"  className="link">
-                  <img src={logo} className="imagem" alt="logo"></img>
+                  <img src={"/CineLogo.png"} className="imagem" alt="logo"></img>
               </Link>                
 
               <Link to="/home"  className="link"  >

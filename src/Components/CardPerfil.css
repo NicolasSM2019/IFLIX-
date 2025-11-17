@@ -1,35 +1,106 @@
-
-.fotoPerfil{
-display: flex;
-align-items: center;
-justify-content: center;
-margin-bottom: 40px;
-text-decoration: none;
-
-
+.perfil-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  margin: 20px;
+  transition: transform 0.3s ease;
 }
-.NomePerfil{
+
+.perfil-wrapper:hover {
+  transform: scale(1.05);
+}
+
+.Perfil {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+
+.fotoPerfil {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 40px;
-  text-decoration: none;
+  background-color: #222;
+  color: white;
+  font-size: 48px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.avatar-inicial-container {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;         
+  background-color: transparent; 
+  border: 2px solid #ffffff;    
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px auto;
+  overflow: hidden;              
+}
+
+.avatar-inicial-letra {
+  font-size: 42px;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+  line-height: 1;
+
+  -webkit-text-stroke: 0 transparent;
+  text-shadow: none;
+  background: none;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+
+
+
+.perfil-wrapper:hover .avatar-inicial-container {
+  background-color: #555;
+}
+
+.NomePerfil {
+  margin-top: 12px;
   color: aliceblue;
-  width: 150px; 
+  text-align: center;
+  font-size: 16px;
+  font-weight: 500;
+  width: 140px;
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;  
-  text-align: center;
+  text-overflow: ellipsis;
+  transition: color 0.3s ease;
 }
-.Perfil{
- text-decoration: none;
-  justify-items: center;
-  padding-top: 15px;
-  transition: transform 0.3s ease;
-}
-.FotoPerfil:hover{
-  color: rgb(169, 169, 169);
-  transform: scale(1.1);
-  -webkit-font-smoothing: subpixel-antialiased;
 
+.Perfil:hover .NomePerfil {
+  color: rgb(169, 169, 169);
+}
+
+.btnRemover {
+  display: none;
+  position: absolute;
+  bottom: -10px;
+  background-color: rgba(255, 0, 0, 0.8);
+  color: #fff;
+  border-radius: 12px;
+  padding: 4px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.perfil-wrapper:hover .btnRemover {
+  display: block;
+  opacity: 1;
 }

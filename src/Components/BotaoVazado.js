@@ -1,16 +1,24 @@
-import "./BotaoVazado.css"
+import "./BotaoVazado.css";
 import { Link } from "react-router-dom";
 
-function BotaoVazado () {
+function BotaoVazado() {
 
-    return(
+  const handleClick = () => {
+    window.scrollTo({
+      top: document.body.scrollHeight,
+      behavior: "smooth"
+    });
+  };
 
-        <Link className="botao-vazado">
-            GERENCIAR PERFIL
-        </Link>
-  
-    );
-
+  return (
+    <Link 
+      to="/profiles"          
+      className="botao-vazado"
+      onClick={handleClick} 
+    >
+      GERENCIAR PERFIL
+    </Link>
+  );
 }
 
 export default BotaoVazado;

@@ -14,7 +14,7 @@ function Rodape() {
                 <Link to="/contato"  className="linkRodape">Contato |</Link>
                 <Link to="/privacidade"  className="linkRodape">Política de Privacidade</Link>
             </p>
-            <p className='versao'>versão 0.7.2</p>   
+            <p className='versao'>versão 0.8.1</p>   
 
              <p className='redesSociais'>
                 <Link to="/Instagram" className="linkRedesS"><FaInstagram /></Link>
