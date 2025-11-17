@@ -30,7 +30,6 @@ function MainRoutes() {
         <Route path="/filme" element={<FilmePage />} />
         <Route path="/filme/:tipo/:id" element={<FilmePage />} />
         <Route path="/trends" element={<TrendsPage />} />
-        <Route path="/privacidade" element={<PoliticaPage />} />
         <Route path="/catalogo" element={<CatalogoPage />} />
         <Route path="/catalogo/:tipo" element={<CatalogoPage />} />
         <Route path="/:tipo/:id/comentarios" element={<FilmeComentarioPage />} />
