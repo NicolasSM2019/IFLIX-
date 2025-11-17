@@ -22,7 +22,8 @@ function ContatoPage() {
       email: email,
       message: message,
     };
-
+    //https://www.emailjs.com/
+    //cineclubiflix12@outlook.com
     emailjs
       .send("service_d2b6v4d", "template_eaxmram", templateParams, "6xkWJ2VQ5SYRYKT49")
       .then(

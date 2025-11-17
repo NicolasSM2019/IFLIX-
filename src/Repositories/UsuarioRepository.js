@@ -41,8 +41,7 @@ class UsuarioRepository {
         nome: perfilNome,
         dataRegistro: new Date(),
         imagePath: imagePath
-      }
-      
+      };
       
       const docRef = await addDoc(collection(db, this.collectionPerfilName), novoPerfilData);
       
@@ -75,7 +74,7 @@ class UsuarioRepository {
     }
   }
 
-  async getPerfisByUser(user) {
+async getPerfisByUser(user) {
     try {
       const q = query(
         collection(db, this.collectionPerfilName),
@@ -97,30 +96,7 @@ class UsuarioRepository {
       throw error;
     }
   }
-
-  async getPerfilPrincipal(userId) {
-    try {
-      const q = query(
-        collection(db, this.collectionPerfilName),
-        where("userId", "==", userId)
-      );
-      const snapshot = await getDocs(q);
-
-      if (snapshot.empty) {
-        console.log(`Nenhum perfil encontrado para o usuário ${userId}`);
-        return null;
-      }
-
-  
-      const doc = snapshot.docs[0];
-      return { id: doc.id, ...doc.data() };
-
-    } catch (error) {
-      console.error(`Erro ao buscar perfil principal para ${userId}`, error);
-      throw error;
-    }
-  }
-} 
+}
 
 const usuarioRepository = new UsuarioRepository();
 export default usuarioRepository;

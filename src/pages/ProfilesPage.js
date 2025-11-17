@@ -5,12 +5,14 @@ import { useEffect, useState } from "react";
 import Rodape from "../Components/Rodape";
 import CriarPerfil from "./CriarPerfilPage";
 import usuarioRepository from "../Repositories/UsuarioRepository";
+import { useAuth } from "../context/AuthContext";
 
 function ProfilesPage() {
   const [profiles, setProfiles] = useState([]);
   const [alertMessage, setAlertMessage] = useState(null);
 
-  const currentUser = { uid: "usuario-demo", displayName: "Usuário Demo" };
+  const { currentUser } = useAuth();
+
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -34,16 +36,24 @@ function ProfilesPage() {
   }, [location.state, location.pathname, navigate]);
 
   useEffect(() => {
-    const resultPerfis = usuarioRepository.getPerfisByUser(currentUser.uid);
 
-    if (resultPerfis.length === 0) {
-      usuarioRepository.addPerfil(currentUser, currentUser.displayName);
-      usuarioRepository.addPerfil(currentUser, `${currentUser.displayName} do Gera`);
+    const loadPerfis = async () => {
+
+      if(currentUser) {
+        const resultPerfis = await usuarioRepository.getPerfisByUser(currentUser);
+
+        if (resultPerfis.length === 0) {
+          await usuarioRepository.addPerfil(currentUser, currentUser.displayName);
+        }
+        
+        setProfiles(resultPerfis);
+      }
+      
     }
 
-    const perfisAtualizados = usuarioRepository.getPerfisByUser(currentUser.uid);
-    setProfiles(perfisAtualizados);
-  }, []);
+    loadPerfis();
+   
+  }, [currentUser]);
 
   return (
     <div className="profiles-container">
