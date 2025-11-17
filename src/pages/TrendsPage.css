@@ -34,7 +34,7 @@
 .trends-carrosel-lista {
   display: flex;
   flex-direction: row;  
-  gap: 14px;
+  gap: 10px;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-behavior: smooth;
@@ -57,7 +57,7 @@
   flex-direction: column;
   gap: 10px;
   color: white;
-  background: #2c2c2c; 
+  background: #1d1d1d40; 
   transition: transform 0.2s ease;
 } 
 .trends-carrosel-card:hover {

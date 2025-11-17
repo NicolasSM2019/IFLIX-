@@ -26,9 +26,8 @@
 
 .NomeFilme {
   font-size: 60px;
-  font-weight: 900;
-  margin-bottom: 20px;
-  text-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+  font-weight: 600;
+  margin-top: 26px;
 }
 
 /* Informações (ano, HD, duração, gênero) */
@@ -109,7 +108,8 @@
   border-radius: 6px;
   font-weight: bold;
   font-size: 15px;
-  color: #fff;
+  background-color: white;
+  color: #000000;
   border: 1px solid rgba(255, 255, 255, 0.4);
   box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
 }
@@ -178,7 +178,8 @@
   color: white;
   font-size: 25px;
   text-decoration: none;
-  margin-bottom: 5px;
+  margin-bottom: px;
+  padding: 6px;
   
 }
 .total-comentarios-header{
@@ -186,4 +187,10 @@
   font-size: 25px;
   text-decoration: none;
   margin-bottom: -4px;
+}
+
+.comentario {
+  background-color: white;
+  color: black;
+  border: 1px solid #ccc;
 }
