@@ -34,3 +34,30 @@
   padding-left: 50px;
   gap: 20px;
 }
+/* Em src/pages/FilmePage.css */
+
+.stram-provovedor-container {
+  width: 100%;
+  padding: 20px;
+  color: white;
+}
+
+.stram-provedor-container h3 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+}
+
+.provedor-lista {
+  display: flex;
+  flex-direction: row; /* Coloca os ícones lado a lado */
+  align-items: center;
+  gap: 15px; /* Espaço entre os ícones */
+  flex-wrap: wrap; /* Permite quebrar a linha se tiver muitos */
+}
+
+.provedor-item img {
+  width: 60px; /* Tamanho do ícone */
+  height: 60px;
+  border-radius: 10px;
+  object-fit: cover;
+}

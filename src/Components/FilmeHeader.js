@@ -86,11 +86,10 @@ function FilmeHeader({
             </div>
           <div className='card-menu' >
           
-       <span className='estilo-lista comentario' onClick={onComentarClick}>
+       <span className='estilo-lista comentario1' onClick={onComentarClick}>
                 <FaRegCommentDots className='Icone'/> COMENTAR
               </span>
-              
-              <Link to={`/${filme.tipo}/${filme.id}/comentarios`} className='estilo-lista'> comentarios </Link>
+                  <Link to={`/${filme.tipo}/${filme.id}/comentarios`} className='estilo-lista'> comentarios </Link>
           </div>
         </div>
       </div>

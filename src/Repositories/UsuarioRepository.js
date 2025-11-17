@@ -1,10 +1,21 @@
 import { db } from '../firebase'; 
-import { addDoc,setDoc, collection, deleteDoc, doc, getDocs, query, where } from 'firebase/firestore';
+import { addDoc, setDoc, collection, deleteDoc, doc, getDocs, query, where, getDoc } from 'firebase/firestore';
 
 class UsuarioRepository {
   constructor() {
     this.collectionName = "users";
     this.collectionPerfilName = "perfis";
+  }
+
+  async findUsuario(usuarioId) {
+    try {
+      const docRef = doc(db, this.collectionName, usuarioId);
+      const docSnap = await getDoc(docRef);
+      return docSnap.exists() ? docSnap.data() : null; 
+    } catch (error) {
+      console.error(`Erro ao buscar usuário ${usuarioId}`, error);
+      throw error;
+    }
   }
 
   async addUsuario(user, nome, email) {
@@ -30,7 +41,8 @@ class UsuarioRepository {
         nome: perfilNome,
         dataRegistro: new Date(),
         imagePath: imagePath
-      };
+      }
+      
       
       const docRef = await addDoc(collection(db, this.collectionPerfilName), novoPerfilData);
       
@@ -63,7 +75,7 @@ class UsuarioRepository {
     }
   }
 
-async getPerfisByUser(user) {
+  async getPerfisByUser(user) {
     try {
       const q = query(
         collection(db, this.collectionPerfilName),
@@ -85,7 +97,30 @@ async getPerfisByUser(user) {
       throw error;
     }
   }
-}
+
+  async getPerfilPrincipal(userId) {
+    try {
+      const q = query(
+        collection(db, this.collectionPerfilName),
+        where("userId", "==", userId)
+      );
+      const snapshot = await getDocs(q);
+
+      if (snapshot.empty) {
+        console.log(`Nenhum perfil encontrado para o usuário ${userId}`);
+        return null;
+      }
+
+  
+      const doc = snapshot.docs[0];
+      return { id: doc.id, ...doc.data() };
+
+    } catch (error) {
+      console.error(`Erro ao buscar perfil principal para ${userId}`, error);
+      throw error;
+    }
+  }
+} 
 
 const usuarioRepository = new UsuarioRepository();
 export default usuarioRepository;

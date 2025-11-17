@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom'; 
 import './ComentarioCompleto.css';
 import { FaStar } from "react-icons/fa";
 
@@ -7,6 +7,7 @@ import FilmesServiceApi from '../Services/FilmesServiceApi';
 import avaliacaoFilmeRepository from '../Repositories/AvaliacaoFilmeRepository'; 
 
 import NavBar from './NavBar';
+import { useAuth } from '../context/AuthContext'; 
 
 function ComentariosCompleto() { 
 
@@ -14,6 +15,7 @@ function ComentariosCompleto() {
     const [comentarios, setComentarios] = useState([]);
     const [filme, setFilme] = useState(null); 
     const [isLoading, setIsLoading] = useState(true); 
+    const { currentUser } = useAuth(); 
 
     useEffect(() => {
         const buscarDados = async () => {
@@ -33,7 +35,8 @@ function ComentariosCompleto() {
                         id: fbComment.id,
                         avatarPath: fbComment.perfilImagemUrl || `https://ui-avatars.com/api/?name=${(fbComment.perfilNome || "U").replace(/\s/g, "+")}`,
                         nota: fbComment.avaliacaoNota,
-                        data: fbComment.dataAvaliacao?.toDate().toISOString() || new Date().toISOString()
+                        data: fbComment.dataAvaliacao?.toDate().toISOString() || new Date().toISOString(),
+                        userId: fbComment.userId
                     }));
 
                     const comentariosTMDb = dataComentariosTMDb?.results || [];
@@ -49,12 +52,12 @@ function ComentariosCompleto() {
                             id: review.id,
                             avatarPath: avatarPath,
                             nota: review.author_details?.rating,
-                            data: review.created_at
+                            data: review.created_at,
+                            userId: null 
                         };
                     });
                     
                     const comentariosJuntos = [...comentariosFirebaseFormatados, ...comentariosTMDbFormatados];
-
                     comentariosJuntos.sort((a, b) => new Date(b.data) - new Date(a.data));
                     
                     setComentarios(comentariosJuntos); 
@@ -74,7 +77,7 @@ function ComentariosCompleto() {
         };
         
         buscarDados();
-    }, [id, tipo]); 
+    }, [id, tipo, currentUser]); 
 
     if (isLoading) {
         return (
@@ -139,7 +142,7 @@ function ComentariosCompleto() {
       );
     }
 
-    return (
+return (
       <div className="filme-comentario-page"> 
         <NavBar />
         <div className='all-container-Pagecompleto'>
@@ -156,9 +159,19 @@ function ComentariosCompleto() {
                   const notaDadaPeloUsuario = comentario.nota;
                   const dataCriacao = new Date(comentario.data).toLocaleDateString('pt-BR');
                   const avatarPath = comentario.avatarPath;
+                  
+                  const userId = comentario.userId; 
 
-                  return (
-                    <div className='comentario-Pagecompleto' key={comentario.id}>
+                  const isMyOwnComment = currentUser && (userId === currentUser.uid);
+                  console.log("VERIFICANDO COMENTÁRIO:", {
+                      Autor: autor,
+                      UserID_do_Comentário: userId,
+                      UserID_Logado: currentUser ? currentUser.uid : "NINGUÉM LOGADO",
+                      É_O_Meu_Comentário: isMyOwnComment
+                  });
+
+                  const CommentCard = (
+                    <div className='comentario-Pagecompleto' style={{ cursor: isMyOwnComment ? 'pointer' : 'default' }}>
                       <div className="comentario-header-Pagecompleto">
                         <img src={avatarPath} className='foto-avatar-comentario-Pagecompleto' alt={`avatar de ${autor}`} />
                         <strong>{autor}</strong>
@@ -174,6 +187,21 @@ function ComentariosCompleto() {
                       </div>
                     </div>
                   );
+
+                  if (isMyOwnComment) {
+                    return (
+                      <Link to={`/usuario/${userId}`} key={comentario.id} className="comentario-link">
+                        {CommentCard}
+                      </Link>
+                    );
+                  } 
+                  else {
+                    return (
+                      <div key={comentario.id}>
+                        {CommentCard}
+                      </div>
+                    );
+                  }
                 })}
               </div>
           </div>

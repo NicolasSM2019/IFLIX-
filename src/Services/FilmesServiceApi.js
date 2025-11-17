@@ -69,16 +69,14 @@ const mapData = (stream, genres, tipo) => ({
   titulo: tipo === 'movie' ? stream.title : stream.name,
   fotoThumbnail: stream.poster_path ? `${IMAGE_BASE_URL}w500${stream.poster_path}` : null,
   ano_lancamento: tipo === 'movie' ? stream.release_date : stream.first_air_date,
-  tipo: tipo,
+  
+  tipo: tipo, // <<< ESTA É A LINHA QUE ESTÁ FALTANDO NO SEU CÓDIGO
+
   sinopse: stream.overview,
   genero: getGenreNamesByIds(stream.genre_ids, genres),
   elenco: '',
   curtidas: stream.vote_count,
-  nota_avaliacao: (() => {
-    const inteiro = Math.floor(stream.vote_average);
-    const decimal = stream.vote_average - inteiro;
-    return decimal >= 0.6 ? inteiro + 1 : inteiro;
-  })(),
+  nota_avaliacao: stream.vote_average,
 });
 
 
@@ -189,6 +187,15 @@ const FilmesServiceApi = {
     } catch (error) {
       console.error(`Erro ao buscar recomendação para (${tipo}) ${id}:`,error); 
       return [];
+    }
+  },
+  getStreamDeVideos: async(id,tipo) => {
+    try{
+      const data = await fetchTMDb(`/${tipo}/${id}/watch/providers`);
+      return data.results?.BR ;
+    } catch (error) {
+      console.error(`Erro ao buscar recomendação para (${tipo}) ${id}:`,error); 
+      return null;
     }
   },
 };

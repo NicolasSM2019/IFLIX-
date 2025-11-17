@@ -13,6 +13,7 @@ import ProtectedRoute from "./ProtectedRoute";
 import FilmeComentarioPage from "./pages/FilmeComentarioPage";
 import IndexPageProfessor from "./pages/IndexPageProfessor";
 import SobrePage from "./pages/SobrePage";
+import UsuarioPage from "./pages/UsuarioPage";
 
 function MainRoutes() {
   return (
@@ -34,6 +35,9 @@ function MainRoutes() {
         <Route path="/catalogo" element={<CatalogoPage />} />
         <Route path="/catalogo/:tipo" element={<CatalogoPage />} />
         <Route path="/:tipo/:id/comentarios" element={<FilmeComentarioPage />} />
+        
+         <Route path="/usuario/:id" element={<UsuarioPage />} />
+
       </Route>
 
       <Route path="/privacidade" element={<PoliticaPage />} />

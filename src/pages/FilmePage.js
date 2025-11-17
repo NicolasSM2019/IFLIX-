@@ -37,6 +37,10 @@ function FilmePage() {
     const [inPlaylist, setInPlaylist] = useState(false);
     const [playlistFilmeId, setPlaylistFilmeId] = useState(null); 
 
+    
+    const [provedor , setProvedor] = useState(null);
+
+
     const openComentarioModal = () => {setIsComentarioModalOpen(true)}
     const closeComentarioModal = () => {setIsComentarioModalOpen(false)}
 
@@ -89,12 +93,13 @@ function FilmePage() {
             setTrailerKey(null);
 
             try {
-                const [dadosDoFilme, videoData, similaresData, recomendacaoData, comentariosApiData] = await Promise.all([
+                const [dadosDoFilme, videoData, similaresData, recomendacaoData, comentariosApiData, provedorData] = await Promise.all([
                     FilmesServiceApi.getById(id, tipo),
                     FilmesServiceApi.getVideoTraile(id, tipo),
                     FilmesServiceApi.getSimilar(id, tipo),
                     FilmesServiceApi.getRecomedado(id, tipo),
-                    FilmesServiceApi.getComentarios(id, tipo)
+                    FilmesServiceApi.getComentarios(id, tipo),
+                    FilmesServiceApi.getStreamDeVideos(id, tipo)
                 ]);
 
             const filmeId = Number(id);
@@ -122,6 +127,7 @@ function FilmePage() {
                 setTrailerKey(oficialTrailer?.key || anyTrailer?.key || null);
                 setSimilares(similaresData);
                 setRecomendacao(recomendacaoData);
+                setProvedor(provedorData);
 
             } catch (error) {
                 console.error("Erro ao buscar dados do filme:", error);
@@ -214,6 +220,17 @@ function FilmePage() {
     if (!filme) {
         return <NotFound />;
     }
+    const providerHomepages = {
+        'Netflix': 'https://www.netflix.com',
+        'Amazon Prime Video': 'https://www.primevideo.com',
+        'Max': 'https://www.max.com',
+        'Disney Plus': 'https://www.disneyplus.com',
+        'Star Plus': 'https://www.starplus.com',
+        'Apple TV Plus': 'https://tv.apple.com',
+        'Paramount Plus': 'https://www.paramountplus.com',
+        // (Adicione mais se precisar)
+    };
+    
 
     return (
         <div className="Filme">
@@ -236,6 +253,35 @@ function FilmePage() {
                       totalComentarios={comentarios.length}
                       onComentarClick={openComentarioModal}
                     />
+
+                 {provedor && provedor.flatrate && (
+                        <div className="stram-provedor-container">
+                            <h3>Onde Assistir (Stream)</h3>
+                            <div className="provedor-lista">
+                                {provedor.flatrate.map((provider) => { 
+                                    const homePageLink = providerHomepages[provider.provider_name];
+                                    const targetLink = homePageLink || provedor.link; 
+                                    return (
+                                        <a 
+                                            href={targetLink} 
+                                            target="_blank" 
+                                            rel="noopener noreferrer"
+                                            key={provider.provider_id} 
+                                            className="provedor-item-link"
+                                            title={`Assistir em ${provider.provider_name}`}
+                                        >
+                                            <div className="provedor-item">
+                                                <img 
+                                                    src={`https://image.tmdb.org/t/p/w92${provider.logo_path}`} 
+                                                    alt={provider.provider_name}
+                                                />
+                                            </div>
+                                        </a>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    )}
                 </div>
             </div> 
               <div className="container-comentarios">
