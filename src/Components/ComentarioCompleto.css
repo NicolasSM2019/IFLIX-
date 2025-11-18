@@ -2,6 +2,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  text-decoration: none;
 }
 
 .all-container-Pagecompleto {
@@ -195,4 +196,25 @@
 
 .comentario-data-Pagecompleto {
   font-size: 12px;
+}
+/* Em src/Components/ComentarioCompleto.css */
+
+/* Adicione esta classe */
+.comentario-delete-btn {
+  /* Posicionamento */
+  margin-left: auto; /* Joga o botão para a direita */
+  
+  /* Estilo */
+  background: none;
+  border: none;
+  color: #888; /* Cinza sutil */
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.comentario-delete-btn:hover {
+  color: #E50914; /* Vermelho Netflix */
+  background-color: rgba(255, 255, 255, 0.1);
 }

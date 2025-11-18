@@ -1,11 +1,19 @@
 import './ComentariosContainer.css'
 import { FaStar, FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import { IoTrash } from "react-icons/io5"; 
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext'; 
 
-function ComentariosContainer({ comentarios = [], nota_avaliacao, showAvaliacao = true }) {
+function ComentariosContainer({ 
+  comentarios = [], 
+  nota_avaliacao, 
+  showAvaliacao = true, 
+  onDeleteComentario 
+}) {
 
   const scrollRef = useRef(null);
+  const { currentUser } = useAuth(); 
 
   const handleScroll = (scrollOffset) => {
     if(scrollRef.current) {
@@ -60,13 +68,38 @@ function ComentariosContainer({ comentarios = [], nota_avaliacao, showAvaliacao 
               const placeholderAvatar = `https://ui-avatars.com/api/?name=${autor.replace(/\s/g, "+")}&background=333&color=fff&size=45`;
               const avatarFinal = avatarPathReal || placeholderAvatar;
 
+              const userId = review.author_details?.userId;
+              const isMyOwnComment = currentUser && (userId === currentUser.uid);
+
               return (
                 <div className='comentario' key={review.id}> 
                   <div className="comentario-header">
-                    <Link to={`/usuario/${review.author_details?.username}`} className="link" >
-                      <img src={avatarFinal} className='foto-avatar-comentario' alt={`avatar de ${autor}`} />
-                      <strong>{autor}</strong>
-                    </Link>
+                    {!review.api &&
+                      <Link to={`/usuario/${userId}`} className="link" >
+                          <img src={avatarFinal} className='foto-avatar-comentario' alt={`avatar de ${autor}`} />
+                          <strong>{autor}</strong>
+                      </Link>
+                    }
+                    {review.api &&
+                      <>
+                        <img src={avatarFinal} className='foto-avatar-comentario' alt={`avatar de ${autor}`} />
+                        <strong>{autor}</strong>
+                      </>
+                    }
+                    
+                    {isMyOwnComment && (
+                      <button 
+                        className="comentario-delete-btn" 
+                        title="Apagar meu comentário"
+                        onClick={(e) => {
+                          e.stopPropagation(); 
+                          e.preventDefault();  
+                          onDeleteComentario(review.id); 
+                        }}
+                      >
+                        <IoTrash size={18} />
+                      </button>
+                    )}
                   </div>
                   <p className="comentario-texto" style={{ color: '#f0f0f0', textAlign: 'left' }}>
                     {conteudo}

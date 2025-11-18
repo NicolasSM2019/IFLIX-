@@ -107,6 +107,30 @@ class PlaylistRepository {
     }
   }
 
+
+
+  async getFilmesByUser(user) {
+    try {
+      const q = query(
+        collection(db, this.collectionName),
+        where("userId", "==", user.uid)
+      );
+
+      const snapshot = await getDocs(q);
+
+      const filmes = snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }));
+
+      return filmes;
+      
+    } catch (error) {
+      console.error("Erro ao buscar filmes por perfil:", error);
+      return [];
+    }
+  }
+
   async getPlaylistsByUser(user) {
   }
 }

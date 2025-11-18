@@ -9,7 +9,7 @@ import ComentariosContainer from '../Components/ComentariosContainer';
 import Carrossel from "../Components/Carrossel";
 import NotFound from "./NotFound";
 import NavBar from "../Components/NavBar";
-import "./FilmePage.css";
+// import "./FilmePage.css"; // (Removido, já foi importado acima)
 import playlistRepository from "../Repositories/PlaylistRepository"; 
 import { useAuth } from "../context/AuthContext";
 import curtidasFilmeRepository from "../Repositories/CurtidasFilmeRepository";
@@ -17,6 +17,7 @@ import avaliacaoFilmeRepository from "../Repositories/AvaliacaoFilmeRepository";
 import Rodape from "../Components/Rodape";
 import ModalComentarios from "../Components/ModalComentarios"; 
 import FilmeCarregando from "../Components/FilmeCarregando";   
+
 
 function FilmePage() {
 
@@ -70,6 +71,7 @@ function FilmePage() {
               author_details: {
                   avatar_path: perfilLogado.imagemUrl || null, 
                   rating: notaPadrao,
+                  userId: currentUser.uid
               },
               created_at: new Date().toISOString()
           };
@@ -80,6 +82,20 @@ function FilmePage() {
       } catch (error) {
           console.error("Erro ao salvar comentário:", error);
       }
+    };
+
+    const handleRemoveComentario = async (comentarioId) => {
+        if (window.confirm("Tem certeza que deseja apagar este comentário?")) {
+            try {
+                await avaliacaoFilmeRepository.removeAvaliacao(comentarioId);
+                setComentarios(prevComentarios => 
+                    prevComentarios.filter(c => c.id !== comentarioId)
+                );
+            } catch (error) {
+                console.error("Erro ao remover comentário:", error);
+                alert("Não foi possível apagar o comentário.");
+            }
+        }
     };
 
 
@@ -106,21 +122,24 @@ function FilmePage() {
 
                 const filmeId = Number(id);
                 const comentariosFirebase = await avaliacaoFilmeRepository.getAvaliacoesByFilme(filmeId);
-                
+           
                 const comentariosFirebaseFormatados = comentariosFirebase.map(fbComment => ({
                     author: fbComment.perfilNome || "Usuário",
                     content: fbComment.conteudo,
                     id: fbComment.id,
                     author_details: {
                       avatar_path: fbComment.perfilImagemUrl || null,
-                      rating: fbComment.avaliacaoNota 
+                      rating: fbComment.avaliacaoNota,
+                      userId: fbComment.userId
                     },
                     created_at: fbComment.dataAvaliacao?.toDate().toISOString() || new Date().toISOString()
                 }));
 
                 const comentariosApi = comentariosApiData.results || [];
-                setComentarios([...comentariosFirebaseFormatados, ...comentariosApi]);
-                
+                const comentariosJuntos = [...comentariosFirebaseFormatados, ...comentariosApi];
+                comentariosJuntos.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+                setComentarios(comentariosJuntos);
                 setFilme(dadosDoFilme);
                 const oficialTrailer = videoData.results.find(v => v.type === 'Trailer' && v.site === 'YouTube' && v.official);
                 const anyTrailer = videoData.results.find(v => v.type === 'Trailer' && v.site === 'YouTube');
@@ -234,7 +253,6 @@ function FilmePage() {
         'Star Plus': 'https://www.starplus.com',
         'Apple TV Plus': 'https://tv.apple.com',
         'Paramount Plus': 'https://www.paramountplus.com',
-        // (Adicione mais se precisar)
     };
     
 
@@ -294,7 +312,11 @@ function FilmePage() {
             </div>
 
             <div className="container-comentarios">
-                <ComentariosContainer comentarios={comentarios} nota_avaliacao={filme.vote_average} />
+                <ComentariosContainer 
+                    comentarios={comentarios} 
+                    nota_avaliacao={filme.vote_average}
+                    onDeleteComentario={handleRemoveComentario}
+                />
             </div>
 
             {similares.length > 0 && (

@@ -174,7 +174,10 @@ const FilmesServiceApi = {
   getComentarios: async(id,tipo) => {
     try{
       const data = await fetchTMDb(`/${tipo}/${id}/reviews`);
-      return data
+      data.results = data.results?.map((item) => ({api: true, ...item}));
+
+      console.log(data);
+      return data;
     } catch (error) {
       console.error(`Erro ao buscar recomendação para (${tipo}) ${id}:`,error); 
       return [];

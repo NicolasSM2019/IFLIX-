@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { use, useEffect, useState } from 'react';
 import './UsuarioPage.css';
 import NavBar from '../Components/NavBar.js';
 import Carrossel from '../Components/Carrossel.js';
@@ -12,11 +12,11 @@ export default function UsuarioPage() {
 
   const { id } = useParams();
   const [usuarioVisitado, setUsuarioVisitado] = useState(null); 
-  const [perfil, setPerfil] = useState(null);   
-  const [series, setSeries] = useState([]);
-  const [filmes, setFilmes] = useState([]);
+  const [filmesPerfis, setFilmesPerfis] = useState([]);
+  const [serieperfis, setSeriePerfis] = useState([]); 
+  const [curtidosPerfis, setCurtidosPerfis] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [filmesCurtidos, setFilmesCurtidos] = useState([]);
+  
 
   useEffect(() => {
     const carregarDadosDoUsuario = async () => {
@@ -33,26 +33,46 @@ export default function UsuarioPage() {
           setLoading(false);
           return; 
         }
+
+        console.log(resultUsuario);
         setUsuarioVisitado(resultUsuario);
         
-        const perfilPrincipal = await usuarioRepository.getPerfilPrincipal(resultUsuario.uid); 
-        if (!perfilPrincipal) {
-            console.log("Perfil principal não encontrado");
-            setLoading(false);
-            return;
-        }
-        setPerfil(perfilPrincipal);
+        const perfisDoUsuario = await usuarioRepository.getPerfisByUser(resultUsuario); 
 
-        const [filmesDoPerfilResult, curtidosData] = await Promise.all([
-            playlistRepository.getFilmesByPerfil(perfilPrincipal, resultUsuario),
-            curtidasFilmeRepository.getFilmesCurtidosByUserPerfil(resultUsuario, perfilPrincipal)
-        ]);
+        const carrosselPlaylist = await Promise.all(
+          perfisDoUsuario.map(async (perfil) => {
+            const filmesDoPerfil = await playlistRepository.getFilmesByPerfil(perfil, resultUsuario); 
+            return {
+              perfil: perfil.nome,
+              filmes: filmesDoPerfil.map(item => item.filme)
+            };
+          })
+        );
         
-        const todosOsItens = filmesDoPerfilResult.map(item => item.filme);
+        const filmesParaState = carrosselPlaylist.map(p => ({
+            perfil: p.perfil,
+            filmes: p.filmes.filter(f => f.tipo === 'movie')
+        }));
+        const seriesParaState = carrosselPlaylist.map(p => ({
+            perfil: p.perfil,
+            filmes: p.filmes.filter(f => f.tipo === 'tv')
+        }));
         
-        setSeries(todosOsItens.filter(item => item.media_type === 'tv' || item.tipo === 'tv'));
-        setFilmes(todosOsItens.filter(item => item.media_type === 'movie' || item.tipo === 'movie'));
-        setFilmesCurtidos(curtidosData.map(item => item.filme)); 
+        setFilmesPerfis(filmesParaState); 
+        setSeriePerfis(seriesParaState); 
+
+        const carrosselCurtidos = await Promise.all(
+          perfisDoUsuario.map(async (perfil) => {
+            const filmesDoPerfil = await curtidasFilmeRepository.getFilmesCurtidosByUserPerfil(resultUsuario, perfil);
+            return {
+              perfil: perfil.nome,
+              filmes: filmesDoPerfil.map(item => item.filme) 
+            };
+          })
+        );
+
+        console.log(carrosselCurtidos);
+        setCurtidosPerfis(carrosselCurtidos);
 
       } catch (error) {
         console.error("Erro ao carregar dados do perfil (VERIFIQUE AS REGRAS DO FIREBASE):", error);
@@ -73,39 +93,24 @@ export default function UsuarioPage() {
     );
   }
 
-  if (!usuarioVisitado || !perfil) {
-     return (
-      <>
-        <NavBar />
-        <p style={{ color: 'white', textAlign: 'center' }}>Usuário ou perfil não encontrado.</p>
-      </>
-    );
-  }
-
   return (
     <div className="perfil-page">
       <NavBar/>
       <div className="perfil-titulo-usuario">
-        <img 
-            src={perfil.imagePath || `https://ui-avatars.com/api/?name=${perfil.nome.replace(/\s/g, "+")}&background=E50914&color=fff`} 
-            className="perfil-foto" 
-            alt={`Foto de ${perfil.nome}`}
-        />
-        <h1>{perfil.nome}</h1> 
       </div>
       <div className='card-carrosel'>
-        {(series.length > 0) && (
-          <Carrossel listadeFilmes={series} descricao="Séries Favoritas" expandido={true} />
-        )}
-        {(filmes.length > 0) && (
-          <Carrossel listadeFilmes={filmes} descricao="Filmes Favoritos"  expandido={true} />
-        )}
-        {(filmesCurtidos.length > 0) && (
-          <Carrossel listadeFilmes={filmesCurtidos} descricao="Filmes Curtidos"  expandido={true} />
-        )}
-        {(filmes.length === 0 && series.length === 0 && filmesCurtidos.length === 0) && (
-          <p style={{ color: 'white', textAlign: 'center' }}>Este usuário ainda não salvou nada em suas listas.</p>
-        )}
+        {
+          filmesPerfis.map((c, index) => (
+            c.filmes.length > 0 && <Carrossel key={index} listadeFilmes={c.filmes} descricao={ `Filmes do : ${c.perfil}`}  />
+          ))
+        }
+        {
+          serieperfis.map((c2, index) => (
+            c2.filmes.length > 0 && <Carrossel key={index} listadeFilmes={c2.filmes} descricao={`Serie do : ${c2.perfil}`} />
+          ))
+        }
+
+        
       </div>
        <Rodape />
     </div>

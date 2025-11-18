@@ -1,5 +1,3 @@
-// src/pages/TrendsPage.js
-
 import React, { useState, useEffect, useRef } from 'react'; 
 import './TrendsPage.css';
 import trendsService from '../Services/TrendsService';
@@ -12,16 +10,22 @@ import { FaStar, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
 const CarrosselDeComentarios = ({ comentarios }) => {
   const scrollRef = useRef(null);
+  
   const handleScroll = (event, scrollOffset) => {
     event.stopPropagation(); 
     event.preventDefault();  
-
     if(scrollRef.current) {
       scrollRef.current.scrollLeft += scrollOffset;
     }
   }
 
   if (comentarios.length === 0) {
+    return (
+      <div className="trends-carrosel-container" style={{padding: '10px 0'}}>
+          <strong className='trends-carrosel-titulo'>Avaliações</strong>
+          <p style={{marginTop: '10px', color: '#888'}}>Nenhum comentário para este título ainda.</p>
+      </div>
+    );
   }
   
   return (
@@ -34,6 +38,9 @@ const CarrosselDeComentarios = ({ comentarios }) => {
 
         <div className='trends-carrosel-lista' ref={scrollRef}>
           {comentarios.map((review) => {
+            
+            const userId = review.author_details?.userId;
+            
             const autor = review.author || "Usuário";
             const detalhesAutor = review.author_details;
             const conteudo = review.content;
@@ -42,9 +49,8 @@ const CarrosselDeComentarios = ({ comentarios }) => {
               ? (detalhesAutor.avatar_path.startsWith('/') ? `https://image.tmdb.org/t/p/w45${detalhesAutor.avatar_path}` : detalhesAutor.avatar_path)
               : `https://ui-avatars.com/api/?name=${autor.replace(/\s/g, "+")}`;
 
-            return (
-              <div className='trends-carrosel-card' key={review.id}>
-
+            const CardJSX = (
+              <div className='trends-carrosel-card' style={{ cursor: userId ? 'pointer' : 'default' }}>
                 <div className="trends-carrosel-header">
                   <img src={avatarPath} className='trends-avatar' alt={`avatar de ${autor}`} />
                   <strong>{autor}</strong>
@@ -60,6 +66,21 @@ const CarrosselDeComentarios = ({ comentarios }) => {
                 </div>
               </div>
             );
+
+            if (userId) {
+              return (
+                <Link to={`/usuario/${userId}`} key={review.id} className="trends-card-link">
+                  {CardJSX}
+                </Link>
+              );
+            } 
+            else {
+              return (
+                <div key={review.id}>
+                  {CardJSX}
+                </div>
+              );
+            }
           })}
         </div>
 
@@ -69,8 +90,6 @@ const CarrosselDeComentarios = ({ comentarios }) => {
     </div>
   );
 }
-
-
 function TrendsPage() {
     const [topFilmes, setTopFilmes] = useState([]);
     const [carregando, setCarregando] = useState(true);
@@ -83,19 +102,23 @@ function TrendsPage() {
                     avaliacaoFilmeRepository.getAvaliacoesByFilme(Number(filme.id))
                 );
                 const listasDeComentariosFirebase = await Promise.all(promessasDeComentarios);
+
                 const filmesCompletos = filmesTMDb.map((filme, index) => {
                     const comentariosTMDb = filme.comentarios || []; 
                     const comentariosFirebase = listasDeComentariosFirebase[index] || []; 
+                    
                     const comentariosFirebaseFormatados = comentariosFirebase.map(fbComment => ({
                         author: fbComment.perfilNome || "Usuário", 
                         content: fbComment.conteudo, 
                         id: fbComment.id,
                         author_details: {
                           avatar_path: fbComment.perfilImagemUrl || null, 
-                          rating: fbComment.avaliacaoNota 
+                          rating: fbComment.avaliacaoNota, 
+                          userId: fbComment.userId 
                         },
                         created_at: fbComment.dataAvaliacao?.toDate().toISOString() || new Date().toISOString()
                     }));
+                    
                     const comentariosJuntos = [...comentariosFirebaseFormatados, ...comentariosTMDb];
                     return { ...filme, comentarios: comentariosJuntos };
                 });
@@ -111,7 +134,6 @@ function TrendsPage() {
 
     if (carregando) {
     }
-
     return (
         <div className='container'>
             <div className='navbar'>
@@ -123,8 +145,8 @@ function TrendsPage() {
                         <div className='container-filmeComentado' key={filme.id}> 
                             <div className='filme-box'>
                                 <CardFilmeExtendido filme={filme} />
-                            </div>
-                            <Link className='comentarios-box' to={`/usuario/${filme.id}`}>                         
+                            </div>                            
+                            <Link className='comentarios-box' to={`/${filme.tipo}/${filme.id}/comentarios`}>                         
                                 <CarrosselDeComentarios
                                     comentarios={filme.comentarios} 
                                 />

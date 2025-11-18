@@ -40,12 +40,6 @@ function RegistroPage() {
 
       await usuarioRepository.addPerfil(user, name);
 
-      await usuarioRepository.addPerfil(user, "Mãe de " + name);
-
-      await usuarioRepository.addPerfil(user, name + "do Gera");
-
-
-
       console.log("Usuário cadastrado com sucesso e nome salvo:", user);
       
       navigate("/", {state: { 
