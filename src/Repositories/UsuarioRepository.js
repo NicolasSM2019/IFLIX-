@@ -1,10 +1,21 @@
 import { db } from '../firebase'; 
-import { addDoc,setDoc, collection, deleteDoc, doc, getDocs, query, where } from 'firebase/firestore';
+import { addDoc, setDoc, collection, deleteDoc, doc, getDocs, query, where, getDoc } from 'firebase/firestore';
 
 class UsuarioRepository {
   constructor() {
     this.collectionName = "users";
     this.collectionPerfilName = "perfis";
+  }
+
+  async findUsuario(usuarioId) {
+    try {
+      const docRef = doc(db, this.collectionName, usuarioId);
+      const docSnap = await getDoc(docRef);
+      return docSnap.exists() ? docSnap.data() : null; 
+    } catch (error) {
+      console.error(`Erro ao buscar usuário ${usuarioId}`, error);
+      throw error;
+    }
   }
 
   async addUsuario(user, nome, email) {

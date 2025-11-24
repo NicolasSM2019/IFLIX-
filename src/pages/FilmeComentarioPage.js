@@ -76,14 +76,15 @@ function FilmeComentarioPage() {
     return (
         <div className="filme-comentario-page">
             <NavBar />
-            <div > 
+            <div> 
+                
                 <ComentariosCompleto
                     comentarios={listaDeComentarios} 
                     showAvaliacao={true}
                     nota_avaliacao={filme.nota_avaliacao} 
                     descricaoFilme={filme.sinopse} 
                     filme = {filme}
-                />
+                 />
             </div>
              <Rodape />
         </div>

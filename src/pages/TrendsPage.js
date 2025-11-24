@@ -124,7 +124,7 @@ function TrendsPage() {
                             <div className='filme-box'>
                                 <CardFilmeExtendido filme={filme} />
                             </div>
-                            <Link className='comentarios-box' to={`/${filme.tipo}/${filme.id}/comentarios`}>                         
+                            <Link className='comentarios-box' to={`/usuario/${filme.id}`}>                         
                                 <CarrosselDeComentarios
                                     comentarios={filme.comentarios} 
                                 />

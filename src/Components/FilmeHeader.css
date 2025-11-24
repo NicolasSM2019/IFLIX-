@@ -165,8 +165,12 @@
   background-color: white;
   color: black;
   border: 1px solid #ccc;
+  text-decoration: none;
 }
-.comentario{
+.comentario1{
+  background-color: #000;
+  color: white;
+  width: 320px;
  margin-top: 0px; 
 }
 

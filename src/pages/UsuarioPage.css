@@ -1,0 +1,32 @@
+.perfil-page {
+  padding: 20px;
+}
+
+.card-carrosel {
+  font-size: 50px;
+}
+.perfil-titulo-usuario{
+  display: flex;
+  color: aliceblue;
+  align-items: center;
+  justify-content: center;
+  width: 600px;
+  
+  font-size: 50px;
+  margin-top: 80px;
+  font-weight: 600;
+}
+.perfil-nome-usuarioPage{
+  color: aliceblue;
+  margin-left: 50px;
+
+}
+.perfil-foto-usuarioPage{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 50px;
+  width: 130px;
+  border-radius: 80px;
+  margin: 15px;
+}
