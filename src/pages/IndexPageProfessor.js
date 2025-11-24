@@ -78,17 +78,17 @@ export default function IndexPageProfessor() {
     {
       q: "O que é Cineclube IFlix?",
       a:
-        "Cineclube IFlix é uma plataforma de streaming criada para oferecer filmes, séries, documentários e conteúdos exclusivos de forma rápida, intuitiva e sem anúncios. Nosso objetivo é entregar uma experiência moderna com atualizações constantes e suporte ao usuário de qualidade.",
+        "O Cineclube IFlix é uma plataforma digital criada para oferecer filmes, séries, documentários, conteúdos educativos e materiais exclusivos de forma rápida e intuitiva. Nossa missão é proporcionar uma experiência moderna, sem anúncios e com atualizações constantes. Além disso, a plataforma foi pensada tanto para entretenimento quanto para fins educacionais, permitindo que professores compartilhem conteúdos com alunos, criem playlists direcionadas e selecionem cenas específicas para estudo. É um ambiente completo, seguro e acessível para todos os tipos de público.",
     },
     {
       q: "Onde posso assistir?",
       a:
-        "Você pode assistir em celulares, tablets, Smart TVs, computadores e notebooks. Basta acessar sua conta em qualquer dispositivo com internet. A plataforma é compatível com navegadores e dispositivos modernos.",
+        "Você pode assistir ao Cineclube IFlix em praticamente qualquer dispositivo moderno com conexão à internet: celulares Android e iOS, tablets, Smart TVs, notebooks e computadores. A plataforma funciona nos navegadores mais utilizados, como Google Chrome, Firefox e Safari. Também oferecemos suporte para telas maiores, garantindo qualidade de som e imagem adaptável automaticamente à velocidade da sua internet. Você pode assistir em casa, no trabalho, na escola ou onde estiver, sem qualquer limitação.",
     },
     {
       q: "Posso cancelar a qualquer momento?",
       a:
-        "Sim! Não existe fidelidade, multa ou taxa adicional. O cancelamento é simples e pode ser feito diretamente pelo painel do usuário a qualquer momento.",
+        "Aceitamos cartões de crédito, cartões de débito e diversas carteiras digitais compatíveis com o sistema. Todos os pagamentos são processados usando criptografia avançada, garantindo que suas informações pessoais e bancárias permaneçam totalmente protegidas. Em breve, adicionaremos novas opções como PIX recorrente e pagamento via boleto digital.",
     },
     {
       q: "Quais formas de pagamento são aceitas?",
@@ -98,12 +98,12 @@ export default function IndexPageProfessor() {
     {
       q: "Existe período de teste gratuito?",
       a:
-        "Sim! Novos usuários podem testar a plataforma gratuitamente, com acesso total ao catálogo, sem limitações e sem compromisso. É uma forma de conhecer todos os recursos antes de assinar.",
+        "Sim! Todos os novos usuários têm direito a um período de teste gratuito, com acesso completo ao catálogo, sem limitações e sem anúncios. Durante o teste, você pode explorar filmes, séries, playlists educativas, funcionalidades de professor e aluno, além de recursos extras como listas personalizadas. Ao final do período, você decide se deseja continuar — sem pressionar, sem cobranças automáticas escondidas.",
     },
     {
       q: "Como entro em contato com o suporte?",
       a:
-        "Nosso suporte funciona todos os dias. Você pode entrar em contato via e-mail ThiaguinhoDuguera@gmail.com ou pelo chat interno da plataforma, com respostas rápidas e eficientes.",
+        "Nosso suporte está disponível exclusivamente de segunda a sexta-feira, até às 19h. Durante esses dias e horários, nossa equipe está pronta para ajudar com dúvidas, problemas técnicos e orientações sobre o uso da plataforma. Atualmente, o atendimento é realizado apenas por e-mail, garantindo um processo mais organizado e eficiente. Para entrar em contato, envie sua mensagem diretamente para: ThiaguinhoDuguera@gmail.com. Todas as solicitações são respondidas o mais rápido possível dentro do horário de funcionamento.",
     },
   ];
 
@@ -141,19 +141,30 @@ export default function IndexPageProfessor() {
       </section>
 
       <section id="motivos" className="motivos">
-        <h2>Por que escolher o Cineclube IFlix?</h2>
-        <div className="motivos-grid">
-          {motivos.map((motivo, i) => (
-            <div className="motivo-card" key={i}>
-              <div className="motivo-titulo">
-                <span className="motivo-icone">{motivo.icon}</span>
-                <h3>{motivo.title}</h3>
-              </div>
-              <p>{motivo.text}</p>
-            </div>
-          ))}
+  <h2>Por que escolher o Cineclube IFlix?</h2>
+  <div className="motivos-grid">
+    {motivos.map((motivo, i) => (
+      <div className="motivo-card" key={i}>
+
+        <div className="motivo-titulo">
+          <span className="motivo-icone">{motivo.icon}</span>
+
+          <div className="motivo-titulo-texto">
+            <h3 className="motivo-titulo-cor">{motivo.title}</h3>
+          </div>
         </div>
-      </section>
+
+
+        <div className="motivo-texto-cor">
+          <p>{motivo.text}</p>
+        </div>
+
+      </div>
+    ))}
+  </div>
+</section>
+
+
 
       <section id="aluno-section" className="secao-aluno">
         <h2>Aluno</h2>
@@ -161,102 +172,100 @@ export default function IndexPageProfessor() {
           <div className="aluno-card">
             <h3>O que faz um Perfil de Aluno?</h3>
             <p>
-              O perfil de aluno oferece uma experiência focada em aprendizagem contínua.
-              O aluno recebe recomendações baseadas no seu nível escolar, histórico de estudo
-              e matérias em destaque. Pode retomar rapidamente a última aula assistida,
-              acessar revisões rápidas para provas e receber sugestões de conteúdos
-              para fortalecer assuntos onde apresenta dificuldade. É uma experiência
-              totalmente personalizada para estudar de forma prática e organizada.
+              O perfil de aluno oferece acesso direto a séries e filmes do catálogo,
+              incluindo conteúdos selecionados especialmente para estudo. O aluno pode
+              assistir aos materiais indicados pelos professores, acessar playlists
+              educacionais e enviar comentários e dúvidas diretamente para o professor,
+              facilitando a interação e o acompanhamento personalizado.
             </p>
           </div>
+
           <div className="aluno-card">
             <h3>Revisão e Progresso</h3>
             <p>
-              O aluno conta com cápsulas de revisão de 3 a 5 minutos, trilhas de estudo
-              separadas por disciplina e indicadores de progresso, ajudando a manter
-              a organização e melhorar o desempenho acadêmico. Além disso, ele pode visualizar
-              gráficos de evolução, comparar seu desempenho em diferentes matérias, receber alertas
-              sobre áreas que precisam de atenção e acessar relatórios detalhados de cada módulo
-              concluído. O sistema incentiva a consistência nos estudos, recompensando o progresso
-              contínuo e estimulando a revisão periódica de conteúdos essenciais.
+              O aluno também tem acesso a playlists compartilhadas pelo professor,
+              contendo episódios, trechos específicos ou filmes completos utilizados
+              em atividades, revisões ou estudos dirigidos. Assim, ele pode revisar
+              conteúdos importantes, reforçar o aprendizado e organizar seu progresso
+              de forma prática.
             </p>
           </div>
+
           <div className="aluno-card">
             <h3>Recomendações Inteligentes</h3>
             <p>
-              A plataforma sugere documentários, vídeos, séries educativas e conteúdos
-              populares baseados no seu interesse e nas matérias do momento, deixando o
-              aprendizado mais fluido e divertido. Essas recomendações são personalizadas
-              com base em algoritmos que analisam o desempenho do aluno, suas preferências,
-              histórico de estudos e temas em que apresenta dificuldades. Além disso, é possível
-              receber sugestões de exercícios práticos, leituras complementares e vídeos
-              explicativos que ajudam a consolidar o conhecimento de forma ativa e eficiente.
+              A plataforma recomenda automaticamente séries, documentários e vídeos
+              educativos com base no perfil escolar do aluno, tornando o aprendizado
+              mais fluido. Além disso, o aluno pode consultar conteúdos extras,
+              acessar materiais complementares e acompanhar seu histórico de estudo.
             </p>
           </div>
         </div>
       </section>
 
+      
       <section id="professor-section" className="secao-professor">
         <h2>Professor</h2>
         <div className="professor-grid">
           <div className="professor-card">
             <h3>O que faz um Perfil de Professor?</h3>
             <p>
-              O perfil de professor é focado em facilitar o planejamento das aulas.
-              Ele recebe conteúdos alinhados, sugestões baseadas nas matérias
-              que leciona e acesso a trilhas de ensino prontas para aplicação em sala.
-              Também tem recomendações estratégicas para melhorar pontos que os alunos
-              costumam ter dificuldade. O objetivo é economizar tempo e tornar o
-              processo de ensino mais eficiente, permitindo que o professor foque
-              na qualidade da aprendizagem e no acompanhamento individualizado.
+              O perfil de professor permite organizar conteúdos de forma inteligente,
+              acessar todo o catálogo de séries e filmes e preparar materiais para
+              sua turma. O professor pode analisar os conteúdos disponíveis e escolher
+              quais melhor se encaixam na matéria, tema ou atividade que está
+              trabalhando com os alunos.
             </p>
           </div>
+
           <div className="professor-card">
             <h3>Planejamento de Aulas</h3>
             <p>
-              O professor pode montar listas personalizadas, salvar conteúdos favoritos,
-              organizar sequências didáticas e acessar materiais atualizados para usar
-              em suas aulas. Além disso, é possível criar planos de aula integrados
-              com atividades práticas, quizzes, exercícios de revisão e vídeos educativos.
-              A plataforma sugere métodos pedagógicos adaptados ao perfil da turma,
-              ajuda na distribuição do conteúdo ao longo do semestre e permite compartilhar
-              materiais com outros professores, promovendo colaboração e inovação no ensino.
+              O professor pode montar playlists personalizadas com filmes, séries,
+              episódios ou trechos específicos. Essas playlists podem ser enviadas
+              diretamente aos alunos, ajudando na revisão, reforço escolar e estudos
+              direcionados. Cada playlist pode conter anotações, instruções e
+              descrições para facilitar o entendimento.
             </p>
           </div>
+
           <div className="professor-card">
             <h3>Acompanhamento dos Alunos</h3>
             <p>
-              A plataforma oferece dados detalhados sobre engajamento e progresso da turma,
-              ajudando o professor a identificar onde reforçar o ensino e quais temas
-              precisam de mais atenção. É possível visualizar gráficos de desempenho,
-              comparar resultados individuais e coletivos, monitorar frequência e participação
-              e receber alertas sobre alunos que podem precisar de suporte extra.
-              Além disso, a plataforma permite gerar relatórios completos para pais
-              ou coordenação, garantindo acompanhamento contínuo e decisões pedagógicas
-              mais assertivas.
+              Além disso, o professor tem a capacidade de selecionar partes exatas de
+              episódios ou filmes — como cenas importantes, trechos conceituais ou
+              explicações relevantes — e disponibilizá-las diretamente para o aluno.
+              Assim, o processo de ensino se torna mais claro, objetivo e totalmente
+              personalizado.
             </p>
           </div>
         </div>
       </section>
 
-      <section id="faq" className="faq">
-        <h2>Perguntas Frequentes</h2>
-        <div className="faq-columns" aria-live="polite">
-          {faqList.map((item, index) => (
-            <div className="faq-item" key={index}>
-              <div
-                className="faq-question"
-                onClick={() => toggleFAQ(index)}
-                style={{ cursor: "pointer" }}
-              >
-                <span>{item.q}</span>
-                <span>{openFAQ[index] ? "-" : "+"}</span>
-              </div>
-              {openFAQ[index] && <div className="faq-answer">{item.a}</div>}
-            </div>
-          ))}
+<section id="faq" className="faq">
+  <h2>Perguntas Frequentes</h2>
+
+  <div className="faq-wrapper" aria-live="polite">
+    {faqList.map((item, index) => (
+      <div
+        className={`faq-item ${openFAQ[index] ? "open" : ""}`}
+        key={index}
+      >
+        <div
+          className="faq-question"
+          onClick={() => toggleFAQ(index)}
+        >
+          <span>{item.q}</span>
+          <span className="faq-icon">{openFAQ[index] ? "−" : "+"}</span>
         </div>
-      </section>
+
+        <div className="faq-answer" style={{ maxHeight: openFAQ[index] ? "300px" : "0px" }}>
+          <p>{item.a}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
 
       <Rodape />
     </div>

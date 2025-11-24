@@ -63,7 +63,7 @@
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  height: 70vh;
+  height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -146,7 +146,7 @@
 
 .motivo-card {
   flex: 1 1 calc(45% - 20px);
-  background: linear-gradient(135deg, #330000, #4a0000, #ce050f);
+  background: linear-gradient(135deg, #222222);
   border-radius: 12px;
   padding: 30px 25px;
   text-align: left;
@@ -175,67 +175,93 @@
 
 
 .faq {
-  padding: 40px 20px 80px;
-  margin-top: 10px;
-  max-width: 1100px;
-  margin-left: auto;
-  margin-right: auto;
+  padding: 50px 20px;
+  text-align: center;
+  background-color: #000;
+  color: #fff;
+  max-width: 1100px; 
+  margin: 0 auto;
 }
 
 .faq h2 {
-  text-align: center;
-  margin-bottom: 24px;
-  font-size: 1.8rem;
-}
-
-.faq-columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  font-size: 2.8rem;
+  margin-bottom: 40px;
+  font-weight: bold;
 }
 
 
-@media (max-width: 900px) {
-  .faq-columns {
-    grid-template-columns: 1fr;
-  }
+.faq-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+
+.faq {
+  padding: 50px 20px;
+  max-width: 900px;
+  margin: 0 auto;
+  color: #fff; 
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.faq h2 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+}
+
+
+.faq-wrapper {
+  display: flex;
+  flex-direction: column;
 }
 
 
 .faq-item {
-  background-color: #1a1a1a;
-  border: 1px solid #2a2a2a;
-  border-radius: 10px;
-  padding: 18px;
-  transition: background-color 0.25s, border-color 0.25s, transform 0.18s;
+  padding: 25px 0;
+  border-bottom: 1px solid #444; 
+  cursor: pointer;
 }
 
-.faq-item:hover {
-  background-color: #222;
-  border-color: #333;
-  transform: translateY(-4px);
-}
 
 .faq-question {
   display: flex;
   justify-content: space-between;
-  font-weight: 700;
-  font-family: "Helvetica Neue", Arial, sans-serif;
-  font-size: 1rem;
-  letter-spacing: 0.4px;
+  align-items: center;
+  font-size: 1.4rem;
+  font-weight: 500;
 }
 
-.faq-question span:last-child {
-  opacity: 0.8;
+.faq-icon {
+  font-size: 2rem;
 }
+
+.faq-item.open .faq-icon {
+  transform: none;
+}
+
 
 .faq-answer {
-  margin-top: 12px;
-  font-size: 1rem;
-  color: #bfbfbf;
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.35s ease;
+}
+
+.faq-answer p {
+  margin-top: 15px;
+  font-size: 1.1rem;
   line-height: 1.6;
-  font-family: "Helvetica Neue", Arial, sans-serif;
-  letter-spacing: 0.3px;
+}
+
+
+@media (max-width: 900px) {
+  .faq h2 {
+    font-size: 2.2rem;
+  }
+  .faq-question {
+    font-size: 1.1rem;
+  }
 }
 
 
@@ -248,6 +274,11 @@ footer,
   margin-top: auto;
 }
 
+@media (max-width: 900px) {
+  .faq-columns {
+    columns: 1;
+  }
+}
 
 @media (max-width: 700px) {
   .logo-cineflix {
@@ -287,10 +318,10 @@ footer,
 
 .aluno-card,
 .professor-card {
-  background: linear-gradient(135deg, #330000, #4a0000, #ce050f);
+  background: linear-gradient(135deg, #222222);
   border-radius: 12px;
   padding: 30px 25px;
-  color: #e90d0d;
+  color: #CCCCCC;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 20px rgba(229, 9, 20, 0.12);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   display: flex;
@@ -310,7 +341,7 @@ footer,
 .professor-card h3 {
   font-size: 1.2rem;
   margin-bottom: 12px;
-  color: #e90d0d; 
+  color: #FFFFFF; 
 }
 
 
@@ -318,7 +349,7 @@ footer,
 .professor-card p {
   font-size: 1.2rem;
   line-height: 1.45;
-  color: #e90d0d; 
+  color: #B3B3B3; 
   flex-grow: 1;
 }
 
@@ -350,3 +381,10 @@ footer,
   transform: scale(1.05);
 }
 
+.motivo-titulo-cor {
+  color: #FFFFFF; 
+}
+
+.motivo-texto-cor p {
+  color: #B3B3B3;
+}
