@@ -1,9 +1,9 @@
-import React, { useState } from "react";
-import "./CriarPerfilPage.css"; // vamos criar esse arquivo abaixo
+import "./CriarPerfilPage.css";
+import { useState } from "react";
 import usuarioRepository from "../Repositories/UsuarioRepository";
 import { useAuth } from "../context/AuthContext";
 
-function CriarPerfilPage({notifyParent = () => {}}) {
+function CriarPerfilPage({ notifyParent = () => {} }) {
 
   const { currentUser } = useAuth();
 
@@ -18,14 +18,10 @@ function CriarPerfilPage({notifyParent = () => {}}) {
       return;
     }
 
-    console.log(nome);
-    console.log(imagemUrl);
+    const novoPerfil = await usuarioRepository.addPerfil(currentUser, nome, imagemUrl);
+    notifyParent(novoPerfil);
 
-    const result = await usuarioRepository.addPerfil(currentUser, nome, imagemUrl);
-
-    notifyParent(result);
-
-    
+    window.scrollTo({ top: 0, behavior: "smooth" });
     setNome("");
     setImagemUrl("");
   };
@@ -39,14 +35,12 @@ function CriarPerfilPage({notifyParent = () => {}}) {
         value={nome}
         onChange={(e) => setNome(e.target.value)}
       />
-
       <input
         type="text"
         placeholder="URL da imagem (opcional)"
         value={imagemUrl}
         onChange={(e) => setImagemUrl(e.target.value)}
       />
-
       <button type="submit">Adicionar</button>
     </form>
   );

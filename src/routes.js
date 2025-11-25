@@ -8,11 +8,13 @@ import LoginPage from "./pages/LoginPage";
 import TrendsPage from "./pages/TrendsPage";
 import RegistroPage from "./pages/RegistroPage";
 import PoliticaPage from "./pages/PoliticaPage";
-import NaoEncontrado from "./pages/NotFound";
 import ProtectedRoute from "./ProtectedRoute";
 import FilmeComentarioPage from "./pages/FilmeComentarioPage";
 import IndexPageProfessor from "./pages/IndexPageProfessor";
 import SobrePage from "./pages/SobrePage";
+import UsuarioPage from "./pages/UsuarioPage";
+import Contato from "./pages/ContatoPage"
+import NotFound from "./pages/NotFound";
 
 function MainRoutes() {
   return (
@@ -29,16 +31,18 @@ function MainRoutes() {
         <Route path="/filme" element={<FilmePage />} />
         <Route path="/filme/:tipo/:id" element={<FilmePage />} />
         <Route path="/trends" element={<TrendsPage />} />
-        <Route path="/privacidade" element={<PoliticaPage />} />
         <Route path="/catalogo" element={<CatalogoPage />} />
         <Route path="/catalogo/:tipo" element={<CatalogoPage />} />
         <Route path="/:tipo/:id/comentarios" element={<FilmeComentarioPage />} />
+        
+         <Route path="/usuario/:id" element={<UsuarioPage />} />
+
       </Route>
 
       <Route path="/privacidade" element={<PoliticaPage />} />
-      <Route path="/NaoEncontrado" element={<NaoEncontrado />} />
       <Route path="/sobre" element={<SobrePage />} />
-      <Route path="*" element={<div>404 - Conteúdo não encontrado</div>} />
+      <Route path="/contato" element={<Contato />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }

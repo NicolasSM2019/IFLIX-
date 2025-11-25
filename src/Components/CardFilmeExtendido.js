@@ -1,7 +1,10 @@
 import { Link } from "react-router-dom";
 import "./CardFilmeExtendido.css";
 import filmesService from "../Services/FilmesService";
-import { FaStar } from "react-icons/fa6";
+import { FaStar,FaRegComments,FaRegCommentDots } from "react-icons/fa6";
+import { IoIosStats } from "react-icons/io";
+import { MdStars } from "react-icons/md";
+
 
 function CardFilmeExtendido({ filme }) { // A prop 'key' é usada pelo React e não precisa ser passada para dentro
 
@@ -10,11 +13,11 @@ function CardFilmeExtendido({ filme }) { // A prop 'key' é usada pelo React e n
     }
 
     const handleAddClicado = () => {
-        // Esta função será executada ANTES da navegação acontecer
+        
         filmesService.addFilmeClicado(filme);
     }
 
-    //const notaAvaliacao = Math.round(filme.nota_avaliacao);
+    
 
     return (
         <Link 
@@ -25,21 +28,27 @@ function CardFilmeExtendido({ filme }) { // A prop 'key' é usada pelo React e n
             <div className='header-filme'>
             </div>
 
-            <div className='img-container'>
+            <div className='img-container' >
+                <div className='filme-subtitulo'>
+                    <div className="notas">
+                        <div className='subitem-header'><MdStars className='star' /> {filme.nota_avaliacao}</div>
+                        <div className='subitem-header faixa'>{filme.faixa_etaria}</div>
+                    </div>
+                    <div className="comentarios"> 
+                        <div className='subitem-header'><IoIosStats className={filme.curtidas >= 900 ? 'estatisticas' : 'estatisticas-amarelo'} /> {filme.curtidas}</div>
+                    </div>
+                </div>
                 <img src={filme.fotoThumbnail} className='foto' alt={filme.titulo} />
             </div>
 
-            <div className='filme-subtitulo'>
-                <div className='subitem-header'><FaStar className='star' /> {filme.nota_avaliacao}</div>
-                <div className='subitem-header faixa'>{filme.faixa_etaria}</div>
-            </div>
+           
 
             {filme.temporadas &&
                 <div className='item-opcional'>{filme.temporadas}</div>
             }
             
             <div className='introducao'>
-  {filme.sinopse.length > 165 ? filme.sinopse.slice(0, 165) + '...' : filme.sinopse}
+            {filme.sinopse.length > 165 ? filme.sinopse.slice(0, 165) + '...' : filme.sinopse}
             </div>
 
 
@@ -51,7 +60,8 @@ function CardFilmeExtendido({ filme }) { // A prop 'key' é usada pelo React e n
                 {filme.indicacoes_premios?.length > 0 &&
                     <div className='footer-item'>Indicações: {filme.indicacoes_premios}</div>
                 }
-            </div>
+            </div> 
+            
         </Link>
     );
 }

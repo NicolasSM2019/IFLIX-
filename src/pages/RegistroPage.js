@@ -44,13 +44,7 @@ function RegistroPage() {
 
       await usuarioRepository.addPerfil(user, name + "do Gera");
 
-      // await setDoc(doc(db, "users", user.uid), {
-      //       uid: user.uid,
-      //       nomeCompleto: name,
-      //       email: email,
-      //       dataRegistro: new Date(),
-      //       perfilImage: 'url-da-imagem-padrao.png' 
-      // });
+
 
       console.log("Usuário cadastrado com sucesso e nome salvo:", user);
       

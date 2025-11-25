@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react"; 
 import "./FilmePage.css";
 import { useParams } from "react-router-dom";
 import FilmesServiceApi from "../Services/FilmesServiceApi";
@@ -16,6 +16,8 @@ import curtidasFilmeRepository from "../Repositories/CurtidasFilmeRepository";
 import avaliacaoFilmeRepository from "../Repositories/AvaliacaoFilmeRepository";
 import Rodape from "../Components/Rodape";
 import ModalComentarios from "../Components/ModalComentarios"; 
+import FilmeCarregando from "../Components/FilmeCarregando";   
+
 function FilmePage() {
 
     const { currentUser } = useAuth();
@@ -36,6 +38,10 @@ function FilmePage() {
     const [totalCurtidas, setTotalCurtidas] = useState(0);
     const [inPlaylist, setInPlaylist] = useState(false);
     const [playlistFilmeId, setPlaylistFilmeId] = useState(null); 
+
+    
+    const [provedor , setProvedor] = useState(null);
+
 
     const openComentarioModal = () => {setIsComentarioModalOpen(true)}
     const closeComentarioModal = () => {setIsComentarioModalOpen(false)}
@@ -89,25 +95,24 @@ function FilmePage() {
             setTrailerKey(null);
 
             try {
-                const [dadosDoFilme, videoData, similaresData, recomendacaoData, comentariosApiData] = await Promise.all([
+                const [dadosDoFilme, videoData, similaresData, recomendacaoData, comentariosApiData, provedorData] = await Promise.all([
                     FilmesServiceApi.getById(id, tipo),
                     FilmesServiceApi.getVideoTraile(id, tipo),
                     FilmesServiceApi.getSimilar(id, tipo),
                     FilmesServiceApi.getRecomedado(id, tipo),
-                    FilmesServiceApi.getComentarios(id, tipo)
+                    FilmesServiceApi.getComentarios(id, tipo),
+                    FilmesServiceApi.getStreamDeVideos(id, tipo)
                 ]);
 
-            const filmeId = Number(id);
+                const filmeId = Number(id);
                 const comentariosFirebase = await avaliacaoFilmeRepository.getAvaliacoesByFilme(filmeId);
                 
                 const comentariosFirebaseFormatados = comentariosFirebase.map(fbComment => ({
-                    author: fbComment.perfilNome || "Usuário", 
-                    
-                    content: fbComment.conteudo, 
-                    
+                    author: fbComment.perfilNome || "Usuário",
+                    content: fbComment.conteudo,
                     id: fbComment.id,
                     author_details: {
-                      avatar_path: fbComment.perfilImagemUrl || null, 
+                      avatar_path: fbComment.perfilImagemUrl || null,
                       rating: fbComment.avaliacaoNota 
                     },
                     created_at: fbComment.dataAvaliacao?.toDate().toISOString() || new Date().toISOString()
@@ -122,6 +127,7 @@ function FilmePage() {
                 setTrailerKey(oficialTrailer?.key || anyTrailer?.key || null);
                 setSimilares(similaresData);
                 setRecomendacao(recomendacaoData);
+                setProvedor(provedorData);
 
             } catch (error) {
                 console.error("Erro ao buscar dados do filme:", error);
@@ -164,6 +170,7 @@ function FilmePage() {
         alert('Trailer não encontrado');
        }
     };
+
     const closeTrailerModal = () => {
         setIsTrailerModalOpen(false);
     };
@@ -178,12 +185,14 @@ function FilmePage() {
         setPlaylistFilmeId(novoId);
       }
     };
-     const handleRemoveFilmePlaylist = async () => {
+
+    const handleRemoveFilmePlaylist = async () => {
        if (!playlistFilmeId) return; 
        await playlistRepository.removeFilmePlaylist(playlistFilmeId); 
        setInPlaylist(false);
        setPlaylistFilmeId(null);
      };
+
     const handleCurtirFilme = async () => {
       if (!currentUser) return alert("Você precisa estar logado.");
       if (curtiu) return; 
@@ -194,7 +203,8 @@ function FilmePage() {
       setCurtidaId(novoId);
       setTotalCurtidas(totalCurtidas + 1); 
     };
-     const handleRemoverCurtidaFilme = async () => {
+
+    const handleRemoverCurtidaFilme = async () => {
        if (!curtidaId) return; 
        await curtidasFilmeRepository.removeCurtida(curtidaId); 
        setCurtiu(false);
@@ -203,10 +213,12 @@ function FilmePage() {
      };
 
 
+    
     if (carregando) {
         return (
             <>
                 <NavBar />
+                <FilmeCarregando />  
             </>
         );
     }
@@ -214,6 +226,17 @@ function FilmePage() {
     if (!filme) {
         return <NotFound />;
     }
+    const providerHomepages = {
+        'Netflix': 'https://www.netflix.com',
+        'Amazon Prime Video': 'https://www.primevideo.com',
+        'Max': 'https://www.max.com',
+        'Disney Plus': 'https://www.disneyplus.com',
+        'Star Plus': 'https://www.starplus.com',
+        'Apple TV Plus': 'https://tv.apple.com',
+        'Paramount Plus': 'https://www.paramountplus.com',
+        // (Adicione mais se precisar)
+    };
+    
 
     return (
         <div className="Filme">
@@ -225,7 +248,9 @@ function FilmePage() {
                     <Banner filme={filme} />
                 </div>
                 <div className="infos">
-                    <Header filme={filme} onAssistirClicado={openTrailerModal} 
+                    <Header
+                      filme={filme}
+                      onAssistirClicado={openTrailerModal} 
                       curtiu={curtiu}
                       inPlaylist={inPlaylist}
                       totalCurtidas={totalCurtidas}
@@ -236,12 +261,41 @@ function FilmePage() {
                       totalComentarios={comentarios.length}
                       onComentarClick={openComentarioModal}
                     />
+
+                 {provedor && provedor.flatrate && (
+                        <div className="stram-provedor-container">
+                            <h3>Onde Assistir (Stream)</h3>
+                            <div className="provedor-lista">
+                                {provedor.flatrate.map((provider) => { 
+                                    const homePageLink = providerHomepages[provider.provider_name];
+                                    const targetLink = homePageLink || provedor.link; 
+                                    return (
+                                        <a 
+                                            href={targetLink} 
+                                            target="_blank" 
+                                            rel="noopener noreferrer"
+                                            key={provider.provider_id} 
+                                            className="provedor-item-link"
+                                            title={`Assistir em ${provider.provider_name}`}
+                                        >
+                                            <div className="provedor-item">
+                                                <img 
+                                                    src={`https://image.tmdb.org/t/p/w92${provider.logo_path}`} 
+                                                    alt={provider.provider_name}
+                                                />
+                                            </div>
+                                        </a>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    )}
                 </div>
-            </div> 
-              <div className="container-comentarios">
-                <ComentariosContainer comentarios={comentarios} nota_avaliacao={filme.vote_average} />
             </div>
 
+            <div className="container-comentarios">
+                <ComentariosContainer comentarios={comentarios} nota_avaliacao={filme.vote_average} />
+            </div>
 
             {similares.length > 0 && (
                 <div className="container-similares">
@@ -260,6 +314,7 @@ function FilmePage() {
                 onClose={closeTrailerModal}  
                 trailerKey={trailerKey} 
             />
+
             <ModalComentarios 
                 isOpen={isComentarioModalOpen} 
                 onClose={closeComentarioModal} 
