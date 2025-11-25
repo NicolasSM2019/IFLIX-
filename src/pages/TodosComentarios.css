@@ -1,0 +1,118 @@
+.feed-page {
+  background-color: #141414;
+  min-height: 100vh;
+  color: white;
+}
+
+.feed-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 20px 40px 20px; 
+}
+
+.feed-titulo {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  border-left: 5px solid #23e509;
+  color: rgb(238, 223, 223);
+  padding-left: 15px;
+}
+
+.feed-loading {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #ccc;
+}
+
+.feed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.feed-card {
+  background-color: #2c2c2c;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  transition: transform 0.2s;
+}
+
+.feed-card:hover {
+  transform: translateY(-5px);
+  background-color: #333;
+}
+
+.feed-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.feed-user-info {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.feed-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.feed-nomes {
+  display: flex;
+  flex-direction: column;
+}
+
+.feed-autor-link {
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+}
+.feed-autor-link:hover {
+  text-decoration: underline;
+}
+
+.feed-data {
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+.feed-nota {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: bold;
+  background: rgba(0,0,0,0.3);
+  padding: 5px 8px;
+  border-radius: 4px;
+}
+
+.feed-card-body p {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #ddd;
+  font-style: italic;
+}
+
+.feed-card-footer {
+  margin-top: auto; 
+  border-top: 1px solid #444;
+  padding-top: 10px;
+}
+
+.feed-link-filme {
+  color: #23e509;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+.feed-link-filme:hover {
+  color: white;
+}

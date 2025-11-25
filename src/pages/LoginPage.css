@@ -1,21 +1,29 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+ 
+
+}
 .container-login {
   width: 90%;
   margin: 165px auto;
   display: flex;
+  border: solid 1px #000000;
   
   flex-direction: column; 
   justify-content: center;
   align-items: center;
+  
 }
 
-/* Título */
 .container-login h1 {
   text-align: center;
   font-size: 30px;
   color: #ffffff;
 }
 
-/* Campos de entrada */
 .container-login .input-field {
   display: flex;
   align-items: center;
@@ -50,8 +58,6 @@
   color: #fff;
 }
 
-/* Lembrar senha / Esqueci */
-/* Mantido, mas você comentou o JSX, se não for usar, pode remover o bloco inteiro */
 .container-login .recall-forget {
   display: flex;
   justify-content: space-between;
@@ -73,9 +79,6 @@
   text-decoration: underline;
 }
 
-/* --- ESTILIZAÇÃO DOS BOTÕES (SUBSTITUI O BLOCO .container-login button) --- */
-
-/* Contêiner de Botões (Para espaçamento) */
 .button-container {
     display: flex;
     flex-direction: column; 
@@ -83,15 +86,13 @@
     margin-top: 20px; 
 }
 
-/* Estilo Base para os Botões (btn-entrar e google-button) */
-/* Consolida a maioria das propriedades que eram do .container-login button */
 .btn-entrar, .google-button {
-    position: relative; /* Necessário para os :before e :after */
+    position: relative;
     width: 100%;
     height: 50px;
     border: none;
     outline: none;
-    border-radius: 40px; /* Alterado de 5px para 40px para manter o estilo original */
+    border-radius: 40px; 
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
     cursor: pointer;
     font-size: 16px;
@@ -100,7 +101,6 @@
     text-shadow: none;
     transition: transform 0.2s ease-in-out, background-color 0.3s ease;
     
-    /* Para centralizar o conteúdo (texto + ícone) */
     display: flex; 
     align-items: center; 
     justify-content: center; 
@@ -111,7 +111,6 @@
 }
 
 
-/* Bordas animadas do Botão Entrar */
 .btn-entrar::before,
 .btn-entrar::after {
   content: '';
@@ -127,13 +126,13 @@
 }
 
 .btn-entrar::before {
-  border-left: 2px solid rgba(255, 0, 0, 0.403);
-  border-top: 2px solid rgba(255, 0, 0, 0.403);
+  border-left: 2px solid rgba(0, 255, 21, 0.403);
+  border-top: 2px solid rgba(0, 255, 21, 0.403);
 }
 
 .btn-entrar::after {
-  border-right: 2px solid rgba(255, 0, 0, 0.403);
-  border-bottom: 2px solid rgba(255, 0, 0, 0.403);
+  border-right: 2px solid rgba(0, 255, 21, 0.403);
+  border-bottom: 2px solid rgba(0, 255, 21, 0.403);
 }
 
 .btn-entrar:hover::before {
@@ -147,19 +146,16 @@
 }
 
 
-/* ESTILOS ESPECÍFICOS DE COR */
 
 .btn-entrar {
-    background: #fff; /* Cor original do botão Entrar */
+    background: #fff; 
     color: #2c3e50;
 }
 
 .btn-entrar:hover {
-    background-color: #f0f0f0; /* Ajuste sutil no hover */
+    background-color: #f0f0f0;
 }
 
-
-/* Botão Google - Mantido, mas ajustada a cor do texto para o original */
 .google-button {
     background-color: white;
     color: #444; /* Cinza escuro */
@@ -171,13 +167,11 @@
     border-color: #aaa;
 }
 
-/* Estilo do Ícone do Google */
 .google-icon {
     margin-right: 8px; 
     font-size: 1.5em; 
 }
 
-/* --- ESTILIZAÇÃO DE ERRO --- */
 
 .error-message {
     color: #ff3333; 
@@ -210,7 +204,7 @@
   text-decoration: underline;
 }
 
-/* Logo */
+
 .imagem-logo {
   top: 20px;
   left: 20px;
@@ -230,21 +224,33 @@
     border-radius: 5px;
     margin-bottom: 20px;
     
-    width: 380px; /* Assumindo uma largura típica para formulários de login */
-    max-width: 90%; /* Garante responsividade */
+    width: 380px; 
+    max-width: 90%; 
     text-align: center;
     font-weight: 600;
 }
-/* Estilo para Mensagens de SUCESSO */
 .alert-message.success {
     background-color: #d4edda; /* Verde claro */
     color: #155724; /* Verde escuro */
     border: 1px solid #c3e6cb;
 }
 
-/* Estilo para Mensagens de ERRO (A mesma que .error-message, mas reaproveitando) */
 .alert-message.error {
     background-color: #ffeaea; 
     color: #ff3333; 
     border: 1px solid #ff3333;
+}
+.Clube-login{
+  color: #ffeaea;
+}
+.Logo-IFlix-login{
+  color: #23e509;
+}
+.Logo-loginpage{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+transform: scale(1.5); 
+  margin-bottom: 40px;   
+
 }

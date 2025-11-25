@@ -1,9 +1,9 @@
 import "./NavBar.css"
-
-import { Link, useNavigate } from 'react-router-dom'; // Importe useNavigate
-import { signOut } from "firebase/auth"; // Importe a função signOut
-import { auth } from '../firebase'; // Importe a instância de auth
+import { Link, useNavigate } from 'react-router-dom'; 
+import { signOut } from "firebase/auth"; 
+import { auth } from '../firebase'; 
 import { useAuth } from '../context/AuthContext';
+import Logo from "./Logo";
 
 import { useEffect } from "react";
 
@@ -17,8 +17,7 @@ function NavBar() {
 
   const handleLogout = async () => {
       try {
-          await signOut(auth); // Chama a função de desautenticação do Firebase
-          // Redireciona para a página de login após o logout
+          await signOut(auth); 
           navigate('/');
       } catch (error) {
           console.error("Erro ao fazer logout:", error);
@@ -35,8 +34,8 @@ function NavBar() {
       <div className="nav-bar-pai">
 
           <div className="nav-bar-link">
-              <Link to="/profiles"  className="link">
-                  <img src={"/CineLogo.png"} className="imagem" alt="logo"></img>
+              <Link to="/profiles"  className="link logo-navbar" >
+                  <Logo tamanho="pequena"/> 
               </Link>                
 
               <Link to="/home"  className="link"  >
@@ -64,12 +63,6 @@ function NavBar() {
           </div>
 
           <div className="nav-bar-conta">
-              {/* <Link to="/perfil">
-                <img src={usuario?.avatarImage} className="foto-conta" alt="foto-conta"></img>
-              </Link>
-              <Link to="/perfil" className="linkconta">
-                  <span >{usuario?.apelidoName}</span>
-              </Link> */}
                 <Link to="/perfil">
                   <img 
                     src={userAvatar} 

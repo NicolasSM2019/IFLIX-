@@ -130,7 +130,7 @@ function ComentariosCompleto() {
     if (comentarios.length === 0) {
       return (
         <div className="filme-comentario-page">
-            <NavBar />
+            <NavBar  className='Navbar'/>
             <div className='all-container-Pagecompleto'>
               <HeaderDoFilme />
               <div className="comentario-container-Pagecompleto">
@@ -144,7 +144,7 @@ function ComentariosCompleto() {
 
 return (
       <div className="filme-comentario-page"> 
-        <NavBar />
+        <NavBar  className="Navbar"/>
         <div className='all-container-Pagecompleto'>
           <HeaderDoFilme />
           

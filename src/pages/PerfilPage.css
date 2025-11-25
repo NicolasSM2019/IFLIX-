@@ -5,3 +5,26 @@
 .card-carrosel {
   font-size: 50px;
 }
+.perfilPage-titulo{
+  display: flex;
+  flex-direction: row ;
+  align-items: center;
+  margin-top: 120px;
+  text-decoration: none;
+  color: aliceblue;
+  
+}
+.perfil-nome-detalhes{
+ display: flex;
+ justify-content: space-between; 
+  width: 100%;
+  text-decoration: none;
+  color: aliceblue;
+}
+.link-comentarios{
+  text-decoration: none;
+  color: aliceblue;
+  margin-top: 25px;
+  margin-right: 85px;
+  font-size: 30px;
+}

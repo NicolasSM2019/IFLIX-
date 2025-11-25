@@ -1,14 +1,10 @@
-// Arquivo: src/components/FilmeDestaque.js
-
 import "./FilmeDestaque.css";
 import { CiCircleInfo } from "react-icons/ci";
 import { SiNetflix } from "react-icons/si";
 import { Link } from "react-router-dom";
 import filmesService from "../Services/FilmesService";
 
-// Componente para renderizar a classificação de idade
 const Classificacao = ({ paraAdultos }) => {
-    // CORRIGIDO: Exibe a idade correta (18 ou L) com base no dado da API (true/false)
     const idade = paraAdultos ? "18" : "L";
     const cor = paraAdultos ? '#d40f0f' : '#29a019';
 
@@ -34,17 +30,13 @@ function FilmeDestaque({ filme }) {
         filmesService.addFilmeClicado(filme);
     }
     
-    // Pega a imagem de fundo (backdrop) ou o poster (thumbnail) se a primeira não existir
     const imagemDeFundo = filme.imagem_fundo || filme.fotoThumbnail;
 
     return (
-        // ESTRUTURA CORRIGIDA: A div principal agora tem a imagem de fundo
-        // E todo o conteúdo está DENTRO dela.
         <section className="filme-destaque" style={{ backgroundImage: `url(${imagemDeFundo})` }}>
             <div className="destaque-vertical">
                 <div className="destaque-horizontal">
                     
-                    {/* Seu layout de informações */}
                     <div className="logoNet">
                         <SiNetflix className="logo" />
                         <span className="nomeFilm">F I L M E</span>
@@ -57,10 +49,13 @@ function FilmeDestaque({ filme }) {
 
                     <div className="info-pai">
                         <div className="option">
-                            <Link to={`/filme/${filme.id}`} className="mais-informacoes" onClick={handleAddInteresse}>
-                                <CiCircleInfo className="ciculo" />
-                                <span className="mais"> Mais informações</span>
-                            </Link>
+                          <Link to={`/filme/${filme.tipo || 'movie'}/${filme.id}`} 
+                                    className="mais-informacoes" 
+                                    onClick={handleAddInteresse} // Mantém sua função de histórico
+                                >
+                                    <CiCircleInfo className="ciculo" />
+                                    <span className="mais">Mais informações</span>
+                                </Link>
                             <Classificacao paraAdultos={filme.faixa_etaria}/>
                         </div>
                     </div>

@@ -3,7 +3,7 @@ import { FaStar, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { IoTrash } from "react-icons/io5"; 
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext'; 
+import { useAuth } from '../context/AuthContext';
 
 function ComentariosContainer({ 
   comentarios = [], 
@@ -90,17 +90,19 @@ function ComentariosContainer({
                     {isMyOwnComment && (
                       <button 
                         className="comentario-delete-btn" 
-                        title="Apagar meu comentário"
+                        title="Apagar"
                         onClick={(e) => {
-                          e.stopPropagation(); 
-                          e.preventDefault();  
-                          onDeleteComentario(review.id); 
+                            e.stopPropagation();
+                            e.preventDefault();
+                            onDeleteComentario(review.id); 
                         }}
+                        style={{ marginLeft: 'auto', background: 'transparent', border: 'none', cursor: 'pointer', color: '#888' }}
                       >
                         <IoTrash size={18} />
                       </button>
                     )}
                   </div>
+
                   <p className="comentario-texto" style={{ color: '#f0f0f0', textAlign: 'left' }}>
                     {conteudo}
                   </p>

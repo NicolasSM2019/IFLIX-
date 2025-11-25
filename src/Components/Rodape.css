@@ -8,6 +8,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+
 }
 
 .linkRodape{
@@ -41,7 +42,11 @@
   gap: 10px;
   font-size: 25px;
 }
-.linkRedesS:hover {
-  color: rgb(198, 190, 190);
+
+.linkRedesS{
+  color: rgb(255, 255, 255);
+  text-decoration: none
+}.linkRedesS:hover {
+  color: #23a509;
   text-decoration: none;
 }

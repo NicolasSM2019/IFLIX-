@@ -8,11 +8,10 @@ class PlaylistRepository {
   }
 
   async addFilmePlaylist(filme, perfil, user) {
-  
     try {
       const docIdExiste = await this.isInPlaylist(filme, perfil, user);
-      if(docIdExiste) {
-        console.log(`Filme ja esta na playList (ID: ${docIdExiste})`);
+      if (docIdExiste) {
+        console.log(`Filme já está na playlist (ID: ${docIdExiste})`);
         return docIdExiste; 
       }
 
@@ -20,96 +19,110 @@ class PlaylistRepository {
         userId: user.uid,
         filmeId: filme.id,
         perfilId: perfil.id,
-        perfilNome: perfil?.nome || user?.nomeCompleto || 'principal',
+        perfilNome: perfil?.nome || user?.displayName || 'principal',
         created: new Date(),
-        filme: filme,
-        assistidido: false
-      }
+        filme: {
+          ...filme,
+          media_type: filme.media_type || (filme.title ? 'movie' : 'tv')
+        },
+        assistido: false
+      };
 
       const docRef = await addDoc(collection(db, this.collectionName), playlistFilme);
-      
-      console.log(`Filme ${filme.id} adicionado à playlist (ID: ${docRef.id})`);
+      console.log(`Filme ${filme.id} adicionado à playlist (Doc: ${docRef.id})`);
       return docRef.id; 
 
-    } catch(error) {
-      console.log(error);
+    } catch (error) {
+      console.error("Erro ao adicionar filme na playlist:", error);
       throw error;
     }
   }
 
-  async removeFilmePlaylist(playlistDocId) {
+  async removeFilmePlaylist(filme, perfil , user) {
     try {
-      const docRef = doc(db, this.collectionName, playlistDocId);
-      await deleteDoc(docRef);
-      console.log(`Filme (Documento: ${playlistDocId}) removido.`);
+      const q = query(
+        collection(db, this.collectionName),
+        where("userId", "==", user.uid),
+        where("filmeId", "==", Number(filme.id)),
+        where("perfilId", "==", perfil.id)
+      );  
+      const snapshot = await getDocs(q);
+      if(snapshot.empty) {
+        console.log(`Filme ${filme.id} não estava na playlist.()`);
+        return null;
+      }
+      const deletePromises = snapshot.docs.map(documento => 
+        deleteDoc(doc(db, this.collectionName, documento.id))
+      );
+      await Promise.all(deletePromises);
+      console.log(`Filme ${filme.id} removido da playlist.`);
       return true;
-    } catch (error) {
-      console.log(error);
-      throw error;
-    }
+      }
+      catch (error) {
+        console.error("Erro ao remover filme da playlist:", error);
+        return false;
+      }
+     
   }
 
   async isInPlaylist(filme, perfil, user) {
     try {
-      const filmeId = Number(filme.id); 
-      
-      const perfilId = perfil.id;
-
+      const filmeId = Number(filme.id);
       const q = query(
         collection(db, this.collectionName),
-        where("userId", "==", user.uid)
+        where("userId", "==", user.uid),
+        where("perfilId", "==", perfil.id),
+        where("filmeId", "==", Number(filme.id))
       );
+
       const snapshot = await getDocs(q);
-
-      const todosOsFilmesDoUsuario = snapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      }));
-
-      const filmeEncontrado = todosOsFilmesDoUsuario.find(item => 
-        item.filmeId === filmeId && item.perfilId === perfilId 
-      );
-
-      if (filmeEncontrado) {
-        console.log(`filme ${filmeId} esta na playlist do perfil ${perfilId}`);
-        return filmeEncontrado.id;
-      } else {
-        console.log(`filme ${filmeId} Nao esta na playlist do perfil ${perfilId}`);
-        return null;
-      }
+      if (!snapshot.empty) {
+        const doc = snapshot.docs[0];
+        return doc.id;
+      } 
+      return null;
 
     } catch (error) {
-      console.log(error);
+      console.error("Erro ao verificar playlist:", error);
       return null;
     }
   }
 
-  async getFilmesByPerfil(perfil, user) {
+  async getFilmesByPerfil(user, perfil) {
+    if (!user || !user.uid) {
+      console.warn("getFilmesByPerfil: usuário não autenticado");
+      return [];
+    }
+    if (!perfil || !perfil.id) {
+      console.warn("getFilmesByPerfil: perfil inválido ou sem ID", perfil);
+      return [];
+    }
+
     try {
       const q = query(
         collection(db, this.collectionName),
-        where("perfilId", "==", perfil.id), 
-        where("userId", "==", user.uid)
+        where("userId", "==", user.uid),
+        where("perfilId", "==", perfil.id) 
       );
 
       const snapshot = await getDocs(q);
-
       const filmes = snapshot.docs.map(doc => ({
         id: doc.id,
         ...doc.data()
       }));
 
+      console.log(`Playlist carregada: ${filmes.length} itens para o perfil ${perfil.id}`);
       return filmes;
-      
+
     } catch (error) {
       console.error("Erro ao buscar filmes por perfil:", error);
       return [];
     }
   }
-
-
 
   async getFilmesByUser(user) {
+    if (!user || !user.uid) return [];
+
     try {
       const q = query(
         collection(db, this.collectionName),
@@ -117,21 +130,11 @@ class PlaylistRepository {
       );
 
       const snapshot = await getDocs(q);
-
-      const filmes = snapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      }));
-
-      return filmes;
-      
+      return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
     } catch (error) {
-      console.error("Erro ao buscar filmes por perfil:", error);
+      console.error("Erro ao buscar playlist do usuário:", error);
       return [];
     }
-  }
-
-  async getPlaylistsByUser(user) {
   }
 }
 

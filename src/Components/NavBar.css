@@ -1,7 +1,7 @@
 .nav-bar-pai {
   position: fixed;
-  top: 0;
-  left: 0;
+
+ 
   width: 100%;
   color: white;
   display: flex;
@@ -12,8 +12,11 @@
   margin-bottom: 140px;
   padding-left: 30px;
   justify-content: space-between;
-  background-image: linear-gradient(to top, #6f6f6f01, #000000FF);
+  background-image: linear-gradient(to top , #8a8a8a01, rgb(0, 0, 0));
   z-index: 1000;
+  padding-top: 20px;
+  padding-bottom: 10px;
+  
 }
 
 .link {
@@ -63,7 +66,7 @@
 }
 
 .linkconta:hover {
-  color: #e50914;
+  color: #23a509;
 }
 
 .conta:hover {
@@ -80,7 +83,7 @@
 }
 
 .btn-logout {
-    background: #e50914; /* Vermelho Netflix */
+    background: #23a509; /* Vermelho Netflix */
     color: white;
     border: none;
     padding: 8px 15px;
@@ -92,5 +95,10 @@
 }
 
 .btn-logout:hover {
-    background-color: #f40612; /* Vermelho mais vivo */
+    background-color: #23a509; /* Vermelho mais vivo */
+}
+.logo-navbar {
+  display: flex;
+  align-items: center;
+
 }

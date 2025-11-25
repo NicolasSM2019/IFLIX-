@@ -1,27 +1,25 @@
-.perfil-page {
+.perfil-pageUsuario {
   padding: 20px;
+  text-decoration: none;
+  color: aliceblue;
 }
 
-.card-carrosel {
+.card-carrosel-Usuario {
   font-size: 50px;
 }
-.perfil-titulo-usuario{
+.perfil-titulo-Usuario{
   display: flex;
   color: aliceblue;
   align-items: center;
   justify-content: center;
   width: 600px;
-  
+
   font-size: 50px;
   margin-top: 80px;
   font-weight: 600;
 }
-.perfil-nome-usuarioPage{
-  color: aliceblue;
-  margin-left: 50px;
 
-}
-.perfil-foto-usuarioPage{
+.perfil-foto-UsuarioPage{
   display: flex;
   align-items: center;
   justify-content: center;
@@ -29,4 +27,25 @@
   width: 130px;
   border-radius: 80px;
   margin: 15px;
+   
+}
+.card-perfilUsuario{
+  display: flex;
+  flex-direction: row;
+
+  font-size: 50px
+}.nome-pageUsuario{
+  color: aliceblue;
+  margin-left: 10px;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  align-items: center;
+
+}
+.todos-detalhes{
+font-size: 35px;
+margin-right: 50px;
+text-decoration: none ;
+color: aliceblue;
 }

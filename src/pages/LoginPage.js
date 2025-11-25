@@ -9,6 +9,7 @@ import { auth } from "../firebase";
 import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import Rodape from '../Components/Rodape';
+import Logo from '../Components/Logo';
 
 const googleProvider = new GoogleAuthProvider();
 
@@ -29,7 +30,6 @@ function LoginPage() {
               message: location.state.message,
               type: location.state.type 
           });
-          // Limpar o estado para a mensagem não reaparecer
           navigate(location.pathname, { replace: true, state: {} });
       }
   }, [location.state, location.pathname, navigate]);
@@ -41,7 +41,6 @@ function LoginPage() {
     try {
         const result = await signInWithPopup(auth, googleProvider);
 
-        // As informações do usuário logado estão aqui:
         const user = result.user;
         const name = user.displayName;
         const email = user.email;
@@ -52,11 +51,9 @@ function LoginPage() {
         console.log("E-mail:", email);
         console.log("Foto:", photoURL);
 
-        // Redireciona
         navigate("/profiles");
 
       } catch (error) {
-        // Trata erros (como o usuário fechar o pop-up ou negar permissões)
         console.error("Erro ao fazer login com Google:", error.code, error.message);
         setError("Falha ao entrar com Google. Tente novamente.");
       }
@@ -97,11 +94,11 @@ function LoginPage() {
 
   return (
     <>
+    
     <div className="container-login">
-      <img
-        src="/CineLogo.png"
-        className="imagem-logo"
-      />
+      <div className="Logo-loginpage" style={{ display: 'flex', justifyContent: 'center' , }}>
+      <Logo />
+        </div>
 
       {alertMessage && (
           <div className={`alert-message ${alertMessage.type}`}>
@@ -157,7 +154,7 @@ function LoginPage() {
       </form>
        
     </div>
-    <Rodape />
+    < Rodape  />
     </>
   );
 }

@@ -1,5 +1,5 @@
 import { db } from '../firebase'; 
-import { addDoc, collection, deleteDoc, doc, getDocs, orderBy, query, where } from 'firebase/firestore';
+import { addDoc, collection, deleteDoc, doc, getDocs, limit, orderBy, query, where } from 'firebase/firestore';
 
 class AvaliacaoFilmeRepository {
   constructor() {
@@ -50,7 +50,6 @@ async addAvaliacao(filme, perfil, user, texto, avaliacaoNota) {
       const q = query(
         collection(db, this.collectionName),
         where("filmeId", "==", filmeId),
-        //orderBy("dataAvaliacao", "desc")
       );
 
       const snapshot = await getDocs(q);
@@ -72,7 +71,6 @@ async addAvaliacao(filme, perfil, user, texto, avaliacaoNota) {
       const q = query(
         collection(db, this.collectionName),
         where("userId", "==", user.uid),
-        //orderBy("dataAvaliacao", "desc")
       );
 
       const snapshot = await getDocs(q);
@@ -88,6 +86,29 @@ async addAvaliacao(filme, perfil, user, texto, avaliacaoNota) {
       console.error("Erro ao buscar avaliações.", error);
     }
   }
+  async getAllAvaliacoes() {
+    try {
+      const q = query(
+        collection(db, this.collectionName),
+        orderBy("dataAvaliacao", "desc"), 
+        limit(50)
+        
+      );
+
+      const snapshot = await getDocs(q);
+      
+      const avaliacoes = snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }));
+
+      return avaliacoes;
+
+    } catch (error) {
+      console.error("Erro ao buscar todos os comentários:", error);
+      return [];
+    }
+}
 }
 
 const avaliacaoFilmeRepository = new AvaliacaoFilmeRepository();

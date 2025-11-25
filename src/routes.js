@@ -15,6 +15,7 @@ import SobrePage from "./pages/SobrePage";
 import UsuarioPage from "./pages/UsuarioPage";
 import Contato from "./pages/ContatoPage"
 import NotFound from "./pages/NotFound";
+import TodosComentariosPage from "./pages/TodosComentarios";
 
 function MainRoutes() {
   return (
@@ -34,6 +35,7 @@ function MainRoutes() {
         <Route path="/catalogo" element={<CatalogoPage />} />
         <Route path="/catalogo/:tipo" element={<CatalogoPage />} />
         <Route path="/:tipo/:id/comentarios" element={<FilmeComentarioPage />} />
+          <Route path="/comunidade" element={<TodosComentariosPage />} />
         
          <Route path="/usuario/:id" element={<UsuarioPage />} />
 

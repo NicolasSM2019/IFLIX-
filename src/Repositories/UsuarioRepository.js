@@ -8,10 +8,32 @@ class UsuarioRepository {
   }
 
   async findUsuario(usuarioId) {
+    console.log(`[UsuarioRepository] Buscando usuário: ${usuarioId}`);
     try {
       const docRef = doc(db, this.collectionName, usuarioId);
       const docSnap = await getDoc(docRef);
-      return docSnap.exists() ? docSnap.data() : null; 
+
+      if (docSnap.exists()) {
+        console.log("[UsuarioRepository] Encontrado pelo ID do documento.");
+        return { uid: docSnap.id, ...docSnap.data() };
+      }
+
+      console.log("[UsuarioRepository] Não achou pelo Doc ID. Tentando buscar pelo campo 'uid'...");
+      const q = query(
+        collection(db, this.collectionName), 
+        where("uid", "==", usuarioId)
+      );
+      const querySnapshot = await getDocs(q);
+
+      if (!querySnapshot.empty) {
+        console.log("[UsuarioRepository] Encontrado pelo campo 'uid'.");
+        const userDoc = querySnapshot.docs[0];
+        return { uid: userDoc.id, ...userDoc.data() };
+      }
+
+      console.log("[UsuarioRepository] FALHA TOTAL. Usuário não existe na coleção 'users'.");
+      return null;
+
     } catch (error) {
       console.error(`Erro ao buscar usuário ${usuarioId}`, error);
       throw error;
@@ -41,7 +63,7 @@ class UsuarioRepository {
         nome: perfilNome,
         dataRegistro: new Date(),
         imagePath: imagePath
-      };
+      }
       
       const docRef = await addDoc(collection(db, this.collectionPerfilName), novoPerfilData);
       
@@ -57,16 +79,13 @@ class UsuarioRepository {
       console.error(`Erro ao criar usuário ${user.uid}`, error);
       throw error;
     }
-    
   }
 
   async removePerfil(perfilId) {
    try {
       const docRef = doc(db, this.collectionPerfilName, perfilId);
       await deleteDoc(docRef);
-
       console.log(`Perfil (Documento: ${perfilId}) removido.`);
-
       return true;
     } catch (error) {
       console.error(`Erro ao remover o perfil ${perfilId}`, error);
@@ -74,11 +93,13 @@ class UsuarioRepository {
     }
   }
 
-async getPerfisByUser(user) {
+  async getPerfisByUser(user) {
     try {
+      const uid = user.uid || user.id;
+      
       const q = query(
         collection(db, this.collectionPerfilName),
-        where("userId", "==", user.uid)
+        where("userId", "==", uid)
       );
 
       const snapshot = await getDocs(q);
@@ -88,11 +109,32 @@ async getPerfisByUser(user) {
         ...doc.data() 
       }));
 
-      console.log(`Perfis encontrados para ${user.uid}:`, perfisList);
       return perfisList;
 
     } catch (error) {
-      console.error(`Erro ao recuperar perfils do usuário ${user.uid}`, error);
+      console.error(`Erro ao recuperar perfis`, error);
+      throw error;
+    }
+  }
+
+  async getPerfilPrincipal(userId) {
+    try {
+      const q = query(
+        collection(db, this.collectionPerfilName),
+        where("userId", "==", userId)
+      );
+      const snapshot = await getDocs(q);
+
+      if (snapshot.empty) {
+        console.log(`Nenhum perfil encontrado para o usuário ${userId}`);
+        return null;
+      }
+  
+      const doc = snapshot.docs[0];
+      return { id: doc.id, ...doc.data() };
+
+    } catch (error) {
+      console.error(`Erro ao buscar perfil principal para ${userId}`, error);
       throw error;
     }
   }

@@ -9,7 +9,6 @@ import ComentariosContainer from '../Components/ComentariosContainer';
 import Carrossel from "../Components/Carrossel";
 import NotFound from "./NotFound";
 import NavBar from "../Components/NavBar";
-// import "./FilmePage.css"; // (Removido, já foi importado acima)
 import playlistRepository from "../Repositories/PlaylistRepository"; 
 import { useAuth } from "../context/AuthContext";
 import curtidasFilmeRepository from "../Repositories/CurtidasFilmeRepository";
