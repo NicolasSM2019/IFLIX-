@@ -116,6 +116,20 @@
 }
 
 
+.estatisticas{
+  color: rgb(78, 184, 101);
+  height: 30px;
+  width: 30px;
+}
+
+
+.estatisticas-amarelo{
+  color: rgb(184, 159, 78);
+  height: 30px;
+  width: 30px;
+}
+
+
 .faixa {
   background-color: rgba(54, 51, 51, 0.824);
 }
@@ -174,4 +188,6 @@
   display: flex;
   flex-direction: row;
   gap: 8px;
+  font-size: 26px;
+  text-shadow: #555 1px 1px;
 }
