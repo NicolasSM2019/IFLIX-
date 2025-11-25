@@ -1,11 +1,10 @@
 
 import React from 'react';
-import './LoadingScreen.css';
-import BannerDeFundo from '../Imagens/BannerDeFundo.jpg'; 
+import './LoadingScreen.css'; 
 
 const LoadingScreen = () => {
   return (
-    <div className="loading-screen" style={{ backgroundImage: `url(${BannerDeFundo})` }}>
+    <div className="loading-screen">
       <div className="loading-overlay"></div>
       <div className="loading-content">
         <img src="/CineLogo.png" alt="Cineclube IFlix" className="loading-logo" />

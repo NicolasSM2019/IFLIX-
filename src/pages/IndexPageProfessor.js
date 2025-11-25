@@ -4,8 +4,7 @@ import "./IndexPageProfessor.css";
 import Rodape from "../Components/Rodape";
 import BannerDeFundo from "../Imagens/BannerDeFundo.png";
 import filmesServiceApi from "../Services/FilmesServiceApi";
-import Carrossel from "../Components/Carrossel";
-import CarrosselNum from "../Components/CarrosselNum";
+import CarrosselHomeFilmes from "../Components/CarrosselHomeFilmes";
 
 export default function IndexPageProfessor() {
   const [openFAQ, setOpenFAQ] = useState({});
@@ -136,38 +135,31 @@ export default function IndexPageProfessor() {
 
       <section id="em-alta" className="em-alta">
         {popularMovies.length > 0 && (
-          <Carrossel descricao="Filmes Populares" listadeFilmes={popularMovies} />
+          <CarrosselHomeFilmes filmes={popularMovies} />
         )}
       </section>
 
       <section id="motivos" className="motivos">
-  <h2>Por que escolher o Cineclube IFlix?</h2>
-  <div className="motivos-grid">
-    {motivos.map((motivo, i) => (
-      <div className="motivo-card" key={i}>
-
-        <div className="motivo-titulo">
-          <span className="motivo-icone">{motivo.icon}</span>
-
-          <div className="motivo-titulo-texto">
-            <h3 className="motivo-titulo-cor">{motivo.title}</h3>
-          </div>
+        <h2>Por que escolher o Cineclube IFlix?</h2>
+        <div className="motivos-grid">
+          {motivos.map((motivo, i) => (
+            <div className="motivo-card" key={i}>
+              <div className="motivo-titulo">
+                <span className="motivo-icone">{motivo.icon}</span>
+                <div className="motivo-titulo-texto">
+                  <h3 className="motivo-titulo-cor">{motivo.title}</h3>
+                </div>
+              </div>
+              <div className="motivo-texto-cor">
+                <p>{motivo.text}</p>
+              </div>
+            </div>
+          ))}
         </div>
-
-
-        <div className="motivo-texto-cor">
-          <p>{motivo.text}</p>
-        </div>
-
-      </div>
-    ))}
-  </div>
-</section>
-
-
+      </section>
 
       <section id="aluno-section" className="secao-aluno">
-        <h2>Aluno</h2>
+        <h2>Perfil De Aluno</h2>
         <div className="aluno-grid">
           <div className="aluno-card">
             <h3>O que faz um Perfil de Aluno?</h3>
@@ -203,9 +195,8 @@ export default function IndexPageProfessor() {
         </div>
       </section>
 
-      
       <section id="professor-section" className="secao-professor">
-        <h2>Professor</h2>
+        <h2>Perfil De Professor</h2>
         <div className="professor-grid">
           <div className="professor-card">
             <h3>O que faz um Perfil de Professor?</h3>
@@ -242,30 +233,30 @@ export default function IndexPageProfessor() {
         </div>
       </section>
 
-<section id="faq" className="faq">
-  <h2>Perguntas Frequentes</h2>
+      <section id="faq" className="faq">
+        <h2>Perguntas Frequentes</h2>
 
-  <div className="faq-wrapper" aria-live="polite">
-    {faqList.map((item, index) => (
-      <div
-        className={`faq-item ${openFAQ[index] ? "open" : ""}`}
-        key={index}
-      >
-        <div
-          className="faq-question"
-          onClick={() => toggleFAQ(index)}
-        >
-          <span>{item.q}</span>
-          <span className="faq-icon">{openFAQ[index] ? "−" : "+"}</span>
-        </div>
+        <div className="faq-wrapper" aria-live="polite">
+          {faqList.map((item, index) => (
+            <div
+              className={`faq-item ${openFAQ[index] ? "open" : ""}`}
+              key={index}
+            >
+              <div
+                className="faq-question"
+                onClick={() => toggleFAQ(index)}
+              >
+                <span>{item.q}</span>
+                <span className="faq-icon">{openFAQ[index] ? "−" : "+"}</span>
+              </div>
 
-        <div className="faq-answer" style={{ maxHeight: openFAQ[index] ? "300px" : "0px" }}>
-          <p>{item.a}</p>
+              <div className="faq-answer" style={{ maxHeight: openFAQ[index] ? "300px" : "0px" }}>
+                <p>{item.a}</p>
+              </div>
+            </div>
+          ))}
         </div>
-      </div>
-    ))}
-  </div>
-</section>
+      </section>
 
       <Rodape />
     </div>

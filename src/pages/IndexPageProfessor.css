@@ -56,7 +56,6 @@
   letter-spacing: 1.5px;
 }
 
-
 .hero-section {
   position: relative;
   text-align: center;
@@ -71,6 +70,7 @@
   padding-bottom: 80px;
   overflow: hidden;
 }
+
 .hero-section::after,
 .hero-section::before {
   content: "";
