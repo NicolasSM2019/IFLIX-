@@ -13,11 +13,11 @@ function CardFilmeExtendido({ filme }) { // A prop 'key' é usada pelo React e n
     }
 
     const handleAddClicado = () => {
-        // Esta função será executada ANTES da navegação acontecer
+        
         filmesService.addFilmeClicado(filme);
     }
 
-    //const notaAvaliacao = Math.round(filme.nota_avaliacao);
+    
 
     return (
         <Link 
