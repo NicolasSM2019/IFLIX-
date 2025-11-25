@@ -80,7 +80,6 @@ const mapData = (stream, genres, tipo) => ({
 });
 
 
-
 const FilmesServiceApi = {
 
   getGeneros: async (type) => {
@@ -138,6 +137,22 @@ const FilmesServiceApi = {
     }
   },
 
+  // NOVO MÉTODO PARA REALIZAR A BUSCA (searchStream)
+  searchStream: async (query, tipo) => {
+    if (!query) return [];
+    try {
+        const genres = await GenreCache.get(tipo); 
+        // Usa o endpoint /search/{tipo} (ex: /search/movie) com o parâmetro 'query'
+        const data = await fetchTMDb(`/search/${tipo}`, { query: query }); 
+        
+        // Mapeia os resultados encontrados usando a função mapData existente
+        return data.results.map((item) => mapData(item, genres, tipo)); 
+        
+    } catch (error) {
+        console.error(`Erro ao buscar ${tipo} por termo:`, error);
+        return [];
+    }
+  },
   //-----------------------Atualizar filmes/series similares---------------------------------
   getSimilar: async(id,tipo) =>{
     try{
