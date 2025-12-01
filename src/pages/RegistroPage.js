@@ -62,6 +62,7 @@ function RegistroPage() {
   };
 
   return (
+    <div>
     <div className="registro-container">
       <form onSubmit={handleSubmit}>
         <h1>Crie sua conta</h1>
@@ -128,8 +129,10 @@ function RegistroPage() {
         </div>
       </form>
 
-       <Rodape />
+      
     </div>
+     <Rodape />
+     </div>
   );
 }
 

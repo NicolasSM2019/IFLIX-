@@ -1,12 +1,12 @@
 import { db } from '../firebase'; 
 import { addDoc, collection, deleteDoc, doc, getDocs, query, where } from 'firebase/firestore';
+import usuarioRepository from './UsuarioRepository'; 
 
 class PlaylistRepository {
   
   constructor() {
     this.collectionName = "playlist_filme";
   }
-
   async addFilmePlaylist(filme, perfil, user) {
     try {
       const docIdExiste = await this.isInPlaylist(filme, perfil, user);
@@ -14,7 +14,6 @@ class PlaylistRepository {
         console.log(`Filme já está na playlist (ID: ${docIdExiste})`);
         return docIdExiste; 
       }
-
       const playlistFilme = {
         userId: user.uid,
         filmeId: filme.id,
@@ -29,6 +28,9 @@ class PlaylistRepository {
       };
 
       const docRef = await addDoc(collection(db, this.collectionName), playlistFilme);
+      
+      await usuarioRepository.adicionarPontos(user.uid, 5);
+
       console.log(`Filme ${filme.id} adicionado à playlist (Doc: ${docRef.id})`);
       return docRef.id; 
 
@@ -47,22 +49,25 @@ class PlaylistRepository {
         where("perfilId", "==", perfil.id)
       );  
       const snapshot = await getDocs(q);
+      
       if(snapshot.empty) {
-        console.log(`Filme ${filme.id} não estava na playlist.()`);
+        console.log(`Filme ${filme.id} não estava na playlist.`);
         return null;
       }
+
       const deletePromises = snapshot.docs.map(documento => 
         deleteDoc(doc(db, this.collectionName, documento.id))
       );
       await Promise.all(deletePromises);
+      await usuarioRepository.adicionarPontos(user.uid, -5);
+      
       console.log(`Filme ${filme.id} removido da playlist.`);
       return true;
-      }
-      catch (error) {
+
+      } catch (error) {
         console.error("Erro ao remover filme da playlist:", error);
         return false;
       }
-     
   }
 
   async isInPlaylist(filme, perfil, user) {
@@ -90,11 +95,9 @@ class PlaylistRepository {
 
   async getFilmesByPerfil(user, perfil) {
     if (!user || !user.uid) {
-      console.warn("getFilmesByPerfil: usuário não autenticado");
       return [];
     }
     if (!perfil || !perfil.id) {
-      console.warn("getFilmesByPerfil: perfil inválido ou sem ID", perfil);
       return [];
     }
 
@@ -110,8 +113,6 @@ class PlaylistRepository {
         id: doc.id,
         ...doc.data()
       }));
-
-      console.log(`Playlist carregada: ${filmes.length} itens para o perfil ${perfil.id}`);
       return filmes;
 
     } catch (error) {
@@ -136,6 +137,7 @@ class PlaylistRepository {
       return [];
     }
   }
+  
 }
 
 const playlistRepositoryInstance = new PlaylistRepository();

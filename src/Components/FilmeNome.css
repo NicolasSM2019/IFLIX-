@@ -4,3 +4,14 @@
   font-weight: 600;
   margin-bottom: 15px;
 }
+.pontos-badge {
+  font-size: 10px;
+  background-color: rgba(255, 215, 0, 0.2); /* Fundo dourado transparente */
+  color: #ffd700; /* Dourado */
+  padding: 2px 6px;
+  border-radius: 10px;
+  border: 1px solid #ffd700;
+  margin-left: 5px;
+  vertical-align: middle;
+  font-weight: bold;
+}

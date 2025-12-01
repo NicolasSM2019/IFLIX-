@@ -34,7 +34,7 @@
   }
   
   .criar-perfil-form button {
-    background-color: #e50914;
+    background-color: #23a509;
     color: #fff;
     border: none;
     padding: 10px 16px;
@@ -46,6 +46,7 @@
   }
   
   .criar-perfil-form button:hover {
-    background-color: #f6121d;
+    background-color: #23f509;
   }
+  
   

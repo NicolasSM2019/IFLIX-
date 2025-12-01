@@ -22,7 +22,6 @@ function FilmeHeader({
     onRemoveCurtida,
     totalComentarios,
     
-    // A prop que o FilmePage.js está enviando
     onComentarClick 
   }) {
 
@@ -61,35 +60,44 @@ function FilmeHeader({
           <div className='texto'>
               {filme.sinopse}
           </div>
-            <div className='Botoes-detalhes'>
+         <div className='Botoes-detalhes'>
                 <span className='estilo-botao' onClick={onAssistirClicado}> 
                   <FaPlay color ="000000" className='Icone'/> Assistir
                 </span>
+                
+                {/* BOTÃO PLAYLIST */}
                 {inPlaylist ? (
                   <span className='estilo-lista active' onClick={onRemovePlaylist}>
                     <IoCheckmarkCircle color="#4CAF50" className='Lista'/> Na Playlist
+                    {/* Feedback visual de perda (opcional, ou não mostra nada) */}
                   </span>
                 ) : (
                   <span className='estilo-lista' onClick={onAddPlaylist}>
-                    <IoAddCircleOutline color ="000000" className='Lista'/>Playlist
+                    <IoAddCircleOutline color ="000000" className='Lista'/>
+                    Playlist <span className="pontos-badge">+5⭐</span> {/* AQUI */}
                   </span>
                 )}
+
+                {/* BOTÃO CURTIR */}
                 {curtiu ? (
                   <span className='estilo-lista active' onClick={onRemoveCurtida}>
                     <IoHeart color="#E50914" className='Lista'/> Curtido ({totalCurtidas})
                   </span>
                 ) : (
                   <span className='estilo-lista' onClick={onCurtir}>
-                    <IoHeartOutline color ="000000" className='Lista'/>Curtir ({totalCurtidas})
+                    <IoHeartOutline color ="000000" className='Lista'/>
+                    Curtir ({totalCurtidas}) <span className="pontos-badge">+5⭐</span> {/* AQUI */}
                   </span>
                 )}
             </div>
-          <div className='card-menu' >
-          
-       <span className='estilo-lista comentario1' onClick={onComentarClick}>
-                <FaRegCommentDots className='Icone'/> COMENTAR
+            
+            <div className='card-menu' >
+               <span className='estilo-lista comentario1' onClick={onComentarClick}>
+                  <FaRegCommentDots className='Icone'/> 
+                  COMENTAR <span className="pontos-badge">+10⭐</span> 
               </span>
-                  <Link to={`/${filme.tipo}/${filme.id}/comentarios`} className='estilo-lista'> comentarios </Link>
+              
+              <Link to={`/${filme.tipo}/${filme.id}/comentarios`} className='estilo-lista'> comentarios </Link>
           </div>
         </div>
       </div>

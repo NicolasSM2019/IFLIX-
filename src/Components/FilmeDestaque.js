@@ -3,6 +3,7 @@ import { CiCircleInfo } from "react-icons/ci";
 import { SiNetflix } from "react-icons/si";
 import { Link } from "react-router-dom";
 import filmesService from "../Services/FilmesService";
+import Logo from "./Logo"
 
 const Classificacao = ({ paraAdultos }) => {
     const idade = paraAdultos ? "18" : "L";
@@ -38,7 +39,7 @@ function FilmeDestaque({ filme }) {
                 <div className="destaque-horizontal">
                     
                     <div className="logoNet">
-                        <SiNetflix className="logo" />
+                        <Logo className="logo" tamanho=""  />
                         <span className="nomeFilm">F I L M E</span>
                     </div>
 
@@ -51,13 +52,15 @@ function FilmeDestaque({ filme }) {
                         <div className="option">
                           <Link to={`/filme/${filme.tipo || 'movie'}/${filme.id}`} 
                                     className="mais-informacoes" 
-                                    onClick={handleAddInteresse} // Mantém sua função de histórico
+                                    onClick={handleAddInteresse} 
                                 >
+                                 
                                     <CiCircleInfo className="ciculo" />
                                     <span className="mais">Mais informações</span>
                                 </Link>
+                                
                             <Classificacao paraAdultos={filme.faixa_etaria}/>
-                        </div>
+                        </div>   
                     </div>
 
                 </div>

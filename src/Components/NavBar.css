@@ -83,7 +83,7 @@
 }
 
 .btn-logout {
-    background: #23a509; /* Vermelho Netflix */
+    background: #23a509; 
     color: white;
     border: none;
     padding: 8px 15px;
@@ -91,11 +91,11 @@
     font-weight: 600;
     cursor: pointer;
     transition: background-color 0.2s;
-    margin-left: 15px; /* Para separá-lo do nome/avatar */
+    margin-left: 15px; 
 }
 
 .btn-logout:hover {
-    background-color: #23a509; /* Vermelho mais vivo */
+    background-color: #23a509; 
 }
 .logo-navbar {
   display: flex;

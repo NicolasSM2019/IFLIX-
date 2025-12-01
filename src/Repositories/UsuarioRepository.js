@@ -1,5 +1,5 @@
 import { db } from '../firebase'; 
-import { addDoc, setDoc, collection, deleteDoc, doc, getDocs, query, where, getDoc } from 'firebase/firestore';
+import { addDoc, setDoc, collection, deleteDoc, doc, getDocs, query, where, getDoc,updateDoc,increment } from 'firebase/firestore';
 
 class UsuarioRepository {
   constructor() {
@@ -136,6 +136,21 @@ class UsuarioRepository {
     } catch (error) {
       console.error(`Erro ao buscar perfil principal para ${userId}`, error);
       throw error;
+    }
+  }
+  async adicionarPontos(userId, pontos) {
+    try {
+      const userRef = doc(db, this.collectionName, userId);
+      
+      await updateDoc(userRef, {
+        pontos: increment(pontos)
+      });
+
+      console.log(`Adicionado ${pontos} pontos para o usuário ${userId}`);
+      return true;
+    } catch (error) {
+      console.error("Erro ao adicionar pontos:", error);
+      return false;
     }
   }
 }

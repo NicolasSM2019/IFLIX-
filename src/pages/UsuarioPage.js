@@ -111,6 +111,7 @@ export default function UsuarioPage() {
     <div className="perfil-pageUsuario">
       <NavBar/>
       <div className="perfil-titulo-Usuario">
+        
       </div>
        
        <div className='card-perfilUsuario'>
@@ -123,7 +124,12 @@ export default function UsuarioPage() {
             }} />
 
           <div className='nome-pageUsuario'>  
-            <strong>{nomeExibir}</strong>
+            <strong>{nomeExibir} 
+                <div style={{ color: '#ffd700', fontWeight: 'bold', fontSize: '1.2rem', marginTop: '5px' }}>
+           ⭐ {usuarioVisitado.pontos || 0} XP
+           </div>
+            </strong>
+            
          
             <div className='editar-UsuarioPage'>
                 <Link className='todos-detalhes' to="/comunidade"  > 

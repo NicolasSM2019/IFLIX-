@@ -15,17 +15,6 @@
   object-position: center; /* centraliza o foco da imagem */
   image-rendering: auto; /* renderização suave */
   margin-left: 75px;
-
-  /* Máscara de gradiente */
-  -webkit-mask-image: 
-    linear-gradient(to right, transparent, black 35%, black 85%, transparent),
-    linear-gradient(to bottom, transparent, black 35%, black 85%, transparent);
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-size: 100% 100%;
-  -webkit-mask-composite: destination-in;
-  mask-image: 
-    linear-gradient(to right, transparent, black 15%, black 85%, transparent),
-    linear-gradient(to bottom, transparent, black 35%, black 85%, transparent);
   mask-repeat: no-repeat;
   mask-size: 100% 100%;
   mask-composite: intersect; /* Firefox */

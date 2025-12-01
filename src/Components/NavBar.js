@@ -1,15 +1,16 @@
 import "./NavBar.css"
 import { Link, useNavigate } from 'react-router-dom'; 
 import { signOut } from "firebase/auth"; 
-import { auth } from '../firebase'; 
+import { auth, db } from '../firebase'; 
 import { useAuth } from '../context/AuthContext';
 import Logo from "./Logo";
-
-import { useEffect } from "react";
+import { onSnapshot, doc } from "firebase/firestore";
+import { useEffect, useState } from "react";
 
 function NavBar() {
 
-  const { currentUser } = useAuth(); 
+  const { currentUser } = useAuth();
+  const [pontos , setPontos] = useState(0); 
   const navigate = useNavigate();
 
   const userDisplayName = currentUser?.displayName || currentUser?.email;
@@ -26,8 +27,16 @@ function NavBar() {
   };
 
   useEffect(() => {
-   
-  },[]);
+   if (currentUser) {
+            const userRef = doc(db, "users", currentUser.uid);
+            const unsubscribe = onSnapshot(userRef, (doc) => {
+                if (doc.exists()) {
+                    setPontos(doc.data().pontos || 0);
+                }
+            });
+            return () => unsubscribe();
+        }
+    }, [currentUser]);
 
   return (
 
@@ -35,7 +44,7 @@ function NavBar() {
 
           <div className="nav-bar-link">
               <Link to="/profiles"  className="link logo-navbar" >
-                  <Logo tamanho="pequena"/> 
+                  <Logo tamanho="pequeno"/> 
               </Link>                
 
               <Link to="/home"  className="link"  >
@@ -63,6 +72,18 @@ function NavBar() {
           </div>
 
           <div className="nav-bar-conta">
+                <Link to="/perfil" style={{ textDecoration: 'none' }}>
+                    <div style={{ 
+                        color: '#ffd700',
+                        fontWeight: 'bold', 
+                        marginRight: '15px',
+                        fontSize: '1.1rem',
+                        display: 'flex', alignItems: 'center', gap: '5px'
+                    }}>
+                    <span>⭐</span> {pontos} XP
+                    </div>
+                </Link>
+                
                 <Link to="/perfil">
                   <img 
                     src={userAvatar} 
@@ -70,6 +91,7 @@ function NavBar() {
                     alt={`Foto de perfil de ${userDisplayName}`}
                   />
                 </Link>
+                
                 <Link to="/perfil" className="linkconta">
                     <span>{userDisplayName}</span>
                 </Link>

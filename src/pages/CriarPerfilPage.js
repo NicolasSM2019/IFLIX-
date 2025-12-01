@@ -41,7 +41,7 @@ function CriarPerfilPage({ notifyParent = () => {} }) {
         value={imagemUrl}
         onChange={(e) => setImagemUrl(e.target.value)}
       />
-      <button type="submit">Adicionar</button>
+      <button type="submit" >Adicionar</button>
     </form>
   );
 }

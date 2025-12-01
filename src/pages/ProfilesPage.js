@@ -1,4 +1,3 @@
-// src/ProfilesPage.js
 import "./ProfilesPage.css";
 import { useNavigate, useLocation } from "react-router-dom";
 import SelecaoPerfil from "../Components/SelecaoPerfil";

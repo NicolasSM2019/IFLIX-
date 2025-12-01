@@ -42,14 +42,15 @@ function ComentariosContainer({
   
   return (
     <div className='all-container'>
-      {showAvaliacao && 
-          <div className='info-avaliacao'>
-            <strong>Avaliação Média: </strong>
-            <strong className='avaliação-texto'>
-              <span> <FaStar className='estrela' /> {nota_avaliacao ? nota_avaliacao.toFixed(1) : '0'}/10</span>
+    {showAvaliacao && (
+          <div className='info-avaliacao-Pagecompleto' style={{alignItems: 'flex-start'}}>
+            <strong className='avaliação-texto-Pagecompleto'>
+              <span> <FaStar className='estrela-pagecompleto' /> {nota_avaliacao ? nota_avaliacao.toFixed(1) : '0'}</span>
+              <span className='barra-dez'>/10</span>
             </strong>
+            <span style={{ fontSize: '0.9rem', color: '#ccc', marginLeft: '5px' }}>Avaliação Média</span>
           </div>
-      }
+      )}
       
       <div className="comentario-container">
           
