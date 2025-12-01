@@ -25,7 +25,7 @@ export default function CarrosselNetflix() {
 
     const autoScroll = setInterval(() => {
       if (!pause) {
-        rowRef.current.scrollBy({
+        rowRef?.current?.scrollBy({
           left: 1.2,
           behavior: "smooth",
         });
