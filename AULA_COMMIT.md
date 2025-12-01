@@ -24,3 +24,5 @@ e. Testar o projeto:
 ```sh
     npm start
 ```
+
+f. Importante você 

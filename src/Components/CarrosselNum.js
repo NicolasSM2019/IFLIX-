@@ -9,7 +9,7 @@ function CarrosselNum({ listaNumerada }) {
 
   const scrollByAmount = (amount) => {
     if (scrollRef.current) {
-      scrollRef.current.scrollBy({ left: amount, behavior: "smooth" });
+      scrollRef?.current?.scrollBy({ left: amount, behavior: "smooth" });
     }
   };
 

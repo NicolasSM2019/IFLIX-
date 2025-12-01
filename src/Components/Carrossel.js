@@ -6,11 +6,11 @@ function Carrossel({ listadeFilmes, descricao, expandido = false }) {
   const carroselRef = useRef(null);
 
   const scrollLeft = () => {
-    carroselRef.current.scrollBy({ left: -300, behavior: "smooth" });
+    carroselRef.current?.scrollBy({ left: -300, behavior: "smooth" });
   };
 
   const scrollRight = () => {
-    carroselRef.current.scrollBy({ left: 300, behavior: "smooth" });
+    carroselRef.current?.scrollBy({ left: 300, behavior: "smooth" });
   };
 
   return (
